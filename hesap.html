@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Hesabım · Sien</title>
+<meta name="description" content="Sien hesabını aç, giriş yap ya da şifreni yenile.">
+<link rel="icon" href="a/sien-logo.svg">
+<link rel="stylesheet" href="a/site.css?v=10">
+</head>
+<body>
+<header>
+  <div class="w">
+    <a class="logo" href="./" aria-label="Sien ana sayfa"><img src="a/sien-logo-w.svg" alt="sien"></a>
+    <nav aria-label="Sayfa bölümleri">
+      <a href="./#siparis">Neler yapar</a>
+      <a href="./#fiyatlar">Fiyatlar</a>
+      <a href="./#sss">Sorular</a>
+      <a href="hesap.html">Hesap</a>
+      <a href="app/" target="_blank" rel="noopener" class="login">Sien'i aç</a>
+    </nav>
+    <a class="cta" href="hesap.html?kayit">7 gün ücretsiz dene</a>
+  </div>
+</header>
+<main>
+<section class="acct dark accpage">
+  <div class="w">
+    <div class="actxt">
+      <p class="eyebrow">7 gün ücretsiz dene</p>
+      <h1>Hesabın, <em>tek yerde</em>.</h1>
+      <p class="sub">Hesabını buradan aç, 7 gün boyunca Pro'nun her şeyini ücretsiz dene. Kart bilgisi istemiyoruz. Beğenmezsen ücretsiz pakette kalırsın, kayıtların silinmez.</p>
+      <ol class="asteps">
+        <li><b>Bilgilerini yaz</b><span>Dükkan adın, e-postan ve bir şifre</span></li>
+        <li><b>E-postanı onayla</b><span>Gelen bağlantıya bir kez dokun</span></li>
+        <li><b>Başla</b><span>Telefondan ya da bilgisayardan aynı hesapla gir</span></li>
+      </ol>
+    </div>
+    <div class="acard live">
+      <div class="atabs" role="tablist"><button type="button" data-v="kayit">Hesap oluştur</button><button type="button" data-v="giris">Giriş yap</button></div>
+      <p class="amsg" id="amsg" role="alert" hidden></p>
+
+      <div id="v-yukleniyor"><p class="anote">Yükleniyor…</p></div>
+
+      <form id="f-kayit" data-view="v-kayit" hidden>
+        <p class="actitle">7 gün ücretsiz dene</p>
+        <label class="afield"><span>Dükkanının adı</span><input name="dukkan" maxlength="40" autocomplete="organization" required></label>
+        <label class="afield"><span>E-posta</span><input name="eposta" type="email" autocomplete="email" required></label>
+        <label class="afield"><span>Şifre</span><input name="sifre" type="password" autocomplete="new-password" required><small>En az 8 karakter, harf ve rakam</small></label>
+        <label class="aagree"><input type="checkbox" name="onay"><span><a href="kullanim.html" target="_blank" rel="noopener">Kullanıcı Sözleşmesi</a>'ni ve <a href="kvkk.html" target="_blank" rel="noopener">KVKK Aydınlatma Metni</a>'ni okudum, kabul ediyorum.</span></label>
+        <button class="btn hot block" type="submit">Hesabımı aç</button>
+      </form>
+
+      <form id="f-giris" data-view="v-giris" hidden>
+        <p class="actitle">Tekrar hoş geldin</p>
+        <label class="afield"><span>E-posta</span><input name="eposta" type="email" autocomplete="username" required></label>
+        <label class="afield"><span>Şifre</span><input name="sifre" type="password" autocomplete="current-password" required></label>
+        <button class="btn hot block" type="submit">Giriş yap</button>
+        <p class="anote"><a href="#" data-v="sifre">Şifremi unuttum</a></p>
+      </form>
+
+      <form id="f-sifre" data-view="v-sifre" hidden>
+        <p class="actitle">Şifreni yenile</p>
+        <label class="afield"><span>E-posta</span><input name="eposta" type="email" autocomplete="username" required></label>
+        <button class="btn hot block" type="submit">Bağlantı gönder</button>
+        <p class="anote"><a href="#" data-v="giris">Girişe dön</a></p>
+      </form>
+
+      <form id="f-yeni" data-view="v-yeni" hidden>
+        <p class="actitle">Yeni şifreni belirle</p>
+        <label class="afield"><span>Yeni şifre</span><input name="sifre" type="password" autocomplete="new-password" required><small>En az 8 karakter, harf ve rakam</small></label>
+        <button class="btn hot block" type="submit">Şifreyi kaydet</button>
+      </form>
+
+      <div id="v-onay" hidden>
+        <p class="actitle">E-postanı kontrol et</p>
+        <p class="anote left" id="onay-txt"></p>
+        <a class="btn sec block" href="#" data-v="giris">Girişe dön</a>
+      </div>
+
+      <div id="v-hesap" hidden>
+        <p class="actitle" id="h-shop">Sien</p>
+        <div class="arow"><span>E-posta</span><b id="h-email"></b></div>
+        <div class="arow"><span>Paket</span><b id="h-plan"></b></div>
+        <p class="atrial" id="h-trial" hidden></p>
+        <a class="btn hot block" href="app/" target="_blank" rel="noopener">Sien'i aç</a>
+        <button class="btn sec block" type="button" id="cikis">Çıkış yap</button>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+<footer>
+  <div class="w">
+    <div><img src="a/sien-logo-w.svg" alt="sien" class="flogo"><p>Craftsien Aksesuar</p></div>
+    <div>
+      <b>Yasal</b>
+      <a href="kullanim.html">Kullanıcı Sözleşmesi</a>
+      <a href="abonelik.html">Abonelik, İptal ve İade</a>
+      <a href="kvkk.html">KVKK Aydınlatma Metni</a>
+      <a href="gizlilik.html">Gizlilik Politikası</a>
+      <a href="veri-silme.html">Veri Silme</a>
+    </div>
+    <div>
+      <b>Neler yapar</b>
+      <a href="#siparis">Siparişler</a>
+      <a href="#siencan">Siencan</a>
+      <a href="#instagram">Instagram botu</a>
+      <a href="#etiket">Etiket</a>
+      <a href="#stok">Stok</a>
+      <a href="#kazanc">Kazanç</a>
+    </div>
+    <p class="copy">© 2026 Sien · Craftsien Aksesuar. Tüm hakları saklıdır. Bu site çerez kullanmaz.</p>
+  </div>
+</footer>
+<script src="a/supabase.js"></script>
+<script src="a/hesap.js?v=1"></script>
+</body>
+</html>

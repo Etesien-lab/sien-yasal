@@ -523,3 +523,30 @@ nav a.login:hover{border-color:#fff}
 .steps{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}
 .steps::-webkit-scrollbar{display:none}
 .steps li{flex:none}
+/* v9: hesap sayfası */
+.accpage{padding-block:clamp(56px,8vw,110px);min-height:calc(100vh - 64px)}
+.accpage h1{font-size:clamp(40px,5vw,64px);line-height:1.02;color:#fff}
+.accpage h1 em{font-style:normal;color:var(--acc)}
+.acard.live{transform:none;gap:16px}
+.acard.live:hover{transform:none}
+.acard form,.acard [id^="v-"]{display:grid;gap:14px}
+.acard [hidden]{display:none!important}
+.atabs{display:grid;grid-template-columns:1fr 1fr;background:#f1f1ef;border-radius:12px;padding:4px;gap:4px}
+.atabs button{border:0;background:none;font:inherit;font-weight:700;font-size:15px;padding:10px;border-radius:9px;color:#666;cursor:pointer}
+.atabs button.on{background:#fff;color:var(--ink);box-shadow:0 2px 6px rgba(0,0,0,.08)}
+.afield input{font:inherit;font-size:16px;background:#f1f1ef;border:1.5px solid transparent;border-radius:12px;padding:13px 14px;color:var(--ink);outline:none;transition:border-color .2s,background .2s}
+.afield input:focus{border-color:var(--ink);background:#fff}
+.afield small{color:#777;font-size:12.5px}
+.aagree{display:flex;gap:10px;align-items:flex-start;font-size:14px;line-height:1.45;color:#444}
+.aagree input{width:18px;height:18px;flex:none;margin-top:2px;accent-color:var(--ink)}
+.aagree a{color:var(--ink);font-weight:700}
+.amsg{background:#fdecea;color:#a12a1e;border-radius:10px;padding:11px 13px;font-size:14px;line-height:1.4}
+.amsg.ok{background:#e8f6ee;color:#1d6b3f}
+.anote.left{text-align:left;line-height:1.5}
+.arow{display:flex;justify-content:space-between;gap:12px;border-bottom:1px solid #eee;padding:10px 0;font-size:15px}
+.arow span{color:#666}
+.atrial{background:#fff3ec;color:#9a3a0c;border-radius:10px;padding:11px 13px;font-size:14px;line-height:1.4}
+button.btn{border:0;cursor:pointer;font:inherit;font-weight:700}
+.btn.hot:disabled,.btn:disabled{opacity:.55;cursor:default}
+.login,.cta{white-space:nowrap}
+@media(max-width:480px){header .login{padding:8px 11px;font-size:14px}header .cta{padding:9px 13px;font-size:14px}}
