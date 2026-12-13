@@ -18,7 +18,7 @@
   // 1) Dönen telefon
   const spin = $('spin'), spinImg = $('spinImg'), steps = [...$('steps').children];
   const shots = ['home', 'siencan3', 'instagram', 'orders', 'stock', 'finance'];
-  shots.forEach((s) => { const i = new Image(); i.src = `a/${s}.webp`; });
+  shots.forEach((s) => { const i = new Image(); i.src = `a/${s}.webp?v=2`; });
   let ang = 0, si = 0;
   spin.style.transform = 'rotateY(-18deg) rotateX(6deg)';
   if (!still) loop(spin.parentElement, async () => {
@@ -26,7 +26,7 @@
     ang += 360; si = (si + 1) % shots.length;
     spin.style.transform = `rotateY(${ang - 18}deg) rotateX(6deg)`;
     await sleep(750);
-    spinImg.src = `a/${shots[si]}.webp`;
+    spinImg.src = `a/${shots[si]}.webp?v=2`;
     steps.forEach((li, j) => li.classList.toggle('on', j === si));
     await sleep(750);
   });
@@ -73,7 +73,7 @@
   const foxScript = [
     ['Bu ay ne kazandım?', ['Aralık özetin:<div class="num"><span>Ciro</span><b>₺11.303</b><span>Gider</span><b>−₺2.219</b><span>Net kar</span><b class="big">₺9.083</b><span>Ay sonu tahmini</span><b>~₺27.481</b></div>']],
     ['Yarın 10\'da kargo hatırlat', ['Tamamdır. Yanlışsa "Geri al"a bas.', ['card', '<span class="okc"></span>Hatırlatıcı: Kargo · yarın 10:00<u>Geri al</u>']]],
-    ['Stokta ne azaldı?', ['3 malzeme azalmış: akrilik boya, 30×40 çerçeve ve orta kargo kutusu. Alışveriş listen hazır.']],
+    ['Stokta ne azaldı?', ['3 malzeme azalmış: kurdele, ambalaj kağıdı ve orta kargo kutusu. Alışveriş listen hazır.']],
   ];
   const foxBox = $('foxChat').closest('.box');
   if (!still) loop(foxBox, async () => {
@@ -94,9 +94,9 @@
   const ig = chat($('igChat')), igNote = $('igNote'), clock = document.querySelector('.dm .clock');
   const igBox = $('igChat').closest('.box');
   const igRun = [
-    ['it', 'Merhaba, 15 cm figür ne kadar? Kaç günde hazır olur?'],
-    ['me', 'Merhaba! 15 cm kişiye özel figür ₺1.800, 5 iş gününde hazır. Sipariş için fotoğrafı buraya atabilirsin.'],
-    ['it', 'Süper, hemen atıyorum'],
+    ['it', 'Merhaba, isimli deri cüzdan ne kadar? Kaç günde hazır olur?'],
+    ['me', 'Merhaba! İsim işlemeli deri cüzdan ₺850, 3 iş gününde hazır. Hangi ismi yazalım?'],
+    ['it', 'Süper, ismi hemen yazıyorum'],
     ['me', 'Teşekkürler! Talebin alındı, sabah ilk iş dönüş yapacağız.'],
   ];
   if (!still) loop(igBox, async () => {
@@ -118,11 +118,11 @@
     await sleep(900); cline('mert.ozt', 'Çok güzel olmuş');
     await sleep(900); heart.classList.add('on'); likes.textContent = '129 beğenme';
     await sleep(1100); cline('ayse.kaya', 'Fiyatı ne kadar?');
-    await sleep(700); const t = cline('craftsien', '<span class="dots"><i></i><i></i><i></i></span>', 'me');
-    await sleep(1300); t.innerHTML = '<b>craftsien</b> @ayse.kaya Merhaba! Fiyatı ve detayları DM\'den gönderdik.<span class="bt">Yorum botu</span>';
+    await sleep(700); const t = cline('atolyebal', '<span class="dots"><i></i><i></i><i></i></span>', 'me');
+    await sleep(1300); t.innerHTML = '<b>atolyebal</b> @ayse.kaya Merhaba! Fiyatı ve detayları DM\'den gönderdik.<span class="bt">Yorum botu</span>';
     await sleep(4200);
   };
-  if (!still) loop(com.closest('.igpost'), comRun); else { cline('ayse.kaya', 'Fiyatı ne kadar?'); cline('craftsien', '@ayse.kaya Merhaba! Fiyatı ve detayları DM\'den gönderdik.<span class="bt">Yorum botu</span>', 'me'); }
+  if (!still) loop(com.closest('.igpost'), comRun); else { cline('ayse.kaya', 'Fiyatı ne kadar?'); cline('atolyebal', '@ayse.kaya Merhaba! Fiyatı ve detayları DM\'den gönderdik.<span class="bt">Yorum botu</span>', 'me'); }
 
   // 4) Etiket: barkod, QR, sayaç
   let seed = 7; const rnd = () => (seed = (seed * 9301 + 49297) % 233280) / 233280;
@@ -143,35 +143,45 @@
     lbl.addEventListener('animationiteration', () => { lcount.textContent = ++printed; const p = lcount.parentElement; p.classList.remove('bump'); void p.offsetWidth; p.classList.add('bump'); });
   } else lcount.textContent = '24';
 
-  // 5) Stok
+  // 5) Stok: azalan malzeme + yeni malzeme ekleme
   const items = [
-    { n: 'PLA filament siyah', u: 'g', from: 1200, to: 1200, min: 500, w: 80 },
-    { n: 'Akrilik boya', u: 'ml', from: 72, to: 18, min: 50, w: 58 },
-    { n: '30×40 çerçeve', u: 'adet', from: 12, to: 12, min: 5, w: 64 },
-    { n: 'Kargo kutusu orta', u: 'adet', from: 18, to: 18, min: 10, w: 52 },
+    { n: 'Un (tip 550)', u: 'kg', from: 25, min: 10, w: 72 },
+    { n: 'Kurdele saten', u: 'm', from: 40, min: 15, w: 58 },
+    { n: 'Kargo kutusu orta', u: 'adet', from: 18, min: 10, w: 52 },
   ];
+  const row = (it, i) => `<div class="srow" id="sr${i}"><b>${it.n}<span class="tag">Azaldı</span></b><span class="q" id="sq${i}">${it.from.toLocaleString('tr-TR')} ${it.u}</span><div class="bar"><i id="sb${i}" style="--w:${it.w}%"></i></div><small>en az ${it.min} ${it.u}</small></div>`;
   const list = $('stockList');
-  list.innerHTML = items.map((it, i) => `<div class="srow" id="sr${i}"><b>${it.n}<span class="tag">Azaldı</span></b><span class="q" id="sq${i}">${it.from.toLocaleString('tr-TR')} ${it.u}</span><div class="bar"><i id="sb${i}" style="--w:${it.w}%"></i></div><small>en az ${it.min} ${it.u}</small></div>`).join('');
+  list.innerHTML = items.map(row).join('');
   const sBox = list.closest('.box'), stoast = $('stoast');
   const sr = $('sr1'), sq = $('sq1'), sb = $('sb1');
+  const sadd = $('sadd'), saName = $('saName'), saQty = $('saQty'), saSave = $('saSave');
+  const typeTo = async (el, t) => { el.textContent = ''; for (const ch of t) { el.textContent += ch; await sleep(60); } };
+  const toast = async (t, ms) => { stoast.textContent = t; stoast.classList.add('show'); await sleep(ms); stoast.classList.remove('show'); await sleep(400); };
   if (!still) loop(sBox, async () => {
     await sleep(1400);
-    sb.style.setProperty('--w', '14%');
+    sb.style.setProperty('--w', '12%');
     const t0 = performance.now();
     for (;;) {
       const k = Math.min(1, (performance.now() - t0) / 1600);
-      const v = Math.round(72 - (72 - 18) * k);
-      sq.textContent = v + ' ml';
-      if (v < 50) sr.classList.add('low');
+      const v = Math.round(40 - (40 - 8) * k);
+      sq.textContent = v + ' m';
+      if (v < 15) sr.classList.add('low');
       if (k >= 1) break;
       await sleep(40);
     }
-    await sleep(500); stoast.classList.add('show');
-    await sleep(2600); stoast.classList.remove('show');
-    await sleep(800);
-    sr.classList.remove('low'); sb.style.setProperty('--w', '58%'); sq.textContent = '72 ml';
-    await sleep(1400);
-  }); else { sr.classList.add('low'); sb.style.setProperty('--w', '14%'); sq.textContent = '18 ml'; }
+    await sleep(500); await toast('Kurdele alışveriş listesine eklendi', 2200);
+    // yeni malzeme ekle
+    saName.textContent = ''; saQty.textContent = ''; sadd.classList.add('show');
+    await sleep(600); await typeTo(saName, 'Kraft poşet');
+    await sleep(250); await typeTo(saQty, '100 adet');
+    await sleep(500); saSave.classList.add('press'); await sleep(180); saSave.classList.remove('press');
+    await sleep(250); sadd.classList.remove('show');
+    const nw = document.createElement('div'); nw.innerHTML = row({ n: 'Kraft poşet', u: 'adet', from: 100, min: 30, w: 90 }, 9); const nr = nw.firstChild; nr.classList.add('new'); list.append(nr);
+    await sleep(500); await toast('Kraft poşet stoğa eklendi', 2200);
+    await sleep(1600);
+    nr.remove(); sr.classList.remove('low'); sb.style.setProperty('--w', '58%'); sq.textContent = '40 m';
+    await sleep(1200);
+  }); else { sr.classList.add('low'); sb.style.setProperty('--w', '12%'); sq.textContent = '8 m'; }
 
   // 6) Kazanç
   const months = [42, 48, 45, 55, 52, 60, 58, 66, 63, 70, 74, 100];
