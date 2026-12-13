@@ -498,3 +498,28 @@ nav a.login:hover{border-color:#fff}
 .devices:hover .mphone{transform:translateY(-14px) rotate(-2deg)}
 @media(max-width:860px){.every .w{grid-template-columns:1fr;gap:40px}.mphone{width:30%;right:0}}
 .every h2{font-size:clamp(30px,3.3vw,48px)}
+/* v8: hesap bölümü */
+.acct{background:var(--night);color:#fff;overflow:hidden;position:relative}
+.acct::before{content:"";position:absolute;right:-10%;top:-30%;width:60%;height:160%;background:radial-gradient(closest-side,rgba(242,90,18,.22),transparent 70%);pointer-events:none}
+.acct .w{position:relative;display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:64px;align-items:center}
+.acct h2{color:#fff}
+.acct .sub{margin-top:16px;max-width:500px}
+.asteps{list-style:none;padding:0;margin:32px 0 0;display:grid;gap:18px;counter-reset:as}
+.asteps li{counter-increment:as;display:grid;grid-template-columns:40px 1fr;column-gap:14px;align-items:center}
+.asteps li::before{content:counter(as);grid-row:span 2;width:40px;height:40px;border-radius:50%;display:grid;place-items:center;font-weight:800;background:#1c1c1c;border:1px solid #333;color:#fff}
+.asteps b{font-weight:700}
+.asteps span{color:#a8a8a4;font-size:15px}
+.acard{background:#fff;color:var(--ink);border-radius:22px;padding:30px;box-shadow:0 40px 80px -30px rgba(0,0,0,.6);display:grid;gap:14px;transform:rotate(-1.2deg);transition:transform .4s cubic-bezier(.2,.8,.2,1)}
+.acard:hover{transform:rotate(0) translateY(-4px)}
+.actitle{font-weight:800;font-size:22px;letter-spacing:-.01em;margin-bottom:4px}
+.afield{display:grid;gap:6px}
+.afield span{font-size:13px;font-weight:600;color:#555}
+.afield i{font-style:normal;background:#f1f1ef;border-radius:12px;padding:13px 14px;color:#8b8b88;font-size:15px}
+.btn.block{display:flex;justify-content:center;width:100%;margin-top:6px}
+.anote{text-align:center;font-size:14px;color:#666}
+.anote a{color:var(--ink);font-weight:700}
+@media(max-width:860px){.acct .w{grid-template-columns:1fr;gap:40px}.acard{transform:none}}
+/* hero ekran sekmeleri tek satır */
+.steps{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}
+.steps::-webkit-scrollbar{display:none}
+.steps li{flex:none}
