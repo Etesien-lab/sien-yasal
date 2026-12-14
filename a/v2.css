@@ -518,3 +518,39 @@ table.ct{width:100%;border-collapse:collapse;font-size:14.5px;min-width:560px}
 .arow span{color:var(--mute)}.arow b{color:var(--ink)}
 .atrial{background:var(--accs);color:var(--acc2);border-radius:12px;padding:11px 14px;font-size:14px;font-weight:700;margin:14px 0 6px}
 @media (max-width:900px){.accp .w{grid-template-columns:1fr}.acopy .asteps{display:none}}
+
+/* ===== Sakin görünüm: göz yormasın ===== */
+:root{--text:#2b2b2e;--mute:#505055;--faint:#76767b;--bg:#faf8f4;--soft:#f2efe9;--soft2:#e9e5dd;--line:#e5e1d8}
+body{font-size:17px;font-weight:500;line-height:1.65}
+h1,h2{font-weight:750;letter-spacing:-.02em}
+h1{letter-spacing:-.025em}
+.lead{color:var(--mute)}
+.hdr{background:rgba(250,248,244,.92)}
+.hero::before,.fhero::before,.cta::after{display:none}
+.toasts{display:none}
+.herofade{background:linear-gradient(transparent,var(--bg))}
+.browser{box-shadow:0 20px 50px -30px rgba(16,16,18,.18)}
+.stage .hphone{box-shadow:0 20px 40px -20px rgba(16,16,18,.3)}
+.trades{background:transparent}
+.tlist span{background:#fff;border:1px solid var(--line)}
+.card{border-color:var(--line);box-shadow:none}
+.card:hover{transform:translateY(-2px);box-shadow:0 14px 30px -22px rgba(16,16,18,.25)}
+.card p{font-size:16px}
+.card .viz{background:var(--soft)}
+.card.dk{background:#fff;border-color:var(--line);color:var(--text)}
+.card.dk h3{color:var(--ink)}.card.dk p{color:var(--mute)}.card.dk .ci{background:var(--soft);color:var(--ink)}.card.dk .more{color:var(--ink)}.card.dk .viz{background:var(--soft)}
+.card.dk .mrow{background:#fff;color:var(--text)}.card.dk .mrow b{color:var(--ink)}
+.card.dk .bub.l{background:#fff;color:var(--text)}.card.dk .bub.r{background:var(--acc)}
+.mrow{font-size:14px}
+.tag{font-size:12.5px}
+.bub{font-size:14px}
+.vcol.us{background:#fff6ef;border-color:#f3d6c2;color:var(--text)}
+.vcol.us h3{color:var(--ink)}
+.vcol .price{border-top-color:#f0d8c7;color:var(--mute)}
+.vcol .price b{color:var(--ink)}
+.vcol li{font-size:16.5px}
+.note,.pfoot,.crumb{font-size:15px}
+.plan .who{font-size:15px}
+.mega a small{font-size:14px}
+.kicker{font-size:14px}
+@media (prefers-reduced-motion:no-preference){.card,.btn{transition-duration:.3s}}
