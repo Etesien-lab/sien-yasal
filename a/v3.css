@@ -336,8 +336,8 @@ label{display:block;font-size:12px;font-weight:700;color:var(--mute);margin:10px
 .plan3>a{margin-left:auto;font-weight:700;text-decoration:none;display:inline-flex;align-items:center;gap:6px}
 .plan3>a .si{width:16px;height:16px}
 @media(max-width:760px){.hs3{grid-template-columns:minmax(0,1fr)}.plan3>a{margin-left:0}}
-.more3 h2{font-size:clamp(24px,3vw,32px)}
-.more3 .fgrid{margin-top:24px}
+.others3 h2{font-size:clamp(24px,3vw,32px)}
+.others3 .fgrid{margin-top:24px}
 
 /* hareket azaltma */
 @media(prefers-reduced-motion:reduce){.cur3{display:none}.chart3 i{height:var(--h)}#cn i{width:var(--w)}}
@@ -405,3 +405,13 @@ nav a,.ddb{white-space:nowrap}
 @media(prefers-reduced-motion:reduce){.stick3{transition:none}}
 
 .ddm a>span:last-child{min-width:0}.ddm small{overflow-wrap:anywhere}
+
+/* Okunurluk düzeltmeleri */
+.note.light a,.end .note a{color:#46d3b8}
+.pcs3 .pc3.no span,.pcs3 .pc3.no{color:#6b7480}
+.ch3 small{color:#14804a}
+.acard .afield i{color:#6b6b68}
+.chat3 .ph3{color:#6b7480}
+.pbar3 span{color:#5e6876}
+.board .col p{white-space:nowrap}
+@media(max-width:600px){.sg3{grid-template-columns:1fr 1fr!important;gap:10px}.sg3>div p,.sg3>article p{display:none}.sg3>*{padding:14px!important}.sg3 b{font-size:14.5px;line-height:1.3}.sg3 .fi{width:34px;height:34px;margin-bottom:10px}.sg3 small{font-size:11px}}

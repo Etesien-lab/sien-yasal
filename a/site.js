@@ -71,7 +71,7 @@
     fox.add(cls, html); foxAv.classList.remove('talk'); foxState.textContent = 'Şu an aktif';
   };
   const foxScript = [
-    ['Bu ay ne kazandım?', ['Aralık özetin:<div class="num"><span>Ciro</span><b>₺11.303</b><span>Gider</span><b>−₺2.219</b><span>Net kar</span><b class="big">₺9.083</b><span>Ay sonu tahmini</span><b>~₺27.481</b></div>']],
+    ['Bu ay ne kazandım?', ['Aralık özetin:<div class="num"><span>Ciro</span><b>₺11.303</b><span>Gider</span><b>−₺2.219</b><span>Net kâr</span><b class="big">₺9.083</b><span>Ay sonu tahmini</span><b>~₺27.481</b></div>']],
     ['Yarın 10\'da kargo hatırlat', ['Tamamdır. Yanlışsa "Geri al"a bas.', ['card', '<span class="okc"></span>Hatırlatıcı: Kargo · yarın 10:00<u>Geri al</u>']]],
     ['Stokta ne azaldı?', ['3 malzeme azalmış: kurdele, ambalaj kağıdı ve orta kargo kutusu. Alışveriş listen hazır.']],
   ];
@@ -145,7 +145,7 @@
 
   // 5) Stok: azalan malzeme + yeni malzeme ekleme
   const items = [
-    { n: 'Kargo kutusu (küçük)', u: 'kg', from: 25, min: 10, w: 72 },
+    { n: 'Etiket rulosu', u: 'adet', from: 25, min: 10, w: 72 },
     { n: 'Kurdele saten', u: 'm', from: 40, min: 15, w: 58 },
     { n: 'Kargo kutusu orta', u: 'adet', from: 18, min: 10, w: 52 },
   ];
