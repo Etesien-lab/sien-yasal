@@ -49,7 +49,7 @@ nav a:hover,.ddb:hover,.dd.open .ddb{color:#fff;background:#18222f}
 /* Özellik sayfası: giriş */
 .fhero3{background:linear-gradient(180deg,#fff,var(--bg));border-bottom:1px solid var(--line);padding:clamp(28px,4vw,48px) 0 clamp(48px,6vw,80px)}
 .crumb3{display:flex;flex-wrap:wrap;gap:8px;font-size:14px;color:var(--mute);margin-bottom:26px}
-.crumb3 a{text-decoration:none}
+.crumb3 a{text-decoration:none;color:var(--mute);padding:0;background:none;border-radius:0;font-weight:500}
 .crumb3 a:hover{color:var(--ink)}
 .crumb3 b{color:var(--ink);font-weight:700}
 .fh3{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:clamp(24px,5vw,72px);align-items:end}
@@ -403,3 +403,5 @@ nav a,.ddb{white-space:nowrap}
   .stick3 .btn{min-height:44px;padding:0 18px;font-size:15px}
 }
 @media(prefers-reduced-motion:reduce){.stick3{transition:none}}
+
+.ddm a>span:last-child{min-width:0}.ddm small{overflow-wrap:anywhere}
