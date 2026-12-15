@@ -342,3 +342,9 @@ label{display:block;font-size:12px;font-weight:700;color:var(--mute);margin:10px
 /* hareket azaltma */
 @media(prefers-reduced-motion:reduce){.cur3{display:none}.chart3 i{height:var(--h)}#cn i{width:var(--w)}}
 @media(max-width:760px){.lb3{grid-template-columns:minmax(0,1fr) minmax(0,.75fr)}.paper3 .sheet3{width:100%;height:auto}.paper3 .sheet3.roll{width:70%;height:auto}}
+
+/* Ana sayfa: özellik bölümünden sayfasına bağlantı */
+.more3{display:inline-flex;align-items:center;gap:8px;margin-top:22px;font-weight:700;font-size:15px;color:var(--acc);text-decoration:none;border-bottom:2px solid transparent;padding-bottom:2px;transition:gap .2s,border-color .2s}
+.more3 .si{width:18px;height:18px}
+.more3:hover{gap:12px;border-color:currentColor}
+.feat.night .more3{color:#ff8a4c}

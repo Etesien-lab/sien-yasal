@@ -202,22 +202,23 @@
   // 7) Karşılaştırma tablosu
   const rows = [
     ['Sipariş oluşturma ve takip', 'Ayda 30', 'Sınırsız', 'Sınırsız'],
-    ['Stok, finans, hatırlatıcı', 1, 1, 1],
+    ['Stok, kazanç, hatırlatıcı', 1, 1, 1],
     ['Kişi sayısı', '1', '3', '5'],
     ['Siencan yapay zeka asistanı', 0, 1, 1],
     ['Barkodlu etiket, adres etiketi', 0, 1, 1],
     ['Instagram mesaj botu', 0, 'Günde 15', 'Adil kullanım'],
     ['Instagram yorum botu', 0, 'Günde 30', 'Adil kullanım'],
     ['Müşteriye otomatik e-posta', 0, 'Günde 20', 'Adil kullanım'],
+    ['Trendyol siparişleri', 0, 0, 1],
+    ['Hepsiburada, Shopier', 0, 0, 'Yakında'],
     ['WhatsApp mesajları', 0, 0, 'Yakında'],
-    ['Etsy, Trendyol, Hepsiburada', 0, 0, 'Yakında'],
-    ['Aylık ücret', 'Ücretsiz', '₺900', '₺1.400'],
+    ['Aylık ücret (KDV dahil)', 'Ücretsiz', '₺499', '₺849'],
   ];
   const cell = (v) => v === 1 ? '<td class="y">✓</td>' : v === 0 ? '<td class="n">–</td>' : `<td>${v}</td>`;
   $('cmpBody').innerHTML = rows.map(([n, ...v]) => `<tr><td>${n}</td>${v.map(cell).join('')}</tr>`).join('');
 
   // 8) Kaydırınca belirme
-  const rvs = document.querySelectorAll('.feat .txt, .feat .box, .igwrap, .vcol, .timeline li, .plan, .qs details, .band h2, .band .sub');
+  const rvs = document.querySelectorAll('.feat .txt, .feat .box, .igwrap, .vcol, .timeline li, .plan, .qs details, .band h2, .band .sub, .vwrap');
   rvs.forEach((el, i) => { el.classList.add('rv'); el.style.transitionDelay = `${(i % 3) * 90}ms`; });
   if (still || !('IntersectionObserver' in window)) rvs.forEach((el) => el.classList.add('in'));
   else {
@@ -230,4 +231,14 @@
   if (!still && tli.length) loop($('timeline'), async () => {
     for (const li of tli) { tli.forEach((x) => x.classList.toggle('now', x === li)); await sleep(1700); }
   });
+  // Tanıtım filmi: dokununca sesli oynar
+  const film = $('film'), vplay = $('vplay');
+  if (film && vplay) {
+    vplay.addEventListener('click', () => {
+      film.controls = true;
+      film.parentElement.classList.add('on');
+      const p = film.play();
+      if (p && p.catch) p.catch(() => {});
+    });
+  }
 }
