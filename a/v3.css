@@ -390,3 +390,16 @@ label{display:block;font-size:12px;font-weight:700;color:var(--mute);margin:10px
 @media(max-width:600px){.sg3{grid-template-columns:minmax(0,1fr)}}
 nav a,.ddb{white-space:nowrap}
 @media(min-width:981px) and (max-width:1320px){.openbtn .lg{display:none}.openbtn .sh{display:inline}}
+
+/* Fiyat: güven notu */
+.plan .nocard{text-align:center;font-size:13px;color:#a3adba;margin-top:10px}
+/* Telefonda alttan çıkan deneme çubuğu */
+.stick3{display:none}
+@media(max-width:760px){
+  .stick3{display:flex;align-items:center;justify-content:space-between;gap:12px;position:fixed;left:10px;right:10px;bottom:10px;z-index:60;padding:10px 10px 10px 16px;border-radius:16px;background:#0e1621;color:#fff;box-shadow:0 18px 40px -12px rgba(0,0,0,.5);transform:translateY(140%);transition:transform .35s cubic-bezier(.2,.8,.2,1)}
+  .stick3.on{transform:none}
+  .stick3 b{display:block;font-size:15px}
+  .stick3 small{display:block;font-size:12px;color:#a3adba}
+  .stick3 .btn{min-height:44px;padding:0 18px;font-size:15px}
+}
+@media(prefers-reduced-motion:reduce){.stick3{transition:none}}
