@@ -145,7 +145,7 @@
 
   // 5) Stok: azalan malzeme + yeni malzeme ekleme
   const items = [
-    { n: 'Un (tip 550)', u: 'kg', from: 25, min: 10, w: 72 },
+    { n: 'Kargo kutusu (küçük)', u: 'kg', from: 25, min: 10, w: 72 },
     { n: 'Kurdele saten', u: 'm', from: 40, min: 15, w: 58 },
     { n: 'Kargo kutusu orta', u: 'adet', from: 18, min: 10, w: 52 },
   ];

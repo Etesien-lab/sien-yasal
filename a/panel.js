@@ -86,9 +86,9 @@ for (const D of document.querySelectorAll('.demo3')) {
       const recount = () => cols.forEach((c) => { c.querySelector('p em').textContent = c.querySelectorAll('.oc').length; });
       step(0);
       await wait(700);
-      note('<b>Instagram · ayse.kaya</b>"2 kişilik doğum günü pastası istiyorum, cuma teslim olur mu?"');
+      note('<b>Instagram · ayse.kaya</b>"İsimli kolyeden 2 tane istiyorum, cuma kargoya verilir mi?"');
       await wait(1500);
-      const k = add(cols[0], '<div class="oc hot"><b>Ayşe K. · S-1012</b><span>Doğum günü pastası</span><small>Teslim: Cuma</small></div>', cols[0].querySelector('.oc'));
+      const k = add(cols[0], '<div class="oc hot"><b>Ayşe K. · S-1012</b><span>İsimli gümüş kolye</span><small>Teslim: Cuma</small></div>', cols[0].querySelector('.oc'));
       recount(); badge('siparisler', 1);
       await wait(1600); unnote(); await wait(400);
       step(1);
@@ -158,12 +158,12 @@ for (const D of document.querySelectorAll('.demo3')) {
       step(1);
       const d = add(igb, '<div class="dots3"><i></i><i></i><i></i></div>');
       await wait(1400); d.remove();
-      add(igb, '<div class="mg me"><span class="bt3">Sien botu · 2 sn sonra</span>Merhaba! Pastalarımız ₺1.250\'den başlıyor. Kaç kişilik olsun?</div>');
-      cv.querySelector('small').textContent = 'Sien botu: Merhaba! Pastalarımız…'; cv.classList.remove('new');
+      add(igb, '<div class="mg me"><span class="bt3">Sien botu · 2 sn sonra</span>Merhaba! İsimli kolye ₺650, 2 iş gününde kargoda. Hangi isim olsun?</div>');
+      cv.querySelector('small').textContent = 'Sien botu: Merhaba! İsimli kolye…'; cv.classList.remove('new');
       await wait(2200);
       step(2);
       q('#tdm').classList.remove('on'); q('#tcm').classList.add('on');
-      q('#igr').innerHTML = '<div class="igh"><span class="av3 o">a</span><div><b>atolyebal</b><small>Gönderin · 2 saat önce</small></div></div><div class="post3"><div class="pimg3"><span>Gönderi</span></div><div class="pbody3"><div class="pcap3"><b>atolyebal</b>Yeni sezon pastalarımız hazır. Sipariş için yazın.<small>Gönderi açıklaması</small></div><div class="cms3" id="cms"><div class="cm3"><span class="av3 b">m</span><div><b>mehmet.k</b>Çok güzel olmuş<small>1 sa</small></div></div></div><div class="pact3"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M19 14c1.5-1.5 3-3.2 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.8 0-3 .5-4.5 2-1.5-1.5-2.7-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4 3 5.5l7 7Z"/></svg><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/></svg><b>128 beğeni</b><span id="ccount">1 yorum</span></div></div></div>';
+      q('#igr').innerHTML = '<div class="igh"><span class="av3 o">a</span><div><b>atolyebal</b><small>Gönderin · 2 saat önce</small></div></div><div class="post3"><div class="pimg3"><span>Gönderi</span></div><div class="pbody3"><div class="pcap3"><b>atolyebal</b>Yeni koleksiyon yayında. Sipariş için DM atın.<small>Gönderi açıklaması</small></div><div class="cms3" id="cms"><div class="cm3"><span class="av3 b">m</span><div><b>mehmet.k</b>Çok güzel olmuş<small>1 sa</small></div></div></div><div class="pact3"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M19 14c1.5-1.5 3-3.2 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.8 0-3 .5-4.5 2-1.5-1.5-2.7-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4 3 5.5l7 7Z"/></svg><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/></svg><b>128 beğeni</b><span id="ccount">1 yorum</span></div></div></div>';
       await wait(1000);
       const nc = add(q('#cms'), '<div class="cm3 new"><span class="av3 c">c</span><div><b>can_y</b>fiyat?<small>şimdi</small></div></div>');
       q('#ccount').textContent = '2 yorum';
@@ -294,7 +294,7 @@ for (const D of document.querySelectorAll('.demo3')) {
       syt.innerHTML = '<span class="spin3"></span> Çekiliyor…';
       await wait(1400);
       syt.textContent = 'Siparişleri şimdi çek';
-      const rows = [['TY-58231', 'Selin A.', 'Keten elbise · M'], ['TY-58236', 'Burak T.', 'Deri cüzdan'], ['TY-58240', 'Derya K.', 'Çiçek buketi']];
+      const rows = [['TY-58231', 'Selin A.', 'Keten elbise · M'], ['TY-58236', 'Burak T.', 'Deri cüzdan'], ['TY-58240', 'Derya K.', 'Seramik kupa']];
       const els = [];
       for (const [no, who, what] of rows) {
         els.push(add(ol, `<div class="olr"><b>${no}</b><span>${who}</span><span>${what}</span><span class="tg org">Yeni</span></div>`));
