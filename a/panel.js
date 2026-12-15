@@ -1,6 +1,5 @@
-{
-  const D = document.querySelector('.demo3');
-  if (D) {
+for (const D of document.querySelectorAll('.demo3')) {
+  {
     const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
     const P = D.querySelector('.panel3'), M = P.querySelector('.pmain3'), SIDE = P.querySelector('.pside3');
     const cur = P.querySelector('.cur3'), T = P.querySelector('.ptoast3'), N = P.querySelector('.pnote3');
@@ -164,12 +163,17 @@
       await wait(2200);
       step(2);
       q('#tdm').classList.remove('on'); q('#tcm').classList.add('on');
-      q('#igr').innerHTML = '<div class="igh"><span class="av3 o">a</span><div><b>atolyebal</b><small>Gönderi yorumları</small></div></div><div class="post3"><div class="pimg3">Yeni sezon<br>pastalar</div><div class="cms3" id="cms"><div class="cm3"><b>mehmet.k</b>Çok güzel olmuş</div></div></div>';
+      q('#igr').innerHTML = '<div class="igh"><span class="av3 o">a</span><div><b>atolyebal</b><small>Gönderin · 2 saat önce</small></div></div><div class="post3"><div class="pimg3"><span>Gönderi</span></div><div class="pbody3"><div class="pcap3"><b>atolyebal</b>Yeni sezon pastalarımız hazır. Sipariş için yazın.<small>Gönderi açıklaması</small></div><div class="cms3" id="cms"><div class="cm3"><span class="av3 b">m</span><div><b>mehmet.k</b>Çok güzel olmuş<small>1 sa</small></div></div></div><div class="pact3"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M19 14c1.5-1.5 3-3.2 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.8 0-3 .5-4.5 2-1.5-1.5-2.7-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4 3 5.5l7 7Z"/></svg><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/></svg><b>128 beğeni</b><span id="ccount">1 yorum</span></div></div></div>';
+      await wait(1000);
+      const nc = add(q('#cms'), '<div class="cm3 new"><span class="av3 c">c</span><div><b>can_y</b>fiyat?<small>şimdi</small></div></div>');
+      q('#ccount').textContent = '2 yorum';
+      await wait(1500);
+      const dd = add(q('#cms'), '<div class="dots3"><i></i><i></i><i></i></div>');
+      await wait(1100); dd.remove(); nc.classList.remove('new');
+      add(q('#cms'), '<div class="cm3 reply"><span class="av3 o">a</span><div><b>atolyebal</b><span class="bt">Sien botu</span>@can_y Merhaba! Fiyat listemizi DM\'den gönderdik.<small>2 sn sonra · yoruma cevap</small></div></div>');
+      q('#ccount').textContent = '3 yorum';
       await wait(900);
-      add(q('#cms'), '<div class="cm3"><b>can_y</b>fiyat?</div>');
-      await wait(1300);
-      add(q('#cms'), '<div class="cm3 bot"><b>atolyebal</b>Merhaba! Fiyat listemizi DM\'den gönderdik.</div>');
-      await wait(2200);
+      await toast(IC.ok + 'can_y\'ye fiyat listesi DM olarak da gitti', 2400);
       step(3);
       tm.classList.add('day'); tm.firstElementChild.outerHTML = IC.sun; tmv.textContent = '09:00';
       await wait(600);
