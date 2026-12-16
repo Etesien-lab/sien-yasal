@@ -415,3 +415,20 @@ nav a,.ddb{white-space:nowrap}
 .pbar3 span{color:#5e6876}
 .board .col p{white-space:nowrap}
 @media(max-width:600px){.sg3{grid-template-columns:1fr 1fr!important;gap:10px}.sg3>div p,.sg3>article p{display:none}.sg3>*{padding:14px!important}.sg3 b{font-size:14.5px;line-height:1.3}.sg3 .fi{width:34px;height:34px;margin-bottom:10px}.sg3 small{font-size:11px}}
+
+/* ===== Mobil menü: tek sütun, okunaklı, taşmasız ===== */
+@media(max-width:980px){
+  #nav{background:#0b121b;padding:14px 16px 0;gap:0;border-top-color:#16202c}
+  .ddm{display:grid;grid-template-columns:1fr;gap:2px;background:#121b27;border:1px solid #1e2a39;border-radius:18px;padding:6px;margin:0 0 10px;box-shadow:none}
+  .ddm .ddh{margin:6px 10px 6px;font-size:11.5px;letter-spacing:.1em;color:#7f8b99}
+  #nav .ddm a{display:flex;align-items:center;gap:12px;background:none;border:0;border-radius:12px;padding:10px;min-width:0;font-size:15px;color:#f2f5f8;transition:background .15s}
+  #nav .ddm a:hover,#nav .ddm a:active{background:#18222f}
+  .ddm a>span:last-child{flex:1;min-width:0;display:grid;gap:1px}
+  .ddm b{font-size:15px;font-weight:700;color:#f2f5f8;line-height:1.25;white-space:normal;overflow-wrap:anywhere}
+  .ddm small{display:block;font-size:12.5px;font-weight:500;color:#8d98a5;line-height:1.3;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .ddm .di{width:38px;height:38px;border-radius:11px;background:rgba(70,211,184,.1);border:0;color:#46d3b8;display:grid;place-items:center;flex:none}
+  .ddm .di .si{width:19px;height:19px}
+  #nav>a,#nav>a.hs{font-size:16px;font-weight:600;color:#e9edf1;padding:15px 8px;border-bottom:1px solid #18222e}
+  #nav>a.hs .si{width:18px;height:18px;margin-right:4px}
+  #nav .mcta{position:sticky;bottom:max(14px,env(safe-area-inset-bottom));z-index:1;margin:16px 0 14px;font-size:16px;min-height:52px;align-items:center;box-shadow:0 0 0 14px #0b121b,0 -16px 28px 8px #0b121b}
+}
