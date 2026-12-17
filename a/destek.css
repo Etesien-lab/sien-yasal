@@ -91,7 +91,8 @@ body.menu-open .sd-fab{opacity:0;pointer-events:none}
   .sd-fab{right:14px;bottom:14px;padding:6px;gap:0}
   .sd-fab .sd-fl{display:none}
   .sd-fab .sd-av{width:44px;height:44px}
-  .sd.up .sd-fab{bottom:86px}
+  /* "Hemen dene" çubuğu açıkken düğme çubukla aynı satırda durur (çubuk sağda yer bırakır) */
+  .sd.up .sd-fab{bottom:14px}
   .sd-panel,.sd.up .sd-panel{inset:0;width:auto;height:100%;border-radius:0;animation-name:sd-sheet}
   .sd.open .sd-fab{opacity:0;pointer-events:none}
   .sd-hd{padding-top:max(14px,env(safe-area-inset-top))}

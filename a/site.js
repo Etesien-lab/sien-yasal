@@ -218,7 +218,7 @@
   $('cmpBody').innerHTML = rows.map(([n, ...v]) => `<tr><td>${n}</td>${v.map(cell).join('')}</tr>`).join('');
 
   // 8) Kaydırınca belirme
-  const rvs = document.querySelectorAll('.feat .txt, .feat .box, .igwrap, .vcol, .timeline li, .plan, .qs details, .band h2, .band .sub, .vwrap');
+  const rvs = document.querySelectorAll('.feat .txt, .feat .box, .igwrap, .plan, .qs details, .band h2, .band .sub, .vwrap');
   rvs.forEach((el, i) => { el.classList.add('rv'); el.style.transitionDelay = `${(i % 3) * 90}ms`; });
   if (still || !('IntersectionObserver' in window)) rvs.forEach((el) => el.classList.add('in'));
   else {
@@ -226,11 +226,6 @@
     rvs.forEach((el) => io.observe(el));
   }
 
-  // 9) Bir gün: saat saat ilerleyen vurgu
-  const tli = [...document.querySelectorAll('#timeline li')];
-  if (!still && tli.length) loop($('timeline'), async () => {
-    for (const li of tli) { tli.forEach((x) => x.classList.toggle('now', x === li)); await sleep(1700); }
-  });
   // Tanıtım filmi: dokununca sesli oynar
   const film = $('film'), vplay = $('vplay');
   if (film && vplay) {
