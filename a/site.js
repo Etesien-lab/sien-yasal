@@ -235,5 +235,13 @@
       const p = film.play();
       if (p && p.catch) p.catch(() => {});
     });
+    // Girişteki "1 dakikada izle": filme kaydırır ve oynatır
+    document.querySelectorAll('[data-film]').forEach((a) => a.addEventListener('click', (e) => {
+      e.preventDefault();
+      // Yukarıdaki resimler yüklenince sayfa uzar; kaydırma bitince bir kez daha ortala
+      const go = () => film.scrollIntoView({ block: 'center' });
+      go(); setTimeout(go, 1000);
+      vplay.click();
+    }));
   }
 }

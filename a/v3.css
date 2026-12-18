@@ -510,3 +510,6 @@ footer a{padding-block:10px}
   .yside b{width:100%;margin:0}
   .yside a{border:1px solid var(--line);font-size:14px}
 }
+/* v36 giriş: film düğmesinde ikon ile yazı arası */
+.btn[data-film]{gap:8px}
+.btn[data-film] .si{width:16px;height:16px}
