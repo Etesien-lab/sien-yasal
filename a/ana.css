@@ -45,7 +45,7 @@
 .ana .ahero .acts{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:40px}
 .ana .prices{display:flex;justify-content:center;align-items:center;gap:10px 28px;flex-wrap:wrap;margin:28px 0 0;font-size:15px;color:var(--mute)}
 .ana .prices b{color:var(--ink);font-weight:700}
-.ana .prices a{display:inline-flex;align-items:center;gap:4px;color:var(--ink);font-weight:600;text-decoration:underline;text-decoration-color:var(--lime);text-decoration-thickness:3px;text-underline-offset:4px}
+.ana .prices a{display:inline-flex;align-items:center;gap:4px;min-height:44px;color:var(--ink);font-weight:600;text-decoration:underline;text-decoration-color:var(--lime);text-decoration-thickness:3px;text-underline-offset:4px}
 .ana .prices a i svg{width:16px;height:16px}
 .ana .trust{display:flex;justify-content:center;flex-wrap:wrap;gap:10px 24px;margin:14px 0 0;font-size:14px;color:var(--mute)}
 .ana .trust span{display:inline-flex;align-items:center;gap:7px}
@@ -130,7 +130,7 @@
 .ana .split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(40px,7vw,96px);align-items:center}
 .ana .afilm .vwrap{position:relative;margin:36px auto 0;width:min(320px,80%);border-radius:32px;overflow:hidden;background:var(--ink);border:1px solid var(--ink);box-shadow:var(--sh)}
 .ana .afilm video{display:block;width:100%;height:auto}
-.ana .vplay{position:absolute;left:50%;bottom:22px;translate:-50% 0;display:inline-flex;align-items:center;gap:8px;min-height:50px;padding:0 22px;border:1px solid var(--ink);border-radius:14px;background:var(--lime);color:var(--ink);font:inherit;font-weight:700;cursor:pointer;transition:transform .25s}
+.ana .vplay{white-space:nowrap;position:absolute;left:50%;bottom:22px;translate:-50% 0;display:inline-flex;align-items:center;gap:8px;min-height:50px;padding:0 22px;border:1px solid var(--ink);border-radius:14px;background:var(--lime);color:var(--ink);font:inherit;font-weight:700;cursor:pointer;transition:transform .25s}
 .ana .vplay:hover{transform:translateY(-2px)}
 .ana .vplay svg{width:20px;height:20px}
 .ana .vplay.hide{display:none}
@@ -260,13 +260,6 @@
 .ana .feats span{display:block;margin-top:6px;font-size:15px;color:var(--mute)}
 
 /* Güvenlik şeridi */
-.ana .guv{padding:clamp(64px,8vw,96px) 0}
-.ana .guv .aw{display:flex;gap:18px;align-items:flex-start;max-width:900px;padding-top:40px;border-top:1px solid var(--line)}
-.ana .guv .gi svg{width:36px;height:36px;color:var(--green)}
-.ana .guv p{margin:0;color:var(--mute)}
-.ana .guv b{color:var(--ink)}
-.ana .guv .gl{display:flex;gap:18px;flex:none;font-size:14px;font-weight:600}
-.ana .guv .gl a{color:var(--ink);text-decoration:underline;text-decoration-color:var(--lime);text-decoration-thickness:3px;text-underline-offset:4px;padding:8px 0}
 
 @media(max-width:960px){
   .ana .hpts{grid-template-columns:minmax(0,1fr);max-width:560px}
@@ -277,15 +270,29 @@
   .ana .feats{grid-template-columns:repeat(2,minmax(0,1fr))}
   .ana .split,.ana .flow,.ana .dgrid{grid-template-columns:minmax(0,1fr)}
   .ana .dshop{order:2}
-  .ana .guv .aw{flex-wrap:wrap}
+  .ana .ahero{display:flex;flex-direction:column;padding-bottom:0}
+  .ana .hbg{order:1;position:relative;inset:auto;z-index:0;height:480px;margin-top:36px;padding-top:0;opacity:1;-webkit-mask-image:linear-gradient(#000 40%,transparent 100%);mask-image:linear-gradient(#000 40%,transparent 100%)}
+  .ana .htxt::before{display:none}
+  .ana .phone3{--w:min(56vw,380px)}
+  .ana .ig .split{margin-inline:16px}
 }
 @media(max-width:560px){
   .ana{font-size:16px}
   .ana .ahero{padding-top:40px}
   .ana .ahero h1{font-size:clamp(30px,8.6vw,38px)}
-  .ana .hpts li{padding:16px}
-  .ana .phone3{--w:min(96vw,420px)}
-  .ana .hbg{padding-top:250px;opacity:.3}
+  .ana .hpts li{padding:14px 16px}
+  .ana .phone3{--w:min(78vw,310px)}
+  .ana .hbg{height:400px}
+  .ana .hpts{margin-top:32px;gap:12px}
+  .ana .hpts li{font-size:15px;box-shadow:0 3px 0 var(--ink)}
+  .ana .hpts i{width:40px;height:40px}
+  .ana .ahero .acts{margin-top:28px}
+  .ana .flow{gap:14px;margin-top:32px}
+  .ana .fcard{display:grid;grid-template-columns:auto minmax(0,1fr);column-gap:16px;padding:20px;border-radius:22px;box-shadow:0 4px 0 var(--ink)}
+  .ana .fcard .fi{grid-row:1/4;margin:2px 0 0}
+  .ana .fcard .fi svg{width:32px;height:32px}
+  .ana .fcard h3{font-size:20px;margin:2px 0 4px}
+  .ana .fcard p{font-size:15px}
   .ana .ahero .h1s{font-size:15px}
   .ana .prices{gap:8px 18px}
   .ana .aplan{padding:26px 22px}
@@ -399,3 +406,21 @@
   .ana .gstage.s3 .gtrk.a .gdot{left:0;top:calc(100% - 34px)}
   .ana .gstage.s5 .gtrk.b .gdot{left:0;top:0}
 }
+
+/* Güvenlik ve KVKK */
+.ana .guv{padding:clamp(72px,9vw,120px) 0 clamp(64px,8vw,96px)}
+.ana .gvgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px;margin-top:40px}
+.ana .gvbox{padding:clamp(24px,3vw,36px);border:1px solid var(--ink);border-radius:28px;background:#fff;box-shadow:var(--sh)}
+.ana .gvbox:last-child{background:var(--soft)}
+.ana .gvt{display:inline-flex;align-items:center;gap:10px;margin:0 0 18px;padding:6px 14px;border-radius:999px;background:var(--ink);color:#fff;font-weight:700;font-size:15px}
+.ana .gvt svg{width:18px;height:18px;color:var(--lime)}
+.ana .gvl{list-style:none;margin:0;padding:0;display:grid;gap:16px}
+.ana .gvl li{display:flex;gap:14px;align-items:flex-start;font-size:14.5px;line-height:1.5;color:var(--mute)}
+.ana .gvl li>i{flex:none;margin-top:1px;color:var(--green)}
+.ana .gvl li>i svg{width:24px;height:24px}
+.ana .gvl b{display:block;color:var(--ink);font-size:16px;font-weight:700;margin-bottom:1px}
+.ana .gvl em{font-style:normal;font-size:11.5px;font-weight:700;margin-left:6px;padding:2px 8px;border-radius:999px;background:var(--lime);vertical-align:2px}
+.ana .gvl .soon>i{color:var(--mute)}
+.ana .guv .gl{display:flex;justify-content:center;flex-wrap:wrap;gap:4px 24px;margin:28px 0 0;font-size:14.5px;font-weight:600}
+.ana .guv .gl a{display:inline-flex;align-items:center;min-height:44px;color:var(--ink);text-decoration:underline;text-decoration-color:var(--lime);text-decoration-thickness:3px;text-underline-offset:4px}
+@media(max-width:860px){.ana .gvgrid{grid-template-columns:minmax(0,1fr)}}
