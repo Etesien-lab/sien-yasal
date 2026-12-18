@@ -10,9 +10,6 @@ nav a:hover,.ddb:hover,.dd.open .ddb{color:#fff;background:#18222f}
 @media(max-width:980px){.openbtn .lg{display:inline}.openbtn .sh{display:none}}
 @media(max-width:520px){.openbtn .lg{display:none}.openbtn .sh{display:inline}}
 @media(min-width:981px){.ddm{width:560px}}
-
-/* Fiyatlar: girişin hemen altında */
-.price{padding-block:clamp(56px,7vw,96px)}
 .plan .perday{font-size:14px;font-weight:700;color:var(--acc);margin-top:8px}
 .plan.star .perday{color:#FB923C}
 
@@ -38,13 +35,9 @@ nav a:hover,.ddb:hover,.dd.open .ddb{color:#fff;background:#18222f}
 /* Tanıtım filmi */
 .film .w{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:clamp(32px,6vw,80px);align-items:center}
 .film .eyebrow .si{width:17px;height:17px}
-.vwrap{position:relative;width:min(300px,72vw);aspect-ratio:9/16;border-radius:28px;overflow:hidden;background:#0b121b;border:6px solid #111418;box-shadow:0 30px 60px -36px rgba(0,0,0,.6)}
-.vwrap video{width:100%;height:100%;object-fit:cover;display:block;background:#0b121b}
-.vplay{position:absolute;inset:auto 0 22px;margin:auto;width:max-content;display:flex;align-items:center;gap:10px;padding:12px 20px 12px 14px;border:0;border-radius:999px;background:rgba(255,255,255,.95);color:#111418;font:700 15px Manrope,system-ui,sans-serif;cursor:pointer;box-shadow:0 10px 24px -10px rgba(0,0,0,.6);transition:transform .2s,background .2s}
 .vplay .si{width:30px;height:30px;padding:8px;border-radius:50%;background:var(--acc);color:#fff}
-.vplay:hover{transform:scale(1.04);background:#fff}
 .vwrap.on .vplay{display:none}
-@media(max-width:760px){.film .w{grid-template-columns:minmax(0,1fr);justify-items:center;text-align:left}.film .ftxt{justify-self:stretch}}
+@media(max-width:760px){.film .w{grid-template-columns:minmax(0,1fr);justify-items:center;text-align:left}}
 
 /* Özellik sayfası: giriş */
 .fhero3{background:linear-gradient(180deg,#fff,var(--bg));border-bottom:1px solid var(--line);padding:clamp(28px,4vw,48px) 0 clamp(48px,6vw,80px)}
@@ -342,11 +335,7 @@ label{display:block;font-size:12px;font-weight:700;color:var(--mute);margin:10px
 /* hareket azaltma */
 @media(prefers-reduced-motion:reduce){.cur3{display:none}.chart3 i{height:var(--h)}#cn i{width:var(--w)}}
 @media(max-width:760px){.lb3{grid-template-columns:minmax(0,1fr) minmax(0,.75fr)}.paper3 .sheet3{width:100%;height:auto}.paper3 .sheet3.roll{width:70%;height:auto}}
-
-/* Ana sayfa: özellik bölümünden sayfasına bağlantı */
-.more3{display:inline-flex;align-items:center;gap:8px;margin-top:22px;font-weight:700;font-size:15px;color:var(--acc);text-decoration:none;border-bottom:2px solid transparent;padding-bottom:2px;transition:gap .2s,border-color .2s}
 .more3 .si{width:18px;height:18px}
-.more3:hover{gap:12px;border-color:currentColor}
 
 
 /* Instagram: gerçek gönderi görünümü */
@@ -373,20 +362,6 @@ label{display:block;font-size:12px;font-weight:700;color:var(--mute);margin:10px
 
 @media(max-width:760px){.post3{grid-template-columns:minmax(0,1fr)}.pimg3{display:none}}
 
-/* Güvenlik */
-.guven3{background:#fff;border-block:1px solid var(--line)}
-
-
-
-
-
-
-
-
-.sgl3{display:flex;flex-wrap:wrap;gap:10px 22px;margin-top:26px;font-size:15px;font-weight:700}
-.sgl3 a{color:var(--acc);text-decoration:none}
-.sgl3 a:hover{text-decoration:underline}
-
 
 nav a,.ddb{white-space:nowrap}
 @media(min-width:981px) and (max-width:1320px){.openbtn .lg{display:none}.openbtn .sh{display:inline}}
@@ -410,7 +385,6 @@ nav a,.ddb{white-space:nowrap}
 .note.light a,.end .note a{color:#FB923C}
 .pcs3 .pc3.no span,.pcs3 .pc3.no{color:#6b7480}
 .ch3 small{color:#14804a}
-.acard .afield i{color:#6b6b68}
 .chat3 .ph3{color:#6b7480}
 .pbar3 span{color:#5e6876}
 .board .col p{white-space:nowrap}
@@ -431,15 +405,6 @@ nav a,.ddb{white-space:nowrap}
   #nav>a.hs .si{width:18px;height:18px;margin-right:4px}
   #nav .mcta{position:sticky;bottom:max(14px,env(safe-area-inset-bottom));z-index:1;margin:16px 0 14px;font-size:16px;min-height:52px;align-items:center;box-shadow:0 0 0 14px #0b121b,0 -16px 28px 8px #0b121b}
 }
-
-/* ===== v35 tasarım düzeltmeleri (2026-12-17) ===== */
-/* Girişte fiyat özeti: fiyatlar ilk ekranda görünsün */
-a.facts{display:flex;flex-wrap:wrap;align-items:flex-end;gap:12px 32px;text-decoration:none;color:#fff}
-a.facts>span{display:block;color:#fff;font-size:inherit}
-a.facts>span>span{display:block;font-size:13px;color:#8b94a0;margin-top:4px}
-a.facts em{font-style:normal;font-size:14.5px;font-weight:700;color:#FDBA74;display:inline-flex;align-items:center;gap:6px;min-height:44px}
-a.facts:hover em{text-decoration:underline;text-underline-offset:4px}
-@media(max-width:520px){a.facts{gap:10px 22px}a.facts em{width:100%;min-height:36px}}
 
 /* Hesap bandı açık zeminde */
 
@@ -463,12 +428,7 @@ a.facts:hover em{text-decoration:underline;text-underline-offset:4px}
   .others3 .fc .fd,.others3 .fc em{display:none}
   .others3 .fc b{font-size:15px}
 }
-
-/* Dokunma alanları: en az 44 px */
-.more3{min-height:44px}
-.steps li{min-height:40px;display:inline-flex;align-items:center}
 footer a{padding-block:10px}
-.sgl3 a{display:inline-flex;align-items:center;min-height:44px}
 
 /* Telefonda alt köşe: destek düğmesi "Hemen dene" çubuğuyla aynı satırda */
 @media(max-width:600px){
@@ -494,7 +454,6 @@ footer a{padding-block:10px}
 .ydoc{max-width:760px;font-size:16px;line-height:1.7;color:var(--ink)}
 .ydoc h1{font-size:clamp(28px,3.4vw,40px);line-height:1.15;margin:0 0 12px}
 .ydoc h2{font-size:21px;margin:40px 0 10px;letter-spacing:-.015em}
-.ydoc h3{font-size:17px;margin:24px 0 6px}
 .ydoc p,.ydoc ul,.ydoc ol{margin:0 0 14px}
 .ydoc ul{list-style:disc;padding-left:22px}
 .ydoc ol{list-style:decimal;padding-left:22px}
@@ -513,15 +472,7 @@ footer a{padding-block:10px}
 /* v36 giriş: film düğmesinde ikon ile yazı arası */
 .btn[data-film]{gap:8px}
 .btn[data-film] .si{width:16px;height:16px}
-/* v36 kısa ana sayfa: "Neler yapar?" listesi ve kısa güvenlik şeridi */
-.others3.neler .fc .fd{display:block}
-.others3.neler .fgrid{grid-template-columns:repeat(4,minmax(0,1fr))}
-.neler .fc .fd{font-size:14px}
-@media(max-width:900px){.others3.neler .fgrid{grid-template-columns:repeat(2,minmax(0,1fr))}}
-.guven3.kisa .gk{display:flex;gap:12px;align-items:flex-start;max-width:820px;margin:0;font-size:16px;line-height:1.55;color:var(--mute)}
-.guven3.kisa .gk b{color:var(--ink)}
 .guven3.kisa .gk .si{flex:none;width:22px;height:22px;margin-top:2px;color:var(--acc)}
-.guven3.kisa .sgl3{margin-top:14px}
 
 /* ================= v37 beyaz, sade tema =================
    Üst menü şeffaf (kayınca beyaz), yazılar siyah, koyu bantlar açık,
@@ -565,24 +516,9 @@ footer a{padding-block:10px}
   #hdr #nav>a:not(.mcta){color:var(--ink);border-color:var(--line)}
   #hdr #nav .mcta{color:#fff;box-shadow:0 0 0 14px #fff,0 -16px 28px 8px #fff}
 }
-
-/* Giriş: beyaz zemin, ışık/parlama yok */
-.hero.dark{background:#fff;color:var(--ink);border-bottom:1px solid var(--line)}
-.hero.dark .grid-bg{display:none}
-.hero.dark h1{color:var(--ink)}
-.hero.dark h1 em{color:var(--acc);text-shadow:none}
-.hero.dark .lead{color:var(--mute)}
-.hero.dark .pill{border-color:var(--line);color:var(--mute)}
-.hero.dark .pill i{background:var(--acc);animation:none;box-shadow:none}
 .hero.dark .btn.ghost{color:var(--ink);border-color:var(--line)}
 .hero.dark .btn.ghost:hover{border-color:var(--ink);transform:translateY(-2px)}
-.hero.dark a.facts,.hero.dark a.facts>span{color:var(--ink)}
-.hero.dark a.facts>span>span{color:var(--mute)}
-.hero.dark a.facts em{color:var(--acc)}
-.hero.dark .facts{border-top-color:var(--line)}
-.hero.dark .steps li{border-color:var(--line);color:var(--mute);background:#fff}
 .hero.dark .steps li.on{background:var(--ink);border-color:var(--ink);color:#fff}
-.hero.dark .float{border:1px solid var(--line);box-shadow:0 16px 32px -22px rgba(14,22,33,.35);animation:none}
 .btn.hot,.dark .btn.hot,.hero.dark .btn.hot{box-shadow:none}
 .btn.hot:hover,.dark .btn.hot:hover{box-shadow:0 8px 18px -10px rgba(234,88,12,.5)}
 
@@ -614,18 +550,16 @@ footer .flogo{height:30px;width:auto}
 .others3 .fc:hover b{color:var(--acc)}
 
 /* ================= v38 ana renkler: siyah + turuncu =================
-   Ana düğmeler siyah, vurgu turuncu. Küçük yazıda koyu turuncu (#C2410C, beyaz zeminde okunur),
+   Ana düğmeler koyu turuncu (2026-12-18: tek eylem rengi), vurgu turuncu. Küçük yazıda koyu turuncu (#C2410C, beyaz zeminde okunur),
    büyük başlık ve ikonlarda canlı turuncu (#EA580C). Logo "i": #F26A1B. */
 :root{--ink:#111418;--night:#111418;--acc:#C2410C;--accs:#FFF1E8;--blue:#C2410C;--blue2:#EA580C;--bluesoft:#FFF1E8}
-.btn.hot,.dark .btn.hot,.hero.dark .btn.hot,#hdr .cta,#hdr #nav .mcta{background:#111418;color:#fff}
-.btn.hot:hover,.dark .btn.hot:hover,#hdr .cta:hover{background:#C2410C;color:#fff;box-shadow:none}
-.hero.dark h1 em{color:#EA580C}
-.hero.dark .pill i{background:#EA580C}
+.btn.hot,.dark .btn.hot,.hero.dark .btn.hot,#hdr .cta,#hdr #nav .mcta{background:#C2410C;color:#fff}
+.btn.hot:hover,.dark .btn.hot:hover,#hdr .cta:hover{background:#9A3412;color:#fff;box-shadow:none}
 /* Hesap sayfası da beyaz */
 .acct.dark{background:#fff;color:var(--ink);border-bottom:1px solid var(--line)}
-.acct.dark h1,.acct.dark h2{color:var(--ink)}
-.acct.dark h1 em,.acct.dark h2 em{color:#EA580C}
-.acct.dark .sub,.acct.dark .lead{color:var(--mute)}
+.acct.dark h1{color:var(--ink)}
+.acct.dark h1 em{color:#EA580C}
+.acct.dark .sub{color:var(--mute)}
 .acct.dark .eyebrow{color:var(--acc)}
 .acct.dark .asteps span{color:var(--mute)}
 .acct.dark .asteps li::before{background:var(--accs);border-color:transparent;color:var(--acc)}
