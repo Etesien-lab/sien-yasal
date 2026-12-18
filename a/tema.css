@@ -3,23 +3,23 @@
 :root{--ink:#191A23;--night:#191A23;--acc:#191A23;--mute:#575A63;--line:#E6E6E6;--soft:#F3F3F3;--lime:#B9FF66;--green:#2F6B0F}
 body{color:var(--ink)}
 
-/* Düğmeler: siyah, üzerine gelince yeşil */
+/* Düğmeler: "7 gün ücretsiz dene" yeşil (siyah çerçeve + sert gölge), üzerine gelince siyah */
 .btn{border-radius:14px;font-weight:600}
-.btn.hot,.dark .btn.hot,.hero.dark .btn.hot,#hdr .cta,#hdr #nav .mcta{background:var(--ink);color:#fff;border:1px solid var(--ink)}
-.btn.hot:hover,.dark .btn.hot:hover,.hero.dark .btn.hot:hover,#hdr .cta:hover{background:var(--lime);color:var(--ink);box-shadow:0 4px 0 var(--ink);transform:translateY(-2px)}
+.btn.hot,.dark .btn.hot,.hero.dark .btn.hot,#hdr .cta,#hdr #nav .mcta{background:var(--lime);color:#000;border:1px solid var(--ink);box-shadow:0 3px 0 var(--ink);font-weight:700}
+.btn.hot:hover,.dark .btn.hot:hover,.hero.dark .btn.hot:hover,#hdr .cta:hover,#hdr #nav .mcta:hover{background:var(--ink);color:#fff;box-shadow:0 5px 0 var(--ink);transform:translateY(-2px)}
 .btn.sec,.btn.ghost{border-radius:14px;border:1px solid var(--ink);color:var(--ink)}
 .btn.sec:hover,.btn.ghost:hover{background:var(--lime)}
 
 /* Üst menü: beyaz; solda logo, yazılar sağda */
 #hdr,#hdr.scrolled,#hdr.open{background:#fff;border-bottom:1px solid var(--line);backdrop-filter:none;-webkit-backdrop-filter:none}
-#hdr .w{max-width:1360px}
+#hdr .w{max-width:none;padding-inline:clamp(20px,3vw,48px)}
 #hdr .logo img{height:32px;width:auto}
 #hdr nav{margin-left:auto}
-#hdr nav a:not(.btn),#hdr .ddb{font-size:15px;font-weight:500;color:var(--ink);isolation:isolate}
+#hdr nav a:not(.btn),#hdr .ddb{font-size:15.5px;font-weight:600;letter-spacing:-.01em;color:#000;isolation:isolate}
 #hdr nav>a:not(.btn)::after,#hdr .ddb::after{left:8px;right:8px;bottom:9px;height:8px;border-radius:2px;background:var(--lime);z-index:-1}
-#hdr nav>a:not(.btn):hover,#hdr .ddb:hover{color:var(--ink)}
-#hdr .cta{border-radius:12px;font-weight:600;transition:background .2s,color .2s,transform .2s,box-shadow .2s}
-#hdr .openbtn{border:1px solid var(--ink);border-radius:12px;font-weight:600}
+#hdr nav>a:not(.btn):hover,#hdr .ddb:hover{color:#000}
+#hdr .cta{border-radius:12px;transition:background .2s,color .2s,transform .2s,box-shadow .2s}
+#hdr .openbtn{border:1px solid var(--ink);border-radius:12px;font-weight:700;color:#000}
 #hdr .openbtn:hover{background:var(--lime);border-color:var(--ink)}
 #hdr .openbtn .oi{background:none;border-radius:0;width:22px;height:22px}
 #hdr .openbtn .oi img{width:22px}
@@ -36,6 +36,10 @@ footer .flogo{display:inline-block;padding:0}
 footer .flogo img{height:30px;width:auto}
 footer .fcols{display:flex;flex-wrap:wrap;gap:28px 72px}
 footer .f2{display:grid;grid-template-columns:repeat(2,auto);column-gap:36px}
+footer b.fsien{padding:4px 8px 5px}
+/* Telefonda son satır destek düğmesinin altında kalmasın */
+@media(max-width:600px){footer .copy{padding-right:64px}}
+footer b.fsien img{display:block;height:15px;width:auto}
 footer b{display:inline-block;margin-bottom:12px;padding:1px 8px;border-radius:6px;background:var(--lime);color:var(--ink);font-size:14px;font-weight:700}
 footer .fcols>div{display:flex;flex-direction:column;align-items:flex-start}
 footer .fcols>div.ff{display:block}
@@ -59,3 +63,26 @@ footer .copy{width:100%;margin:0;padding-top:20px;border-top:1px solid var(--lin
 .sss details[open] summary::after{transform:rotate(45deg);background:var(--lime)}
 .sss details p{margin:0;padding:0 0 20px;color:#292A32}
 .sss details a{color:var(--ink);text-decoration-color:var(--lime);text-decoration-thickness:3px}
+
+/* Özellik sayfaları: ana sayfayla aynı yeşil-siyah dil */
+.fhero3 .eyebrow{display:inline-flex;padding:5px 12px;border-radius:999px;background:var(--lime);color:#000;letter-spacing:.06em}
+.fhero3 .eyebrow .si{color:#000}
+.fhs .ticks li::before{background-color:var(--lime);background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 18 18'%3E%3Cpath d='M5 9.3l2.6 2.6L13 6.6' fill='none' stroke='%23191A23' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");box-shadow:inset 0 0 0 1px var(--ink)}
+.caps3 span{border-color:var(--ink);color:var(--ink)}
+.caps3 span.on{background:var(--lime);border-color:var(--ink);color:#000;box-shadow:0 3px 0 var(--ink)}
+.caps3 span.on i{background:var(--ink);color:#fff}
+.caps3 span.done i{background:#F0FFE0;color:var(--green)}
+.panel3{border:1px solid var(--ink);box-shadow:0 8px 0 var(--ink)}
+.how3 h2,.others3 h2{display:inline-block;padding:0 .2em;border-radius:10px;background:var(--lime)}
+.hs3 li{border-color:var(--ink);background:var(--soft);box-shadow:0 4px 0 var(--ink)}
+.hs3 li::before{background:var(--lime);color:#000;box-shadow:inset 0 0 0 1px var(--ink)}
+.hs3 span{color:#292A32}
+.plan3{border-color:var(--ink);box-shadow:0 4px 0 var(--ink)}
+.pc3{border-color:var(--ink);background:#fff}
+.pc3 span{color:var(--green)}
+.plan3>a{text-decoration:underline;text-decoration-color:var(--lime);text-decoration-thickness:3px;text-underline-offset:4px}
+.others3 .fc{border:1px solid var(--line);background:#fff;padding:18px}
+.others3 .fc .fi{color:var(--green)}
+.others3 .fc:hover{background:#fff;border-color:var(--ink);box-shadow:0 5px 0 var(--ink)}
+.others3 .fc:hover b{color:#000}
+.others3 .fc em{text-decoration:underline;text-decoration-color:var(--lime);text-decoration-thickness:3px;text-underline-offset:4px}

@@ -7,20 +7,20 @@
 .sd-av img{width:100%;height:100%;object-fit:cover;display:block}
 
 /* Açma düğmesi */
-.sd-fab{position:fixed;right:20px;bottom:20px;z-index:70;display:flex;align-items:center;gap:10px;padding:7px 18px 7px 7px;border:0;border-radius:999px;background:var(--sd-navy);color:#fff;cursor:pointer;font-weight:700;font-size:15px;box-shadow:0 14px 34px -12px rgba(14,22,33,.55),0 0 0 1px rgba(255,255,255,.06) inset;transition:transform .25s cubic-bezier(.2,.8,.2,1),bottom .35s cubic-bezier(.2,.8,.2,1),box-shadow .25s}
+.sd-fab{position:fixed;right:20px;bottom:20px;z-index:70;display:flex;align-items:center;gap:10px;padding:7px 18px 7px 7px;border:0;border-radius:999px;background:var(--sd-navy);color:#fff;cursor:pointer;font-weight:700;font-size:15px;box-shadow:0 14px 34px -12px rgba(14,22,33,.55),0 0 0 1px rgba(255,255,255,.06) inset;transition:transform .25s cubic-bezier(.2,.8,.2,1),opacity .25s,box-shadow .25s}
 .sd-fab .sd-av{width:38px;height:38px;position:relative;overflow:visible}
 .sd-fab .sd-av img{border-radius:50%}
 .sd-fab .sd-av::after{content:"";position:absolute;right:-1px;bottom:1px;width:10px;height:10px;border-radius:50%;background:#2ecc71;box-shadow:0 0 0 2px var(--sd-navy)}
 .sd-fab:hover{transform:translateY(-2px);box-shadow:0 18px 38px -12px rgba(14,22,33,.6),0 0 0 1px rgba(70,211,184,.35) inset}
 .sd-fab:focus-visible{outline:3px solid #B9FF66;outline-offset:3px}
 .sd.open .sd-fab{transform:scale(.92)}
-.sd.up .sd-fab{bottom:92px}
 body.menu-open .sd-fab{opacity:0;pointer-events:none}
+/* Telefonda ana sayfanın ilk ekranında fiyatların üstüne binmesin; biraz kaydırınca çıkar */
+.sd.uzak .sd-fab{opacity:0;pointer-events:none;transform:translateY(12px)}
 
 /* Panel */
 .sd-panel{position:fixed;right:20px;bottom:88px;z-index:80;width:384px;height:min(620px,calc(100vh - 120px));height:min(620px,calc(100dvh - 120px));display:flex;flex-direction:column;background:#fff;border-radius:20px;overflow:hidden;box-shadow:0 30px 70px -20px rgba(14,22,33,.45),0 0 0 1px rgba(14,22,33,.06);animation:sd-in .28s cubic-bezier(.2,.8,.2,1)}
 .sd-panel[hidden]{display:none}
-.sd.up .sd-panel{bottom:160px;height:min(620px,calc(100dvh - 190px))}
 @keyframes sd-in{from{opacity:0;transform:translateY(14px) scale(.98)}to{opacity:1;transform:none}}
 .sd-hd{display:flex;align-items:center;gap:11px;padding:14px 12px 14px 16px;background:var(--sd-navy);color:#fff;flex:none}
 .sd-hd .sd-av{width:40px;height:40px}
@@ -91,9 +91,7 @@ body.menu-open .sd-fab{opacity:0;pointer-events:none}
   .sd-fab{right:14px;bottom:14px;padding:6px;gap:0}
   .sd-fab .sd-fl{display:none}
   .sd-fab .sd-av{width:44px;height:44px}
-  /* "Hemen dene" çubuğu açıkken düğme çubukla aynı satırda durur (çubuk sağda yer bırakır) */
-  .sd.up .sd-fab{bottom:14px}
-  .sd-panel,.sd.up .sd-panel{inset:0;width:auto;height:100%;border-radius:0;animation-name:sd-sheet}
+  .sd-panel{inset:0;width:auto;height:100%;border-radius:0;animation-name:sd-sheet}
   .sd.open .sd-fab{opacity:0;pointer-events:none}
   .sd-hd{padding-top:max(14px,env(safe-area-inset-top))}
   .sd-log{padding-bottom:max(20px,env(safe-area-inset-bottom))}
