@@ -2,19 +2,19 @@
 // Tamamen tarayıcıda çalışır, hiçbir yere istek göndermez. Kurallar ve metinler gerçek botla aynıdır:
 // mesaj: supabase/migrations/20261211120000_instagram.sql (ig_bot_reply) + src/data/instagram.ts DEFAULT_RULES,
 // yorum: DEFAULT_COMMENT_RULES (emoji'siz), e-posta: supabase/functions/mail (DEFAULT_MESSAGES, STEP_SUBJECT, FLOW).
-// ÖRNEK kurallar (EXTRA): bir dükkanın uygulamada kendi yazacağı türden ek cevaplar; düğme olarak gösterilmez.
+// ÖRNEK kurallar (EXTRA): bir dükkânın uygulamada kendi yazacağı türden ek cevaplar; düğme olarak gösterilmez.
 {
   const $ = (id) => document.getElementById(id);
   const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
   const norm = (t) => (t || '').replace(/[İIıŞşĞğÜüÖöÇçÂâÎî]/g, (c) => 'iiissgguuooccaaii'['İIıŞşĞğÜüÖöÇçÂâÎî'.indexOf(c)]).toLowerCase();
   const has = (keywords, t) => keywords.split(',').some((w) => norm(w.trim()) && t.includes(norm(w.trim())));
-  // ---------------------------------------------------------------- dükkan bilgisi
+  // ---------------------------------------------------------------- dükkân bilgisi
   const form = $('dshop');
   const shop = () => {
     const v = (n) => form.elements[n].value.trim();
     const price = (n) => Math.max(0, Math.min(9999999, parseInt(v(n).replace(/\D/g, ''), 10) || 0));
     const products = [[v('p1'), price('f1')], [v('p2'), price('f2')]].filter(([n]) => n);
-    return { name: v('shop') || 'Dükkanın', products };
+    return { name: v('shop') || 'Dükkânın', products };
   };
   const tl = (n) => n.toLocaleString('tr-TR');
   const priceList = (s) => [...s.products].sort((a, b) => a[1] - b[1] || a[0].localeCompare(b[0], 'tr'))
@@ -174,7 +174,7 @@
     step = b.dataset.s; [...$('dsteps').children].forEach((x) => x.setAttribute('aria-pressed', String(x === b))); mail();
   });
 
-  // ---------------------------------------------------------------- sekmeler ve dükkan değişince
+  // ---------------------------------------------------------------- sekmeler ve dükkân değişince
   const tabs = [...document.querySelectorAll('#dene .dtabs button')];
   tabs.forEach((b) => b.addEventListener('click', () => {
     tabs.forEach((x) => x.setAttribute('aria-selected', String(x === b)));

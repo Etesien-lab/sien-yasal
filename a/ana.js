@@ -80,7 +80,7 @@
     }
     clock.textContent = '03:13'; dmn.classList.add('show'); await sleep(4200);
   });
-  // Gece sahnesi: müşteri yazar, mesaj Sien'e düşer, bot sipariş açıp cevaplar; dükkan sahibi uyur
+  // Gece sahnesi: müşteri yazar, mesaj Sien'e düşer, bot sipariş açıp cevaplar; dükkân sahibi uyur
   const gs = document.getElementById('gstage');
   const gset = (n) => { for (let k = 1; k <= 6; k++) gs.classList.toggle(`s${k}`, k <= n); };
   if (still) gset(6);

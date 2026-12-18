@@ -15,9 +15,6 @@ p{margin:0}
 .band{padding-block:clamp(72px,9vw,120px)}
 .eyebrow{font-size:14px;font-weight:700;color:var(--acc);margin-bottom:14px}
 .sub{color:var(--mute);font-size:18px;margin-top:14px;max-width:40em}
-.note{font-size:14px;color:var(--mute);margin-top:22px}
-.note.light{color:#a5a39d}
-.note a{color:inherit}
 
 .btns{display:flex;flex-wrap:wrap;gap:12px;margin-top:32px}
 .btns.center{justify-content:center}
@@ -142,11 +139,6 @@ tbody tr:hover{background:var(--bg)}
 td.y{color:var(--ok);font-weight:800}
 td.n{color:#b9b7b1}
 
-.end{background:var(--night);color:#fff;text-align:center}
-.end h2,.end .sub{margin-inline:auto}
-.end .sub{color:#bdbbb6}
-.endfox{width:84px;height:84px;margin:0 auto 22px;border-radius:50%;background:#e6f3ef;animation:bob 3s ease-in-out infinite}
-@keyframes bob{50%{transform:translateY(-8px)}}
 
 footer{background:#080808;color:#9aa3ae;font-size:14px}
 footer .w{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr) minmax(0,1fr);gap:32px;padding-block:52px}
@@ -213,8 +205,6 @@ a:focus-visible{outline-color:#191A23}
 .badge{background:#fff;color:#191A23;border:1px solid #191A23;border-radius:999px}
 .plan.star .soon{background:#1e2937;color:#ccc}
 
-.end{background:#191A23}
-.endfox{display:none}
 .igpost .ph{display:flex;align-items:center;gap:8px;padding:10px 12px}
 .igpost .ph b{font-size:13px}
 .igpost .ph em{margin-left:auto;font-style:normal;color:var(--mute);font-size:11px}
@@ -266,8 +256,6 @@ a:focus-visible{outline-color:var(--acc)}
 
 /* bir gün */
 
-.end{background:radial-gradient(ellipse 50% 70% at 50% 100%,rgba(47,107,15,.25),transparent 70%),#191A23}
-.endfox{display:block}
 nav a.login{color:#fff;border:1px solid #2c3a4c;margin-left:6px}
 nav a.login:hover{border-color:#fff}
 @media(max-width:700px){header nav{display:flex}header nav a{display:none}header nav a.login{display:inline-flex;margin-left:auto}header .cta{margin-left:8px}}
@@ -339,7 +327,6 @@ button.btn{border:0;cursor:pointer;font:inherit;font-weight:700}
 @media(max-width:480px){header .login{padding:8px 11px;font-size:14px}header .cta{padding:9px 13px;font-size:14px}}
 /* v12: sade menü, özellikler listesi, ikonlar, neon kaldırıldı */
 .si{width:18px;height:18px;flex:none;display:inline-block;vertical-align:middle}
-.end{background:#191A23}
 .acct::before{display:none}
 .plan.star,.btn.hot,.dark .btn.hot{box-shadow:none}
 header .w{gap:14px}
@@ -443,5 +430,5 @@ header .cta:hover{box-shadow:0 0 0 4px rgba(47,107,15,.16)}
 .acard{box-shadow:0 40px 80px -30px rgba(0,0,0,.6),0 0 0 1px rgba(26,156,135,.18),0 0 60px -20px rgba(47,107,15,.35)}
 /* Pro kartı: çok hafif turuncu ışık */
 .plan.star{box-shadow:0 24px 60px -34px rgba(47,107,15,.55)}
-.note a,.anote a{color:var(--blue)}
+.anote a{color:var(--blue)}
 
