@@ -16,4 +16,7 @@
   document.addEventListener('click', (e) => { if (!dd.contains(e.target)) setDd(false); });
   document.addEventListener('keydown', (e) => { if (e.key === 'Escape') { setMenu(false); setDd(false); } });
   matchMedia('(min-width: 981px)').addEventListener('change', (m) => { if (m.matches) setMenu(false); });
+  // Üst menü şeffaf başlar; sayfa kayınca beyaz zemin alır (yazılar içeriğe karışmasın)
+  const onScroll = () => hdr.classList.toggle('scrolled', scrollY > 8);
+  addEventListener('scroll', onScroll, { passive: true }); onScroll();
 }
