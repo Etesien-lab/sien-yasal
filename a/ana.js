@@ -1,4 +1,4 @@
-// Ana sayfa (2026-12-18 tasarımı): ikonlar, dönen telefon, akış, Instagram mesajı, bot denemesi, film, sayaçlar
+// Ana sayfa (2026-12-18 tasarımı): ikonlar, dönen telefon, akış, Instagram mesajı, film, sayaçlar ("Kendin dene" deneme.js'te)
 {
   const I = {
     tag: '<path d="M12.6 2.6a2 2 0 0 0-1.4-.6H4a2 2 0 0 0-2 2v7.2a2 2 0 0 0 .6 1.4l8.7 8.7a2.4 2.4 0 0 0 3.4 0l6.6-6.6a2.4 2.4 0 0 0 0-3.4z"/><circle cx="7.5" cy="7.5" r="1"/>',
@@ -28,18 +28,11 @@
     chart: '<path d="m22 7-8.5 8.5-5-5L2 17"/><path d="M16 7h6v6"/>',
     store: '<path d="M3 9l1.5-5h15L21 9M3 9v11h18V9M3 9h18M9 20v-6h6v6"/>',
     team: '<path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.9M16 3.1a4 4 0 0 1 0 7.8"/>',
+    mail: '<rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 6L2 7"/>',
+    send: '<path d="M22 2 11 13M22 2l-7 20-4-9-9-4z"/>',
     help: '<circle cx="12" cy="12" r="9"/><path d="M9.1 9a3 3 0 0 1 5.8 1c0 2-3 3-3 3M12 17h.01"/>'
   };
   document.querySelectorAll('i[data-i]').forEach((el) => { el.innerHTML = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${I[el.dataset.i]}</svg>`; });
-  const R = { 'Fiyatlar': 'İsimli kolye ₺650, hediye kutusu ₺120. Hangisini istersin?', 'Sipariş ver': 'Harika! Ürün adını ve teslim şehrini yazar mısın? Siparişini hemen oluşturayım.', 'Kargom nerede': 'Sipariş numaranı yazarsan kargo durumunu hemen söylerim.' };
-  const msgs = document.getElementById('msgs');
-  document.getElementById('chips').addEventListener('click', (e) => {
-    const b = e.target.closest('button'); if (!b) return;
-    msgs.insertAdjacentHTML('beforeend', `<div class="m u">${b.textContent}</div>`);
-    const t = document.createElement('div'); t.className = 'm b typing'; t.innerHTML = '<i></i><i></i><i></i>'; msgs.appendChild(t);
-    setTimeout(() => { t.remove(); msgs.insertAdjacentHTML('beforeend', `<div class="m b pop">${R[b.textContent]}</div>`); }, 900);
-  });
-
   const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
   const vis = (el) => { el.dataset.on = '0'; new IntersectionObserver((es) => es.forEach((x) => { el.dataset.on = x.isIntersecting ? '1' : '0'; }), { threshold: .3 }).observe(el); };

@@ -9,9 +9,9 @@
 <link rel="icon" href="a/sien-logo.svg">
 <link rel="preload" href="a/manrope-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="a/site.css?v=14">
-<link rel="stylesheet" href="a/v3.css?v=39">
-<link rel="stylesheet" href="a/destek.css?v=39">
-<link rel="stylesheet" href="a/ana.css?v=39">
+<link rel="stylesheet" href="a/v3.css?v=40">
+<link rel="stylesheet" href="a/destek.css?v=40">
+<link rel="stylesheet" href="a/ana.css?v=40">
 </head>
 <body>
 <header id="hdr">
@@ -140,16 +140,48 @@
   </div></div>
 </div></section>
 
-<section class="demo" id="dene"><div class="aw" style="text-align:center">
-  <p class="kicker"><i data-i="play"></i>Kendin dene</p>
-  <h2 class="rv">Botu şimdi dene.</h2>
-  <p class="mute" style="margin-top:16px">Müşteri gibi yaz, Sien'in nasıl cevap verdiğini gör.</p>
-  <div class="abox rv">
-    <div class="top"><i></i><span>ece.tasarim<small>Örnek dükkan · Instagram</small></span></div>
-    <div class="msgs" id="msgs"><div class="m b">Merhaba! Sana nasıl yardımcı olabilirim?</div></div>
-    <div class="chips" id="chips"><button type="button">Fiyatlar</button><button type="button">Sipariş ver</button><button type="button">Kargom nerede</button></div>
+<section class="demo" id="dene"><div class="aw">
+  <div class="dhead">
+    <p class="kicker"><i data-i="play"></i>Kendin dene</p>
+    <h2 class="rv">Botu ve e-postayı şimdi dene.</h2>
+    <p class="mute">Dükkanını yaz, müşteri gibi mesaj at. Botun ne cevap vereceğini ve müşterine giden e-postayı gör. Bu bir deneme: hiçbir yere mesaj gitmez.</p>
   </div>
-  <span class="tag">Taslak: burada çalışan küçük demo olacak (Instagram ve e-posta)</span>
+  <div class="dgrid">
+    <form class="dshop" id="dshop" autocomplete="off">
+      <p class="dt"><i data-i="store"></i>Dükkanın</p>
+      <label>Dükkan adı<input name="shop" value="Ece Tasarım" maxlength="40"></label>
+      <div class="dpair"><label>Ürün<input name="p1" value="İsimli kolye" maxlength="30"></label><label>Fiyat (₺)<input name="f1" value="650" inputmode="numeric" maxlength="7"></label></div>
+      <div class="dpair"><label>Ürün<input name="p2" value="Hediye kutusu" maxlength="30"></label><label>Fiyat (₺)<input name="f2" value="120" inputmode="numeric" maxlength="7"></label></div>
+      <p class="dnote">Gerçek botta cevapları ve ürünleri uygulamadan sen yazarsın. Burada Sien'in hazır kurulumu var.</p>
+      <p class="dnote">Instagram botu ve müşteri e-postaları Pro ve Plus paketlerde.</p>
+    </form>
+    <div class="dpanel">
+      <div class="dtabs" role="tablist">
+        <button type="button" role="tab" aria-selected="true" data-t="dm"><i data-i="msg"></i>Mesaj</button>
+        <button type="button" role="tab" aria-selected="false" data-t="yorum"><i data-i="heart"></i>Yorum</button>
+        <button type="button" role="tab" aria-selected="false" data-t="mail"><i data-i="mail"></i>E-posta</button>
+      </div>
+      <div class="dview" id="d-dm">
+        <div class="dtop"><span class="dav" id="dav">E</span><span><b id="dname">ece.tasarim</b><small>Instagram mesajı · sen müşterisin</small></span><button type="button" class="dreset" id="dmReset">Baştan başla</button></div>
+        <div class="dmsgs" id="dmsgs" aria-live="polite"></div>
+        <div class="dquick" id="dquick"></div>
+        <form class="dsend" id="dsend"><input id="dtext" placeholder="Müşteri gibi yaz: fiyat ne kadar?" maxlength="200" aria-label="Mesaj yaz"><button type="submit" aria-label="Gönder"><i data-i="send"></i></button></form>
+      </div>
+      <div class="dview" id="d-yorum" hidden>
+        <div class="dpost"><div class="dpimg"><i data-i="tag"></i><b id="dpost">İsimli kolye</b><span id="dpprice">₺650</span></div>
+          <div class="dcoms" id="dcoms" aria-live="polite"></div>
+        </div>
+        <div class="dquick"><button type="button" data-c="Fiyatı ne kadar?">Fiyatı ne kadar?</button><button type="button" data-c="Çok güzel olmuş, elinize sağlık">Çok güzel olmuş</button><button type="button" data-c="Teşekkürler">Teşekkürler</button></div>
+        <form class="dsend" id="csend"><input id="ctext" placeholder="Gönderiye yorum yaz" maxlength="200" aria-label="Yorum yaz"><button type="submit" aria-label="Gönder"><i data-i="send"></i></button></form>
+      </div>
+      <div class="dview" id="d-mail" hidden>
+        <div class="dsteps" id="dsteps"><button type="button" data-s="new">Alındı</button><button type="button" data-s="production">Üretimde</button><button type="button" data-s="ready">Hazır</button><button type="button" data-s="shipped" aria-pressed="true">Kargoda</button><button type="button" data-s="delivered">Teslim</button></div>
+        <div class="dmeta"><span>Kimden: <b id="mfrom">Ece Tasarım</b></span><span>Konu: <b id="msubj"></b></span></div>
+        <div class="dmail" id="dmail"></div>
+        <p class="dnote">Otomatik e-posta açıksa, siparişin aşamasını uygulamada değiştirdiğinde bu e-posta müşterine kendiliğinden gider.</p>
+      </div>
+    </div>
+  </div>
 </div></section>
 
 <section style="padding-top:0"><div class="aw">
@@ -196,7 +228,8 @@
   </div>
 </footer>
 <script src="a/menu.js?v=2"></script>
-<script src="a/destek.js?v=39" defer></script>
-<script src="a/ana.js?v=39"></script>
+<script src="a/destek.js?v=40" defer></script>
+<script src="a/ana.js?v=40"></script>
+<script src="a/deneme.js?v=40"></script>
 </body>
 </html>
