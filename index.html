@@ -3,20 +3,21 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Sien · Sipariş, mesaj ve stok tek uygulamada</title>
-<meta name="description" content="Sien: Instagram ve Trendyol satıcıları için sipariş, mesaj ve stok tek uygulamada. Bot müşteriye cevap verir, stok kendiliğinden düşer.">
+<title>Sien · E-ticaret için stok, maliyet, iletişim ve bot otomasyonu</title>
+<meta name="description" content="Sien: e-ticaretle uğraşan her ölçekte işletme için stok, maliyet, iletişim ve bot otomasyonu. Pazar yeri siparişleri tek listede, barkodla stok, mesajlara bot cevap verir.">
 <meta name="google-site-verification" content="D7YVJB5A6pfmw_v3pt3AneSCfGSB0wmuzNB9liFGrRs">
-<link rel="icon" href="a/sien-logo.svg">
+<link rel="icon" href="a/sien-ikon-kucuk.svg">
 <link rel="preload" href="a/manrope-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="a/site.css?v=14">
-<link rel="stylesheet" href="a/v3.css?v=40">
-<link rel="stylesheet" href="a/destek.css?v=40">
-<link rel="stylesheet" href="a/ana.css?v=40">
+<link rel="stylesheet" href="a/v3.css?v=43">
+<link rel="stylesheet" href="a/destek.css?v=43">
+<link rel="stylesheet" href="a/tema.css?v=43">
+<link rel="stylesheet" href="a/ana.css?v=43">
 </head>
 <body>
 <header id="hdr">
   <div class="w">
-    <a class="logo" href="./" aria-label="Sien ana sayfa"><img src="a/sien-logo.svg" alt="sien" width="340" height="150"></a>
+    <a class="logo" href="./" aria-label="Sien ana sayfa"><img src="a/sien-logo-yatay.svg" alt="Sien" width="160" height="35"></a>
     <nav id="nav" aria-label="Site menüsü">
       <div class="dd" id="dd">
         <button class="ddb" type="button" aria-expanded="false" aria-controls="ddm">Özellikler<svg class="si" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
@@ -25,48 +26,76 @@
       <a href="#fiyatlar">Fiyatlar</a>
       <a href="#guven">Güvenlik</a>
       <a href="#tanitim">Tanıtım filmi</a>
-      <a href="#sss">Sorular</a>
+      <a href="sorular.html">Sorular</a>
       <a href="hesap.html" class="hs"><svg class="si" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="5"/><path d="M20 21a8 8 0 0 0-16 0"/></svg>Giriş yap</a>
       <a class="btn hot mcta" href="hesap.html?kayit">7 gün ücretsiz dene</a>
     </nav>
-    <a href="app/" target="_blank" rel="noopener" class="openbtn"><span class="oi"><img src="a/sien-logo.svg" alt=""></span><span class="ot"><span class="lg">Sien uygulamasını aç</span><span class="sh">Sien'i aç</span></span><svg class="oa" viewBox="0 0 16 16" aria-hidden="true"><path d="M5 11 11 5M6 5h5v5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+    <a href="app/" target="_blank" rel="noopener" class="openbtn"><span class="oi"><img src="a/sien-ikon.svg" alt=""></span><span class="ot"><span class="lg">Sien uygulamasını aç</span><span class="sh">Sien'i aç</span></span><svg class="oa" viewBox="0 0 16 16" aria-hidden="true"><path d="M5 11 11 5M6 5h5v5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
     <a class="cta" href="hesap.html?kayit">7 gün ücretsiz dene</a>
     <button class="burger" id="burger" type="button" aria-label="Menüyü aç" aria-expanded="false" aria-controls="nav"><svg class="si bm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg><svg class="si bx" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg></button>
   </div>
 </header>
 <main id="top" class="ana">
-<div class="ahero"><div class="aw hgrid">
-  <div class="htxt">
-    <h1>Siparişin, mesajın ve stoğun tek uygulamada<b>.</b></h1>
-    <p class="asub mute">Bot müşteriye cevap verir, sipariş listeye düşer, satınca stok kendiliğinden azalır.</p>
-    <div class="acts">
-      <a class="abtn p" href="hesap.html?kayit">7 gün ücretsiz dene</a>
-      <a class="abtn t" href="#tanitim" data-film><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15a1 1 0 0 0 1.5.86l12.5-7.5a1 1 0 0 0 0-1.72L8.5 3.64A1 1 0 0 0 7 4.5Z" fill="currentColor"/></svg>1 dakikada izle</a>
-    </div>
-    <p class="trust"><span><i data-i="card"></i>Kart bilgisi yok</span><span><i data-i="repeat"></i>Otomatik ücret yok</span><span><i data-i="device"></i>Telefonda ve bilgisayarda</span></p>
-    <p class="prices"><span>Standart <b>₺0</b></span><span>Pro <b>₺<span class="cnt" data-to="499">499</span></b>/ay</span><span>Plus <b>₺<span class="cnt" data-to="849">849</span></b>/ay</span><a href="#fiyatlar">Paketleri gör →</a></p>
-  </div>
-  <div class="stage3d">
-    <div class="bdg b1"><i data-i="ig"></i><span><b>Yeni mesaj</b>Bot cevapladı</span></div>
-    <div class="bdg b2"><i data-i="check"></i><span><b>Sipariş oluştu</b>İsimli kolye · cuma kargo</span></div>
-    <div class="bdg b3"><i data-i="box"></i><span><b>Stok güncellendi</b>12 → 11</span></div>
-    <div class="phone3" id="spin" role="img" aria-label="Sien uygulamasının ekranları">
+<div class="ahero">
+  <div class="hbg" aria-hidden="true">
+    <div class="phone3" id="spin">
       <div class="apf front"><span class="island"></span><img id="spinImg" src="a/home.webp" alt=""></div>
-      <div class="apf aback"><div class="acambump"><i class="l1"></i><i class="l2"></i><i class="l3"></i><i class="fl"></i></div><img class="blogo" src="a/sien-logo-w.svg" alt=""></div>
+      <div class="apf aback"><div class="acambump"><i class="l1"></i><i class="l2"></i><i class="l3"></i><i class="fl"></i></div><img class="blogo" src="a/sien-ikon-beyaz.svg" alt=""></div>
       <div class="apf side sl"></div><div class="apf side sr"><i class="b1"></i></div><div class="apf side st"></div><div class="apf side sb"></div>
     </div>
-    <ol class="tsteps" id="steps"><li class="on">Ana sayfa</li><li>Siencan</li><li>Instagram</li><li>Siparişler</li><li>Stok</li><li>Kazanç</li></ol>
   </div>
-</div></div>
+  <div class="aw htxt">
+    <h1><span class="h1s">E-Ticaret ile uğraşan her ölçekte işletme için</span>Stok, Maliyet, İletişim ve Bot otomasyonu <mark>SİEN</mark></h1>
+    <ul class="hpts">
+      <li><i data-i="store"></i><span>E-Ticaret pazar yerlerini tek uygulamada bağla, ayrı ayrı siparişlerle uğraşma.</span></li>
+      <li><i data-i="scan"></i><span>Barkod sistemi sayesinde sadece kameranı açarak stoktan düş ya da stoğuna ürün ekle.</span></li>
+      <li><i data-i="msg"></i><span>Instagram ve mail mesajlarıyla vakit kaybetme, satışına odaklan. Onları bot hallediyor.</span></li>
+    </ul>
+    <div class="acts">
+      <a class="abtn p" href="hesap.html?kayit">7 gün ücretsiz dene</a>
+      <a class="abtn t" href="#tanitim" data-film><i data-i="play"></i>1 dakikada izle</a>
+    </div>
+    <p class="prices"><span>Standart <b>₺0</b></span><span>Pro <b>₺<span class="cnt" data-to="499">499</span></b>/ay</span><span>Plus <b>₺<span class="cnt" data-to="849">849</span></b>/ay</span><a href="#fiyatlar">Paketleri gör <i data-i="arrow"></i></a></p>
+    <p class="trust"><span><i data-i="card"></i>Kart bilgisi yok</span><span><i data-i="repeat"></i>Otomatik ücret yok</span><span><i data-i="device"></i>Telefonda ve bilgisayarda</span></p>
+  </div>
+</div>
+
+<section class="gece" id="gece" aria-labelledby="gece-h"><div class="aw">
+  <div class="shead c"><h2 id="gece-h">Sen uyurken müşterin <mark>cevapsız kalmaz</mark></h2></div>
+  <div class="gstage" id="gstage" role="img" aria-label="Gece 03:12'de müşteri sipariş mesajı yazar, mesaj Sien'e düşer, Sien botu siparişi oluşturup müşteriye cevap verir; dükkan sahibi o sırada uyumaktadır.">
+    <p class="gclock"><i data-i="moon"></i>03:12</p>
+    <div class="gcust">
+      <svg class="gfig" viewBox="0 0 140 190" aria-hidden="true"><path class="gl" d="M20 190c0-44 20-68 50-68s50 24 50 68z" fill="#B9FF66"/><path class="gl" d="M34 150c4 8 10 12 18 12M106 150c-4 8-10 12-18 12" fill="none"/><circle class="gl" cx="70" cy="74" r="28" fill="#fff"/><path d="M43 70c-3-20 10-33 28-33 17 0 29 11 28 27-3-3-6-5-10-6 1 4 0 7-2 9-6-9-18-13-31-10-6 2-10 6-13 13z" fill="#191A23"/><circle cx="61" cy="82" r="2.4" fill="#191A23"/><circle cx="79" cy="82" r="2.4" fill="#191A23"/><path class="gl" d="M65 92q5 4 10 0" fill="none"/><rect x="51" y="124" width="38" height="58" rx="8" fill="#191A23"/><rect class="gscr" x="55" y="131" width="30" height="42" rx="3" fill="#fff"/><path class="gln" d="M59 140h16M59 147h22M59 154h12" stroke="#2F6B0F" stroke-width="2.4" stroke-linecap="round"/><circle class="gl" cx="51" cy="161" r="8" fill="#fff"/><circle class="gl" cx="89" cy="161" r="8" fill="#fff"/></svg>
+      <div class="gbubs">
+        <div class="gb m"><small>Müşteri</small><span class="gty"><i></i><i></i><i></i></span><span class="gtx">Merhaba, isimli kolye sipariş vermek istiyorum.</span></div>
+        <div class="gb r"><small>Sien botu</small><span>Siparişin alındı, numaran S-1043. Kargoya verince takip numarasını buradan yazacağız.</span></div>
+      </div>
+      <p class="gcap">Müşterin</p>
+    </div>
+    <div class="gtr" aria-hidden="true">
+      <div class="gtrk a"><span class="gdot"><i data-i="msg"></i></span></div>
+      <div class="gtrk b"><span class="gdot"><i data-i="check"></i></span></div>
+    </div>
+    <div class="gsien">
+      <div class="glogo"><img src="a/sien-ikon-beyaz.svg" alt="" width="56" height="56"></div>
+      <p class="gcap">Sien botu</p>
+      <div class="gord"><i data-i="list"></i><span><b>Sipariş oluştu</b>S-1043 · İsimli kolye</span></div>
+    </div>
+    <div class="gsleep">
+      <svg class="gbed" viewBox="0 0 280 170" aria-hidden="true"><path d="M236 18a16 16 0 1 0 16 22 13 13 0 0 1-16-22z" fill="#191A23"/><path d="M200 22v8M196 26h8M262 60v6M259 63h6" stroke="#191A23" stroke-width="2" stroke-linecap="round"/><g class="gz"><text x="104" y="62">z</text><text x="118" y="46">z</text><text x="134" y="30">Z</text></g><rect class="gl" x="14" y="58" width="18" height="92" rx="8" fill="#fff"/><rect x="34" y="136" width="10" height="20" rx="3" fill="#191A23"/><rect x="246" y="136" width="10" height="20" rx="3" fill="#191A23"/><rect class="gl" x="24" y="112" width="242" height="28" rx="10" fill="#fff"/><rect class="gl" x="34" y="88" width="62" height="26" rx="13" fill="#F3F3F3"/><circle class="gl" cx="66" cy="90" r="17" fill="#fff"/><path d="M50 86c0-12 8-19 18-19 9 0 15 6 15 14-6-4-13-5-20-3-5 1-9 4-13 8z" fill="#191A23"/><path class="gl" d="M59 93q3 3 6 0M70 93q3 3 6 0" fill="none"/><g class="gblk"><path class="gl" d="M84 100c34-18 100-20 180-8v22a8 8 0 0 1-8 8H92a8 8 0 0 1-8-8z" fill="#B9FF66"/><path class="gl" d="M120 104c30-6 80-7 120-2" fill="none"/></g></svg>
+      <p class="gcap"><b>Sen</b> · uykuda</p>
+    </div>
+  </div>
+</div></section>
 
 <section id="fiyatlar" class="price"><div class="aw">
-  <div class="phead">
-    <p class="kicker"><i data-i="tag"></i>Paketler</p>
-    <h2 class="rv">İşine göre seç, hemen başla.</h2>
-    <p class="mute">7 gün Pro'yu ücretsiz dene. Beğenmezsen ücretsiz pakette kalırsın, kayıtların silinmez.</p>
+  <div class="shead">
+    <h2><mark>Paketler</mark></h2>
+    <p>7 gün Pro'yu ücretsiz dene. Beğenmezsen ücretsiz pakette kalırsın, kayıtların silinmez.</p>
   </div>
   <div class="plans">
     <article class="aplan">
+      <div class="aart" aria-hidden="true"><i data-i="list"></i><i data-i="box"></i><i data-i="chart"></i><i data-i="bell"></i><i data-i="calc"></i></div>
       <span class="pic"><i data-i="seed"></i></span>
       <h3>Standart</h3><p class="awho">Yeni başlayan, ayda birkaç sipariş alan</p>
       <p class="aamt">₺0</p><p class="per">Süresiz ücretsiz · 1 kişi</p>
@@ -74,14 +103,16 @@
       <ul><li class="y">Ayda 30 sipariş</li><li class="y">Stok ve malzeme takibi</li><li class="y">Kazanç hesabı</li><li class="y">Hatırlatıcılar</li><li class="n">Instagram botu</li><li class="n">Siencan asistan</li><li class="n">Etiket ve barkod</li></ul>
     </article>
     <article class="aplan star">
+      <div class="aart" aria-hidden="true"><i data-i="msg"></i><i data-i="heart"></i><i data-i="spark"></i><i data-i="mail"></i><i data-i="scan"></i></div>
       <span class="abadge"><i data-i="star"></i>Önerilen</span>
       <span class="pic"><i data-i="spark"></i></span>
       <h3>Pro</h3><p class="awho">Instagram'dan her gün satan dükkanlar için</p>
       <p class="aamt">₺<span class="cnt" data-to="499">499</span><small> / ay</small></p><p class="per">Günde yaklaşık ₺17 · 3 kişi</p>
-      <a class="abtn p" href="hesap.html?kayit">7 gün ücretsiz dene</a>
+      <a class="abtn g" href="hesap.html?kayit">7 gün ücretsiz dene</a>
       <ul><li class="y"><b>Sipariş sınırı yok</b></li><li class="y">Instagram mesaj botu, günde 15 cevap</li><li class="y">Yorum botu, günde 30 cevap</li><li class="y">Siencan yapay zeka asistanı</li><li class="y">Müşteriye otomatik mail, günde 20</li><li class="y">Barkodlu etiket ve adres etiketi</li><li class="y">Standart'taki her şey</li></ul>
     </article>
     <article class="aplan">
+      <div class="aart" aria-hidden="true"><i data-i="store"></i><i data-i="layers"></i><i data-i="truck"></i><i data-i="team"></i><i data-i="msg"></i></div>
       <span class="pic"><i data-i="layers"></i></span>
       <h3>Plus</h3><p class="awho">Instagram'a ek Trendyol'da da satanlar için</p>
       <p class="aamt">₺<span class="cnt" data-to="849">849</span><small> / ay</small></p><p class="per">Günde yaklaşık ₺28 · 5 kişi</p>
@@ -95,30 +126,11 @@
     <span><i data-i="bank"></i>Havale/EFT ile öde, KDV dahil</span>
     <span><i data-i="shield"></i>Instagram şifren istenmez</span>
   </div>
-  <div class="pfaq faq">
-    <details><summary>Deneme bitince para çekilir mi?</summary><p>Hayır. Kart bilgisi istemiyoruz; deneme bitince ücretsiz pakette kalırsın, kayıtların silinmez.</p></details>
-    <details><summary>Ödeme nasıl, iptal etmek zor mu?</summary><p>Havale/EFT ile ödersin. Paket kendiliğinden yenilenmez; ödemezsen dönem sonunda ücretsiz pakete geçersin.</p></details>
-    <details><summary>Fiyatlara KDV dahil mi?</summary><p>Evet, yazan fiyatlar KDV dahildir. Ek ücret yok.</p></details>
-    <details><summary>Deneme kaç kişilik?</summary><p>Deneme 1 kişiliktir. Pro'ya geçince 3, Plus'ta 5 kişi kullanır.</p></details>
-  </div>
 </div></section>
 
-<section id="akis"><div class="aw">
-  <p class="kicker"><i data-i="flow"></i>Nasıl çalışır</p>
-  <h2 class="rv">Üç adım, hepsi kendiliğinden.</h2>
-  <div class="flow" id="flow"><span class="track"><span class="fill" id="fill"></span></span>
-    <div><span class="fi"><i data-i="msg"></i></span><span>01</span><h3>Mesaj gelir</h3><p class="mute">Instagram'dan soru gelir, bot senin cevaplarınla yazar.</p></div>
-    <div><span class="fi"><i data-i="list"></i></span><span>02</span><h3>Sipariş oluşur</h3><p class="mute">Müşteri onaylayınca sipariş listeye düşer, kargo tarihi belli olur.</p></div>
-    <div><span class="fi"><i data-i="box"></i></span><span>03</span><h3>Stok düşer</h3><p class="mute">Satılan ürün stoktan azalır, bitmeden haber alırsın.</p></div>
-  </div>
-  <div class="desk rv"><div class="frame"><div class="bar"><i></i><i></i><i></i></div><img src="a/desk.webp" alt="Sien bilgisayarda: ana sayfa" width="1440" height="900"></div><p class="cap"><i data-i="device"></i>Bilgisayarda da aynı hesap: telefondan girdiğin her şey burada.</p></div>
-</div></section>
-
-<section id="tanitim" class="afilm"><div class="aw split">
-  <div class="rv">
-    <p class="kicker"><i data-i="play"></i>Tanıtım filmi</p>
-    <h2>Sien'i bir dakikada tanı.</h2>
-    <p class="mute" style="margin-top:20px">Gece gelen mesajdan ay sonu hesabına kadar, Sien'in bir dükkana neler kattığını kısaca izle. Yazılar ekranda, sessiz de izlenir.</p>
+<section id="tanitim" class="afilm"><div class="aw">
+  <div class="shead c rv">
+    <h2><mark>Tanıtım filmi</mark></h2>
   </div>
   <div class="vwrap rv">
     <video id="film" src="a/sien-tanitim.mp4" poster="a/sien-tanitim.webp" preload="none" playsinline width="720" height="1280"></video>
@@ -126,11 +138,21 @@
   </div>
 </div></section>
 
+<section id="akis" class="akis"><div class="aw">
+  <div class="shead">
+    <h2><mark>Nasıl çalışır</mark></h2>
+  </div>
+  <div class="flow" id="flow">
+    <div class="fcard"><span class="fi"><i data-i="msg"></i></span><span class="fno">01</span><h3>Mesaj gelir</h3><p>Instagram'dan soru gelir, bot senin cevaplarınla yazar.</p></div>
+    <div class="fcard"><span class="fi"><i data-i="list"></i></span><span class="fno">02</span><h3>Sipariş oluşur</h3><p>Müşteri onaylayınca sipariş listeye düşer, kargo tarihi belli olur.</p></div>
+    <div class="fcard"><span class="fi"><i data-i="box"></i></span><span class="fno">03</span><h3>Stok düşer</h3><p>Satılan ürün stoktan azalır, bitmeden haber alırsın.</p></div>
+  </div>
+</div></section>
+
 <section class="ig"><div class="aw split">
   <div class="rv">
-    <p class="kicker"><i data-i="ig"></i>Instagram botu</p>
-    <h2>Sen uyurken müşteri cevapsız kalmasın.</h2>
-    <p class="mute" style="margin-top:20px">Mesajlara ve yorumlara senin belirlediğin cevaplarla yazar. Sipariş isteyeni listeye ekler.</p>
+    <h2><mark>Instagram botu</mark></h2>
+    <p class="lead">Mesajlara ve yorumlara senin belirlediğin cevaplarla yazar, sipariş isteyeni listeye ekler.</p>
     <ul class="aticks"><li><i data-i="msg"></i>Senin cevaplarınla çalışır</li><li><i data-i="heart"></i>Yorumlara da cevap verir</li><li><i data-i="shield"></i>Instagram şifren istenmez</li></ul>
   </div>
   <div class="dmw rv" id="dmw"><div class="dm">
@@ -141,10 +163,8 @@
 </div></section>
 
 <section class="demo" id="dene"><div class="aw">
-  <div class="dhead">
-    <p class="kicker"><i data-i="play"></i>Kendin dene</p>
-    <h2 class="rv">Botu ve e-postayı şimdi dene.</h2>
-    <p class="mute">Dükkanını yaz, müşteri gibi mesaj at. Botun ne cevap vereceğini ve müşterine giden e-postayı gör. Bu bir deneme: hiçbir yere mesaj gitmez.</p>
+  <div class="shead">
+    <h2><mark>Kendin dene</mark></h2>
   </div>
   <div class="dgrid">
     <form class="dshop" id="dshop" autocomplete="off">
@@ -152,7 +172,7 @@
       <label>Dükkan adı<input name="shop" value="Ece Tasarım" maxlength="40"></label>
       <div class="dpair"><label>Ürün<input name="p1" value="İsimli kolye" maxlength="30"></label><label>Fiyat (₺)<input name="f1" value="650" inputmode="numeric" maxlength="7"></label></div>
       <div class="dpair"><label>Ürün<input name="p2" value="Hediye kutusu" maxlength="30"></label><label>Fiyat (₺)<input name="f2" value="120" inputmode="numeric" maxlength="7"></label></div>
-      <p class="dnote">Gerçek botta cevapları ve ürünleri uygulamadan sen yazarsın. Burada Sien'in hazır kurulumu var.</p>
+      <p class="dnote">Bu bir deneme, hiçbir yere mesaj gitmez. Gerçek botta cevapları ve ürünleri sen yazarsın.</p>
       <p class="dnote">Instagram botu ve müşteri e-postaları Pro ve Plus paketlerde.</p>
     </form>
     <div class="dpanel">
@@ -184,52 +204,69 @@
   </div>
 </div></section>
 
-<section style="padding-top:0"><div class="aw">
-  <p class="kicker"><i data-i="grid"></i>Özellikler</p>
-  <h2 class="rv">Neler yapar?</h2>
+<section class="ozellik"><div class="aw">
+  <div class="shead">
+    <h2><mark>Neler yapar?</mark></h2>
+  </div>
   <div class="feats" id="feats"><a href="siparisler/"><svg class="si" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/><path d="M3.3 7 12 12l8.7-5"/><path d="M12 22V12"/></svg><b>Siparişler</b><span>Hangi sipariş nerede, tek bakışta</span></a><a href="siencan/"><svg class="si" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9.94 15.5A2 2 0 0 0 8.5 14.06l-6.14-1.58a.5.5 0 0 1 0-.96L8.5 9.94A2 2 0 0 0 9.94 8.5l1.58-6.14a.5.5 0 0 1 .96 0l1.58 6.14a2 2 0 0 0 1.44 1.44l6.14 1.58a.5.5 0 0 1 0 .96l-6.14 1.58a2 2 0 0 0-1.44 1.44l-1.58 6.14a.5.5 0 0 1-.96 0z"/></svg><b>Siencan asistan</b><span>Soru sor, işi ona yaptır</span></a><a href="instagram/"><svg class="si" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 8V4H8"/><rect width="16" height="12" x="4" y="8" rx="2"/><path d="M2 14h2"/><path d="M20 14h2"/><path d="M15 13v2"/><path d="M9 13v2"/></svg><b>Instagram botu</b><span>Mesaja ve yoruma gece de cevap</span></a><a href="etiket/"><svg class="si" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12.59 2.59A2 2 0 0 0 11.17 2H4a2 2 0 0 0-2 2v7.17a2 2 0 0 0 .59 1.42l8.7 8.7a2.43 2.43 0 0 0 3.42 0l6.58-6.58a2.43 2.43 0 0 0 0-3.42z"/><circle cx="7.5" cy="7.5" r="1"/></svg><b>Etiket ve barkod</b><span>İstediğin ölçüde etiket bas</span></a><a href="stok/"><svg class="si" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="20" height="5" x="2" y="3" rx="1"/><path d="M4 8v11a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8"/><path d="M10 12h4"/></svg><b>Stok ve malzeme</b><span>Malzeme bitmeden haber verir</span></a><a href="kazanc/"><svg class="si" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 7 13.5 15.5 8.5 10.5 2 17"/><path d="M16 7h6v6"/></svg><b>Kazanç ve rapor</b><span>Ay sonunda cebine ne kaldı</span></a><a href="pazar-yerleri/"><svg class="si" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m2 7 4.41-4.41A2 2 0 0 1 7.83 2h8.34a2 2 0 0 1 1.42.59L22 7"/><path d="M4 12v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8"/><path d="M15 22v-4a2 2 0 0 0-2-2h-2a2 2 0 0 0-2 2v4"/><path d="M2 7h20"/><path d="M22 7v3a2 2 0 0 1-2 2 2.7 2.7 0 0 1-1.59-.63.7.7 0 0 0-.82 0A2.7 2.7 0 0 1 16 12a2.7 2.7 0 0 1-1.59-.63.7.7 0 0 0-.82 0A2.7 2.7 0 0 1 12 12a2.7 2.7 0 0 1-1.59-.63.7.7 0 0 0-.82 0A2.7 2.7 0 0 1 8 12a2.7 2.7 0 0 1-1.59-.63.7.7 0 0 0-.82 0A2.7 2.7 0 0 1 4 12a2 2 0 0 1-2-2V7"/></svg><b>Pazar yerleri</b><span>Trendyol siparişleri tek listede</span></a><a href="ekip/"><svg class="si" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg><b>Ekip</b><span>Çalışanınla aynı hesapta</span></a></div>
 </div></section>
 
-
-<section id="sss" style="padding-top:0"><div class="aw">
-  <p class="kicker" style="justify-content:center"><i data-i="help"></i>Sorular</p>
-  <h2 class="rv" style="text-align:center">Aklına takılanlar</h2>
-  <div class="faq">
-    <details><summary>Instagram botu için ne lazım?</summary><p>Instagram işletme hesabı. Şifreni hiçbir zaman istemeyiz.</p></details>
-    <details><summary>Hangi cihazlarda çalışır?</summary><p>Android telefonda uygulama olarak, bilgisayarda tarayıcıdan.</p></details>
-  </div>
-</div></section>
-
-<section class="aend"><div class="aw">
-  <h2 class="rv">Dükkanın hazır olduğunda, Sien de hazır.</h2>
-  <div class="acts"><a class="abtn p" href="hesap.html?kayit">7 gün ücretsiz dene</a></div>
-</div></section>
-
 <section id="guven" class="guv"><div class="aw">
-  <span class="gi"><i data-i="shield"></i></span>
-  <p><b>Verilerin güvende.</b> Bağlantı şifreli, başka dükkan senin kayıtlarını göremez, Instagram şifren hiç istenmez. Verilerin satılmaz, reklam için kullanılmaz.</p>
-  <p class="gl"><a href="gizlilik.html">Gizlilik</a><a href="kvkk.html">KVKK</a><a href="veri-silme.html">Veri silme</a></p>
+  <div class="shead c"><h2><mark>Güvenlik</mark> ve KVKK</h2></div>
+  <div class="gvgrid">
+    <div class="gvbox">
+      <p class="gvt"><i data-i="shield"></i>Güvenlik önlemleri</p>
+      <ul class="gvl">
+        <li><i data-i="db"></i><span><b>Her dükkan ayrı</b>Veritabanı her kaydı sahibine kilitler; başka dükkan senin verini göremez.</span></li>
+        <li><i data-i="lock"></i><span><b>Şifreli bağlantı</b>Uygulamayla sunucu arasındaki her şey şifreli gider.</span></li>
+        <li><i data-i="key"></i><span><b>Şifren açıkta durmaz</b>Giriş şifren okunabilir hâlde saklanmaz.</span></li>
+        <li><i data-i="msg"></i><span><b>Instagram şifren istenmez</b>Meta'nın resmi bağlantısıyla çalışır.</span></li>
+        <li><i data-i="check"></i><span><b>Sahte mesaja kapalı</b>Instagram'dan gelen her mesajın imzası kontrol edilir.</span></li>
+        <li><i data-i="finger"></i><span><b>Güvenli güncelleme</b>Yeni sürüm, parmak izi tutmazsa yüklenmez.</span></li>
+        <li><i data-i="card"></i><span><b>Kart bilgisi yok</b>Ödeme havale/EFT ile; kart bilgisi hiç alınmaz.</span></li>
+      </ul>
+    </div>
+    <div class="gvbox">
+      <p class="gvt"><i data-i="doc"></i>KVKK</p>
+      <ul class="gvl">
+        <li><i data-i="doc"></i><span><b>Aydınlatma metni açık</b>Hangi veriyi neden tuttuğumuz yazılı.</span></li>
+        <li><i data-i="filter"></i><span><b>Gerektiği kadar veri</b>Sadece işin için gereken bilgi tutulur.</span></li>
+        <li><i data-i="ban"></i><span><b>Verilerin satılmaz</b>Reklam için kullanılmaz.</span></li>
+        <li><i data-i="trash"></i><span><b>İstediğinde silinir</b>Hesabını ve verilerini tek sayfadan sildirirsin.</span></li>
+        <li class="soon"><i data-i="pin"></i><span><b>Veriler Türkiye'de <em>Yakında</em></b>İstanbul'daki sunucuya taşınıyoruz.</span></li>
+        <li class="soon"><i data-i="repeat"></i><span><b>Her gece şifreli yedek <em>Yakında</em></b>Sunucu dışında ikinci kopyayla.</span></li>
+      </ul>
+    </div>
+  </div>
+  <p class="gl"><a href="gizlilik.html">Gizlilik Politikası</a><a href="kvkk.html">KVKK Aydınlatma Metni</a><a href="veri-silme.html">Veri silme</a></p>
 </div></section>
 
 </main>
 <footer>
   <div class="w">
-    <div><img src="a/sien-logo.svg" alt="sien" class="flogo"></div>
-    <div><b>Özellikler</b><a href="siparisler/">Siparişler</a><a href="siencan/">Siencan asistan</a><a href="instagram/">Instagram botu</a><a href="etiket/">Etiket ve barkod</a><a href="stok/">Stok ve malzeme</a><a href="kazanc/">Kazanç ve rapor</a><a href="pazar-yerleri/">Pazar yerleri</a><a href="ekip/">Ekip</a></div>
-    <div>
-      <b>Yasal</b>
-      <a href="kullanim.html">Kullanıcı Sözleşmesi</a>
-      <a href="abonelik.html">Abonelik, İptal ve İade</a>
-      <a href="kvkk.html">KVKK Aydınlatma Metni</a>
-      <a href="gizlilik.html">Gizlilik Politikası</a>
-      <a href="veri-silme.html">Veri Silme</a>
+    <a class="flogo" href="./" aria-label="Sien ana sayfa"><img src="a/sien-logo-yatay.svg" alt="Sien" width="140" height="31"></a>
+    <div class="fcols">
+      <div class="ff"><b>Özellikler</b><div class="f2"><a href="siparisler/">Siparişler</a><a href="siencan/">Siencan asistan</a><a href="instagram/">Instagram botu</a><a href="etiket/">Etiket ve barkod</a><a href="stok/">Stok ve malzeme</a><a href="kazanc/">Kazanç ve rapor</a><a href="pazar-yerleri/">Pazar yerleri</a><a href="ekip/">Ekip</a></div></div>
+      <div><b>Sien</b>
+        <a href="hesap.html">Giriş yap</a>
+        <a href="hesap.html?kayit">7 gün ücretsiz dene</a>
+        <a href="app/" target="_blank" rel="noopener">Uygulamayı aç</a>
+        <a href="sorular.html">Sorular</a>
+      </div>
+      <div><b>Yasal</b>
+        <a href="kullanim.html">Kullanıcı Sözleşmesi</a>
+        <a href="abonelik.html">Abonelik, İptal ve İade</a>
+        <a href="kvkk.html">KVKK Aydınlatma Metni</a>
+        <a href="gizlilik.html">Gizlilik Politikası</a>
+        <a href="veri-silme.html">Veri Silme</a>
+      </div>
     </div>
     <p class="copy">© 2026 Sien · Craftsien Aksesuar. Tüm hakları saklıdır. Bu site çerez kullanmaz.</p>
   </div>
 </footer>
 <script src="a/menu.js?v=2"></script>
-<script src="a/destek.js?v=40" defer></script>
-<script src="a/ana.js?v=40"></script>
-<script src="a/deneme.js?v=40"></script>
+<script src="a/destek.js?v=43" defer></script>
+<script src="a/ana.js?v=43"></script>
+<script src="a/deneme.js?v=43"></script>
 </body>
 </html>

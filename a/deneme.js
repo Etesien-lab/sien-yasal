@@ -2,6 +2,7 @@
 // Tamamen tarayıcıda çalışır, hiçbir yere istek göndermez. Kurallar ve metinler gerçek botla aynıdır:
 // mesaj: supabase/migrations/20261211120000_instagram.sql (ig_bot_reply) + src/data/instagram.ts DEFAULT_RULES,
 // yorum: DEFAULT_COMMENT_RULES (emoji'siz), e-posta: supabase/functions/mail (DEFAULT_MESSAGES, STEP_SUBJECT, FLOW).
+// ÖRNEK kurallar (EXTRA): bir dükkanın uygulamada kendi yazacağı türden ek cevaplar; düğme olarak gösterilmez.
 {
   const $ = (id) => document.getElementById(id);
   const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
@@ -34,14 +35,24 @@
   const RULES = [
     { k: 'fiyat, ücret, kaç tl, ne kadar, fiyat listesi', b: 'Fiyatlar', a: 'reply',
       r: 'Güncel fiyatlarımız:\n{fiyat_listesi}\n\nKişiye özel istekler için fotoğraf ya da yazı gönderirsen net fiyat çıkaralım.' },
-    { k: 'nasıl yapılıyor, nasıl yapılır, yapım, süreç, kaç günde', b: 'Nasıl hazırlanıyor', a: 'reply',
+    { k: 'nasıl yapılıyor, nasıl yapılır, yapım, süreç, kaç günde, ne zaman gelir, ne zaman kargo, kaç gün', b: 'Nasıl hazırlanıyor', a: 'reply',
       r: 'Siparişin onaylanınca hazırlamaya başlıyoruz. Hazırlık genelde 3–5 iş günü sürüyor, sonra kargoya veriyoruz.' },
-    { k: 'sipariş vermek, sipariş oluştur, sipariş istiyorum, almak istiyorum, satın al', b: 'Sipariş ver', a: 'order',
-      r: 'Harika! Hangi ürünü istersin? Aşağıdan seç.' },
-    { k: 'kargom, kargo durumu, siparişim, sipariş durumu, takip no', b: 'Kargom nerede', a: 'track',
+    { k: 'kargom, kargo durumu, siparişim, sipariş durumu, takip no, nerede kaldı', b: 'Kargom nerede', a: 'track',
       r: 'Hemen bakayım. Sipariş numaranı yazar mısın? (Örn: S-1042)' },
+    { k: 'sipariş vermek, sipariş ver, sipariş oluştur, sipariş istiyorum, almak istiyorum, satın al, sipariş', b: 'Sipariş ver', a: 'order',
+      r: 'Harika! Hangi ürünü istersin? Aşağıdan seç.' },
     { k: 'ne yapmam, nasıl göndere, fotoğraf nasıl, hangi fotoğraf, foto nasıl', b: 'Fotoğraf nasıl', a: 'reply',
       r: 'Fotoğraf için ipuçları:\n• Net ve önden çekilmiş olsun\n• Gün ışığında, gölgesiz\n• Filtre kullanma\n\nHazırsa buradan gönderebilirsin.' },
+  ];
+  const EXTRA = [
+    { k: 'kargo ücret, kargo ne kadar, kargo kaç tl, kargo kaç para, kargo bedava, kargo ücretsiz, kargo dahil',
+      r: 'Kargo ücretini sipariş özetinde toplamla birlikte görürsün. Kargoya verince takip numarasını buradan gönderiyoruz.' },
+    { k: 'ödeme, havale, iban, kredi kart, kapıda',
+      r: 'Havale/EFT ile ödeme alıyoruz. Siparişini onaylayınca hesap bilgisini buradan gönderiyoruz.' },
+    { k: 'iade, değişim, degisim, geri gönder',
+      r: 'Ürün hatalı ya da hasarlı gelirse fotoğrafını buradan gönder, hemen ilgileniyoruz.' },
+    { k: 'teşekkür, tesekkur, sağ ol, sağol, eyvallah, tamamdır, tamam, süper, harika',
+      r: 'Rica ederiz! Başka bir şey olursa buradan yazman yeterli.' },
   ];
   const GREET = /(^|[^a-z])(merhaba|merhabalar|mrb|mrhb|selam|selamlar|slm|selamun aleykum|iyi gunler|iyi aksamlar|gunaydin|hey|hello|hi)([^a-z]|$)/;
   const menu = () => RULES.map((r, i) => ({ t: r.b, p: 'rule:' + i }));
@@ -66,7 +77,11 @@
       const n = (t.match(/[0-9]{1,9}/) || [])[0];
       if (n) { st = null; return { text: n === '1042' ? TXT.shipped : TXT.notfound, q: menu() }; }
     } else if (st === 'photo' && image) { st = null; return { text: TXT.done, q: [] }; }
+    const prod = t && shop().products.find(([n]) => n && t.includes(norm(n)));
+    if (prod && st === 'pick') { st = 'photo'; return { text: TXT.photo, q: [{ t: 'Fotoğraf gönder', p: 'image' }] }; }
+    if (t) for (const r of EXTRA) if (has(r.k, t)) return { text: r.r, q: [] };
     if (t) for (const r of RULES) if (has(r.k, t)) return runRule(r);
+    if (prod) return { text: `${prod[0]}: ${tl(prod[1])} TL. Sipariş vermek istersen "sipariş" yazman yeterli.`, q: [{ t: 'Sipariş ver', p: 'rule:' + RULES.findIndex((r) => r.a === 'order') }] };
     if (st === 'no') return { text: TXT.again, q: [] };
     if (st === 'photo') return { text: TXT.wait, q: [{ t: 'Fotoğraf gönder', p: 'image' }] };
     if (image) return { text: TXT.done, q: [] };
@@ -83,15 +98,20 @@
     bubble('u', image ? '<span class="dimg">Fotoğraf</span>' : esc(text));
     setQuick([]);
     const r = reply(text, payload, image);
-    const ty = bubble('b typing', '<i></i><i></i><i></i>');
-    setTimeout(() => { ty.remove(); bubble('b', esc(r.text).replace(/\n/g, '<br>')); setQuick(r.q.length ? r.q : []); busy = false; }, still ? 0 : 800);
+    // Gerçekçi gecikme: önce "görüldü", sonra cevabın uzunluğuna göre "yazıyor…"
+    const seen = Math.round(500 + Math.random() * 500), typing = Math.min(2600, 700 + r.text.length * 14);
+    setTimeout(() => {
+      const sn = document.createElement('div'); sn.className = 'dseen'; sn.textContent = 'Görüldü'; msgs.appendChild(sn);
+      const ty = bubble('b typing', '<i></i><i></i><i></i>');
+      setTimeout(() => { sn.remove(); ty.remove(); bubble('b', esc(r.text).replace(/\n/g, '<br>')); setQuick(r.q); busy = false; }, still ? 0 : typing);
+    }, still ? 0 : seen);
   }
   const resetDm = () => { st = null; inbound = 0; busy = false; msgs.innerHTML = '<p class="dhint">Müşteri gibi bir mesaj yaz ya da aşağıdan seç.</p>'; setQuick(START); };
   quick.addEventListener('click', (e) => {
     const b = e.target.closest('button'); if (!b) return;
     const p = b.dataset.p; if (p === 'image') say('', '', true); else say(b.textContent, p);
   });
-  $('dsend').addEventListener('submit', (e) => { e.preventDefault(); const v = $('dtext').value.trim(); if (!v) return; $('dtext').value = ''; say(v); });
+  $('dsend').addEventListener('submit', (e) => { e.preventDefault(); const v = $('dtext').value.trim(); if (!v || busy) return; $('dtext').value = ''; say(v); });
   $('dmReset').addEventListener('click', resetDm);
 
   // ---------------------------------------------------------------- yorum botu
@@ -106,13 +126,16 @@
   const coms = $('dcoms');
   function comment(text) {
     const s = shop(), t = norm(text), r = CRULES.find((x) => has(x.k, t));
+    const d = document.createElement('div'); d.className = 'dcw pop';
+    d.innerHTML = `<div class="dc"><b>ayse.yilmaz</b> ${esc(text)}</div>` + (r ? '<div class="dct">Bot cevap yazıyor…</div>' : '');
+    coms.prepend(d);
+    while (coms.children.length > 3) coms.lastChild.remove();
     let h = `<div class="dc"><b>ayse.yilmaz</b> ${esc(text)}</div>`;
     if (r) {
       h += `<div class="dc dcr"><b>${esc(handle(s))}</b> ${esc(r.r[Math.floor(Math.random() * r.r.length)])}<small>Bot cevapladı</small></div>`;
       if (r.dm) h += `<div class="ddm"><span>Özel mesaj gönderildi</span>${esc(r.dm.replace('{fiyat_listesi}', priceList(s))).replace(/\n/g, '<br>')}</div>`;
     } else h += '<div class="dc dcn">Bu yoruma uyan kural yok: bot cevap yazmaz, yorumu uygulamada sen görürsün.</div>';
-    const d = document.createElement('div'); d.className = 'dcw pop'; d.innerHTML = h; coms.prepend(d);
-    while (coms.children.length > 3) coms.lastChild.remove();
+    setTimeout(() => { d.innerHTML = h; }, r && !still ? 1400 + Math.random() * 600 : 0);
   }
   document.querySelector('#d-yorum .dquick').addEventListener('click', (e) => { const b = e.target.closest('button'); if (b) comment(b.dataset.c); });
   $('csend').addEventListener('submit', (e) => { e.preventDefault(); const v = $('ctext').value.trim(); if (!v) return; $('ctext').value = ''; comment(v); });
