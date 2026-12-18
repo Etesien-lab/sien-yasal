@@ -16,6 +16,8 @@
     list: '<path d="M9 6h11M9 12h11M9 18h11"/><path d="m3 6 1 1 2-2M3 12l1 1 2-2M3 18l1 1 2-2"/>',
     play: '<circle cx="12" cy="12" r="9"/><path d="m10 8.5 5 3.5-5 3.5z" fill="currentColor"/>',
     heart: '<path d="M19 14c1.5-1.5 3-3.2 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.8 0-3 .5-4.5 2-1.5-1.5-2.7-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4 3 5.5l7 7z"/>',
+    moon: '<path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/>',
+    check: '<path d="M20 6 9 17l-5-5"/>',
     arrow: '<path d="M7 17 17 7M8 7h9v9"/>',
     chart: '<path d="m22 7-8.5 8.5-5-5L2 17"/><path d="M16 7h6v6"/>',
     store: '<path d="M3 9l1.5-5h15L21 9M3 9v11h18V9M3 9h18M9 20v-6h6v6"/>',
@@ -68,6 +70,14 @@
       add(w, t); await sleep(w === 'u' ? 900 : 1400);
     }
     clock.textContent = '03:13'; dmn.classList.add('show'); await sleep(4200);
+  });
+  // Gece sahnesi: müşteri yazar, mesaj Sien'e düşer, bot sipariş açıp cevaplar; dükkan sahibi uyur
+  const gs = document.getElementById('gstage');
+  const gset = (n) => { for (let k = 1; k <= 6; k++) gs.classList.toggle(`s${k}`, k <= n); };
+  if (still) gset(6);
+  else loop(gs, async () => {
+    gset(0); await sleep(700); gset(1); await sleep(1400); gset(2); await sleep(900);
+    gset(3); await sleep(1100); gset(4); await sleep(1200); gset(5); await sleep(1100); gset(6); await sleep(4000);
   });
   // Sayaçlar
   const cio = new IntersectionObserver((es) => es.forEach((x) => { if (!x.isIntersecting) return; cio.unobserve(x.target);
