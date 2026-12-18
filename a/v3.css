@@ -17,7 +17,7 @@ nav a:hover,.ddb:hover,.dd.open .ddb{color:#fff;background:#18222f}
 .plan.star .perday{color:#46d3b8}
 
 /* Özellik kutuları */
-.feats3{background:#fff;border-block:1px solid var(--line)}
+
 .fgrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-top:36px}
 .fc{display:flex;flex-direction:column;gap:6px;padding:22px;border:1px solid var(--line);border-radius:18px;background:var(--bg);color:var(--ink);text-decoration:none;transition:border-color .2s,transform .2s,box-shadow .2s,background .2s}
 .fc .fi{width:42px;height:42px;border-radius:12px;display:grid;place-items:center;background:#fff;border:1px solid var(--line);color:var(--blue,#0c7a6a);margin-bottom:8px;transition:background .2s,color .2s,border-color .2s}
@@ -347,7 +347,7 @@ label{display:block;font-size:12px;font-weight:700;color:var(--mute);margin:10px
 .more3{display:inline-flex;align-items:center;gap:8px;margin-top:22px;font-weight:700;font-size:15px;color:var(--acc);text-decoration:none;border-bottom:2px solid transparent;padding-bottom:2px;transition:gap .2s,border-color .2s}
 .more3 .si{width:18px;height:18px}
 .more3:hover{gap:12px;border-color:currentColor}
-.feat.night .more3{color:#46d3b8}
+
 
 /* Instagram: gerçek gönderi görünümü */
 .post3{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);flex:1;min-height:0}
@@ -370,24 +370,24 @@ label{display:block;font-size:12px;font-weight:700;color:var(--mute);margin:10px
 .pact3{display:flex;align-items:center;gap:12px;padding:10px 14px;border-top:1px solid var(--line);font-size:12.5px;color:var(--mute)}
 .pact3 svg{width:18px;height:18px}
 .pact3 b{color:var(--text,#121a24)}
-.pin3{margin:0 14px 12px;padding:8px 12px;border:1px solid var(--line);border-radius:999px;font-size:12.5px;color:var(--mute)}
+
 @media(max-width:760px){.post3{grid-template-columns:minmax(0,1fr)}.pimg3{display:none}}
 
 /* Güvenlik */
 .guven3{background:#fff;border-block:1px solid var(--line)}
-.sg3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:36px}
-.sg3 div{padding:22px;border:1px solid var(--line);border-radius:18px;background:var(--bg);transition:border-color .2s,transform .2s,box-shadow .2s,background .2s}
-.sg3 div:hover{border-color:var(--ink);background:#fff;transform:translateY(-3px);box-shadow:0 18px 36px -26px rgba(0,0,0,.4)}
-.sg3 .fi{width:42px;height:42px;border-radius:12px;display:grid;place-items:center;background:#fff;border:1px solid var(--line);color:var(--acc);margin-bottom:14px}
-.sg3 .fi .si{width:20px;height:20px}
-.sg3 b{display:block;font-size:17px;font-weight:750}
-.sg3 small{display:inline-block;font-size:12px;font-weight:700;color:var(--acc);background:#e1f0eb;border-radius:6px;padding:2px 7px;margin:6px 0 2px}
-.sg3 p{font-size:15px;color:var(--mute);line-height:1.5;margin-top:6px}
+
+
+
+
+
+
+
+
 .sgl3{display:flex;flex-wrap:wrap;gap:10px 22px;margin-top:26px;font-size:15px;font-weight:700}
 .sgl3 a{color:var(--acc);text-decoration:none}
 .sgl3 a:hover{text-decoration:underline}
-@media(max-width:1000px){.sg3{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(max-width:600px){.sg3{grid-template-columns:minmax(0,1fr)}}
+
+
 nav a,.ddb{white-space:nowrap}
 @media(min-width:981px) and (max-width:1320px){.openbtn .lg{display:none}.openbtn .sh{display:inline}}
 
@@ -442,18 +442,18 @@ a.facts:hover em{text-decoration:underline;text-underline-offset:4px}
 @media(max-width:520px){a.facts{gap:10px 22px}a.facts em{width:100%;min-height:36px}}
 
 /* Hesap bandı açık zeminde */
-.acct.acct-light{background:var(--card,#fff);color:var(--ink);border-block:1px solid var(--line)}
-.acct.acct-light h2{color:var(--ink)}
-.acct.acct-light .sub{color:var(--mute)}
-.acct.acct-light .eyebrow{color:var(--acc)}
-.acct.acct-light .asteps span{color:var(--mute)}
-.acct.acct-light .asteps li::before{background:var(--accs,#e1f0eb);color:var(--acc);border-color:transparent}
-.acct.acct-light .acard{box-shadow:0 24px 48px -28px rgba(14,22,33,.35),0 0 0 1px var(--line)}
+
+
+
+
+
+
+
 
 /* Güvenlik: 4 kısa madde, açıklamalar telefonda da görünür */
-.sg3{grid-template-columns:repeat(4,minmax(0,1fr))}
-@media(max-width:900px){.sg3{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(max-width:520px){.sg3{grid-template-columns:minmax(0,1fr);gap:10px}.sg3>*{padding:16px}}
+
+
+
 
 /* Diğer özellikler: telefonda kısa, iki sütunlu liste */
 @media(max-width:520px){
@@ -513,3 +513,12 @@ footer a{padding-block:10px}
 /* v36 giriş: film düğmesinde ikon ile yazı arası */
 .btn[data-film]{gap:8px}
 .btn[data-film] .si{width:16px;height:16px}
+/* v36 kısa ana sayfa: "Neler yapar?" listesi ve kısa güvenlik şeridi */
+.others3.neler .fc .fd{display:block}
+.others3.neler .fgrid{grid-template-columns:repeat(4,minmax(0,1fr))}
+.neler .fc .fd{font-size:14px}
+@media(max-width:900px){.others3.neler .fgrid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.guven3.kisa .gk{display:flex;gap:12px;align-items:flex-start;max-width:820px;margin:0;font-size:16px;line-height:1.55;color:var(--mute)}
+.guven3.kisa .gk b{color:var(--ink)}
+.guven3.kisa .gk .si{flex:none;width:22px;height:22px;margin-top:2px;color:var(--acc)}
+.guven3.kisa .sgl3{margin-top:14px}
