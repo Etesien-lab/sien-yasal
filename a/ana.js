@@ -47,18 +47,18 @@
   const spin = document.getElementById('spin'), simg = document.getElementById('spinImg');
   const pcap = document.getElementById('pcap'), pdots = document.getElementById('pdots'), ptilt = document.getElementById('ptilt');
   const SH = [
-    ['home', 'Ana sayfa', 'Günün siparişi, stoğu ve kazancı tek bakışta.'],
-    ['orders', 'Siparişler', 'Her kanaldan gelen sipariş tek listede.'],
-    ['instagram', 'Instagram botu', 'Mesaj ve yorumlara gece gündüz cevap verir.'],
-    ['stock', 'Stok', 'Satınca stok kendiliğinden düşer.'],
-    ['finance', 'Kazanç', 'Maliyet düşülür, gerçek kârını görürsün.'],
-    ['siencan3', 'Siencan', 'Dükkânın hakkında sor, Siencan cevaplasın.']
+    ['ekran-home', 'Ana sayfa', 'Günün siparişi, stoğu ve kazancı tek bakışta.'],
+    ['ekran-orders', 'Siparişler', 'Her kanaldan gelen sipariş tek listede.'],
+    ['ekran-instagram', 'Instagram botu', 'Mesaj ve yorumlara gece gündüz cevap verir.'],
+    ['ekran-stock', 'Stok', 'Satınca stok kendiliğinden düşer.'],
+    ['ekran-finance', 'Kazanç', 'Maliyet düşülür, gerçek kârını görürsün.'],
+    ['ekran-siencan', 'Siencan', 'Dükkânın hakkında sor, Siencan cevaplasın.']
   ];
   const N = 9;
   for (let k = 0; k < N; k++) {
     const l = document.createElement('div'), t = (k / (N - 1) - .5) * .9;
     l.className = 'pl'; l.style.setProperty('--t', t.toFixed(3));
-    l.style.setProperty('--c', `hsl(150 4% ${Math.round(46 - Math.abs(t) * 56)}%)`);
+    l.style.setProperty('--c', `hsl(210 3% ${Math.round(34 - Math.abs(t) * 44)}%)`);
     spin.prepend(l);
   }
   const pre = SH.map(([f]) => { const im = new Image(); im.src = `a/${f}.webp`; im.decode().catch(() => {}); return im; });
