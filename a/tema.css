@@ -1,14 +1,14 @@
 /* Tema (2026-12-18): yeşil + siyah + koyu gri. Bütün sayfalarda en son yüklenir; menü, alt bilgi, düğmeler ve Sorular sayfası.
    Renkler: --ink #191A23 (yazı, ana düğme) · --lime #B9FF66 (vurgu zemini, üzerine gelme) · --green #2F6B0F (beyaz zeminde yeşil ikon/yazı). */
-:root{--ink:#191A23;--night:#191A23;--acc:#191A23;--mute:#575A63;--line:#E6E6E6;--soft:#F3F3F3;--lime:#B9FF66;--green:#2F6B0F}
+:root{--sh:0 1px 2px rgba(25,26,35,.05),0 14px 36px -18px rgba(25,26,35,.22);--sh2:0 2px 4px rgba(25,26,35,.06),0 22px 44px -20px rgba(25,26,35,.3);--line2:#E2E4E9;--ink:#191A23;--night:#191A23;--acc:#191A23;--mute:#575A63;--line:#E6E6E6;--soft:#F3F3F3;--lime:#B9FF66;--green:#2F6B0F}
 body{color:var(--ink)}
 
-/* Düğmeler: "7 gün ücretsiz dene" yeşil (siyah çerçeve + sert gölge), üzerine gelince siyah */
-.btn{border-radius:14px;font-weight:600}
-.btn.hot,.dark .btn.hot,.hero.dark .btn.hot,#hdr .cta,#hdr #nav .mcta{background:var(--lime);color:#000;border:1px solid var(--ink);box-shadow:0 3px 0 var(--ink);font-weight:700}
-.btn.hot:hover,.dark .btn.hot:hover,.hero.dark .btn.hot:hover,#hdr .cta:hover,#hdr #nav .mcta:hover{background:var(--ink);color:#fff;box-shadow:0 5px 0 var(--ink);transform:translateY(-2px)}
-.btn.sec,.btn.ghost{border-radius:14px;border:1px solid var(--ink);color:var(--ink)}
-.btn.sec:hover,.btn.ghost:hover{background:var(--lime)}
+/* Düğmeler: "7 gün ücretsiz dene" yeşil, sade (çerçevesiz, yumuşak gölge); üzerine gelince biraz koyulaşır */
+.btn{border-radius:12px;font-weight:600}
+.btn.hot,.dark .btn.hot,.hero.dark .btn.hot,#hdr .cta,#hdr #nav .mcta{background:var(--lime);color:#000;border:1px solid transparent;box-shadow:none;font-weight:600}
+.btn.hot:hover,.dark .btn.hot:hover,.hero.dark .btn.hot:hover,#hdr .cta:hover,#hdr #nav .mcta:hover{background:#A9F24F;color:#000;box-shadow:0 8px 20px -10px rgba(47,107,15,.55);transform:translateY(-1px)}
+.btn.sec,.btn.ghost{border-radius:12px;border:1px solid #CFD2D8;color:var(--ink)}
+.btn.sec:hover,.btn.ghost:hover{border-color:var(--ink);background:#fff}
 
 /* Üst menü: beyaz; solda logo, yazılar sağda */
 #hdr,#hdr.scrolled,#hdr.open{background:#fff;border-bottom:1px solid var(--line);backdrop-filter:none;-webkit-backdrop-filter:none}
@@ -19,13 +19,13 @@ body{color:var(--ink)}
 #hdr nav>a:not(.btn)::after,#hdr .ddb::after{left:8px;right:8px;bottom:9px;height:8px;border-radius:2px;background:var(--lime);z-index:-1}
 #hdr nav>a:not(.btn):hover,#hdr .ddb:hover{color:#000}
 #hdr .cta{border-radius:12px;transition:background .2s,color .2s,transform .2s,box-shadow .2s}
-#hdr .openbtn{border:1px solid var(--ink);border-radius:12px;font-weight:700;color:#000}
-#hdr .openbtn:hover{background:var(--lime);border-color:var(--ink)}
+#hdr .openbtn{border:1px solid #CFD2D8;border-radius:12px;font-weight:600;color:#000}
+#hdr .openbtn:hover{background:#fff;border-color:var(--ink)}
 #hdr .openbtn .oi{background:none;border-radius:0;width:22px;height:22px}
 #hdr .openbtn .oi img{width:22px}
 #hdr .openbtn .oa,#hdr .openbtn:hover .oa{color:var(--ink)}
-#hdr .burger{border:1px solid var(--ink);border-radius:12px}
-#hdr .ddm{border:1px solid var(--ink);border-radius:20px;box-shadow:0 6px 0 var(--ink)}
+#hdr .burger{border:1px solid #CFD2D8;border-radius:12px}
+#hdr .ddm{border:1px solid var(--line2);border-radius:20px;box-shadow:var(--sh2)}
 #hdr .ddm a:hover{background:#F0FFE0}
 #hdr .ddm .di,#hdr .ddm a:hover .di{color:var(--green)}
 
@@ -54,12 +54,12 @@ footer .copy{width:100%;margin:0;padding-top:20px;border-top:1px solid var(--lin
 .sss h1{font-size:clamp(36px,5vw,56px);font-weight:600;letter-spacing:-.03em;line-height:1.05;margin:0}
 .sss .sub{color:var(--mute);margin:14px 0 0}
 .sss .sgrp{margin-top:48px}
-.sss .sgrp h2{display:inline-block;font-size:20px;font-weight:700;margin:0 0 12px;padding:2px 10px;border-radius:8px;background:var(--lime)}
-.sss details{border:1px solid var(--ink);border-radius:20px;padding:0 22px;margin-top:14px;background:#fff;box-shadow:0 4px 0 var(--ink);transition:background .2s}
-.sss details[open]{background:#F7FFEE}
+.sss .sgrp h2{display:inline-block;font-size:20px;font-weight:700;margin:0 0 12px;padding:0 .1em;background:linear-gradient(transparent 58%,var(--lime) 58%)}
+.sss details{border:1px solid var(--line2);border-radius:18px;padding:0 22px;margin-top:12px;background:#fff;box-shadow:var(--sh);transition:background .2s,border-color .2s}
+.sss details[open]{border-color:#CFD2D8}
 .sss summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:16px;min-height:64px;font-weight:600;font-size:17px}
 .sss summary::-webkit-details-marker{display:none}
-.sss summary::after{content:"+";flex:none;display:grid;place-items:center;width:34px;height:34px;border-radius:50%;border:1px solid var(--ink);font-size:20px;transition:transform .25s,background .25s}
+.sss summary::after{content:"+";flex:none;display:grid;place-items:center;width:34px;height:34px;border-radius:50%;border:1px solid #CFD2D8;font-size:20px;transition:transform .25s,background .25s}
 .sss details[open] summary::after{transform:rotate(45deg);background:var(--lime)}
 .sss details p{margin:0;padding:0 0 20px;color:#292A32}
 .sss details a{color:var(--ink);text-decoration-color:var(--lime);text-decoration-thickness:3px}
@@ -67,22 +67,22 @@ footer .copy{width:100%;margin:0;padding-top:20px;border-top:1px solid var(--lin
 /* Özellik sayfaları: ana sayfayla aynı yeşil-siyah dil */
 .fhero3 .eyebrow{display:inline-flex;padding:5px 12px;border-radius:999px;background:var(--lime);color:#000;letter-spacing:.06em}
 .fhero3 .eyebrow .si{color:#000}
-.fhs .ticks li::before{background-color:var(--lime);background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 18 18'%3E%3Cpath d='M5 9.3l2.6 2.6L13 6.6' fill='none' stroke='%23191A23' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");box-shadow:inset 0 0 0 1px var(--ink)}
-.caps3 span{border-color:var(--ink);color:var(--ink)}
-.caps3 span.on{background:var(--lime);border-color:var(--ink);color:#000;box-shadow:0 3px 0 var(--ink)}
+.fhs .ticks li::before{background-color:var(--lime);box-shadow:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 18 18'%3E%3Cpath d='M5 9.3l2.6 2.6L13 6.6' fill='none' stroke='%23191A23' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E")}
+.caps3 span{border-color:#CFD2D8;color:var(--ink)}
+.caps3 span.on{background:var(--lime);border-color:var(--lime);color:#000;box-shadow:none}
 .caps3 span.on i{background:var(--ink);color:#fff}
 .caps3 span.done i{background:#F0FFE0;color:var(--green)}
-.panel3{border:1px solid var(--ink);box-shadow:0 8px 0 var(--ink)}
-.how3 h2,.others3 h2{display:inline-block;padding:0 .2em;border-radius:10px;background:var(--lime)}
-.hs3 li{border-color:var(--ink);background:var(--soft);box-shadow:0 4px 0 var(--ink)}
-.hs3 li::before{background:var(--lime);color:#000;box-shadow:inset 0 0 0 1px var(--ink)}
+.panel3{border:1px solid var(--line2);box-shadow:var(--sh2)}
+.how3 h2,.others3 h2{display:inline;padding:0 .08em;background:linear-gradient(transparent 60%,var(--lime) 60%)}
+.hs3 li{border-color:var(--line2);background:#fff;box-shadow:var(--sh)}
+.hs3 li::before{background:var(--lime);color:#000;box-shadow:none}
 .hs3 span{color:#292A32}
-.plan3{border-color:var(--ink);box-shadow:0 4px 0 var(--ink)}
-.pc3{border-color:var(--ink);background:#fff}
+.plan3{border-color:var(--line2);box-shadow:var(--sh)}
+.pc3{border-color:var(--line2);background:#fff}
 .pc3 span{color:var(--green)}
 .plan3>a{text-decoration:underline;text-decoration-color:var(--lime);text-decoration-thickness:3px;text-underline-offset:4px}
 .others3 .fc{border:1px solid var(--line);background:#fff;padding:18px}
 .others3 .fc .fi{color:var(--green)}
-.others3 .fc:hover{background:#fff;border-color:var(--ink);box-shadow:0 5px 0 var(--ink)}
+.others3 .fc:hover{background:#fff;border-color:#CFD2D8;box-shadow:var(--sh2)}
 .others3 .fc:hover b{color:#000}
 .others3 .fc em{text-decoration:underline;text-decoration-color:var(--lime);text-decoration-thickness:3px;text-underline-offset:4px}

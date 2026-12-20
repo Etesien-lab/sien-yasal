@@ -1,4 +1,4 @@
-// Ana sayfa (2026-12-18, yeşil-siyah tema): ikonlar, dönen telefon, akış, Instagram mesajı, film, sayaçlar ("Kendin dene" deneme.js'te)
+// Ana sayfa (2026-12-18, yeşil-siyah tema): ikonlar, paket kartları, akış, Instagram mesajı, film, sayaçlar ("Kendin dene" deneme.js'te)
 {
   const I = {
     tag: '<path d="M12.6 2.6a2 2 0 0 0-1.4-.6H4a2 2 0 0 0-2 2v7.2a2 2 0 0 0 .6 1.4l8.7 8.7a2.4 2.4 0 0 0 3.4 0l6.6-6.6a2.4 2.4 0 0 0 0-3.4z"/><circle cx="7.5" cy="7.5" r="1"/>',
@@ -28,6 +28,8 @@
     ban: '<circle cx="12" cy="12" r="9"/><path d="m5.7 5.7 12.6 12.6"/>',
     filter: '<path d="M3 4h18l-7 8v6l-4 2v-8z"/>',
     arrow: '<path d="M7 17 17 7M8 7h9v9"/>',
+    chev: '<path d="m9 6 6 6-6 6"/>',
+    gift: '<rect x="3" y="8" width="18" height="4" rx="1"/><path d="M12 8v13M19 12v7a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2v-7M7.5 8a2.5 2.5 0 0 1 0-5C9.5 3 12 8 12 8s2.5-5 4.5-5a2.5 2.5 0 0 1 0 5"/>',
     chart: '<path d="m22 7-8.5 8.5-5-5L2 17"/><path d="M16 7h6v6"/>',
     store: '<path d="M3 9l1.5-5h15L21 9M3 9v11h18V9M3 9h18M9 20v-6h6v6"/>',
     team: '<path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.9M16 3.1a4 4 0 0 1 0 7.8"/>',
@@ -53,15 +55,12 @@
     const git = () => film.scrollIntoView({ block: 'center', behavior: still ? 'auto' : 'smooth' });
     git(); setTimeout(git, 900); oyna();
   }));
-  // Dönen telefon (girişin arkasında, silik)
-  const spin = document.getElementById('spin'), spinImg = document.getElementById('spinImg');
-  const shots = ['home', 'siencan3', 'instagram', 'orders', 'stock', 'finance'];
-  shots.forEach((x) => { const im = new Image(); im.src = `a/${x}.webp`; });
-  let ang = 0, si = 0; spin.style.transform = 'rotateY(-18deg) rotateX(6deg)';
-  if (!still) loop(spin.parentElement, async () => {
-    await sleep(2600); ang += 360; spin.style.transform = `rotateY(${ang - 18}deg) rotateX(6deg)`;
-    await sleep(750); si = (si + 1) % shots.length; spinImg.src = `a/${shots[si]}.webp`; await sleep(750);
-  });
+  // Giriş: paket kartları (oklarla kaydırılır)
+  const hc = document.getElementById('hcards');
+  document.querySelectorAll('.hpkn button').forEach((b) => b.addEventListener('click', () => {
+    const w = hc.querySelector('.hc').offsetWidth + 12;
+    hc.scrollBy({ left: +b.dataset.y * w, behavior: still ? 'auto' : 'smooth' });
+  }));
   // Akış: kartlar sırayla yeşile döner
   const flow = document.getElementById('flow'), fs = [...flow.children];
   let fk = 0;
