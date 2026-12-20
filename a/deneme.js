@@ -2,8 +2,8 @@
 // Tamamen tarayıcıda çalışır, hiçbir yere istek göndermez. Kurallar ve metinler gerçek botla aynıdır:
 // mesaj: supabase/migrations/20261211120000_instagram.sql (ig_bot_reply) + src/data/instagram.ts DEFAULT_RULES,
 // yorum: DEFAULT_COMMENT_RULES (emoji'siz), e-posta: supabase/functions/mail (DEFAULT_MESSAGES, STEP_SUBJECT, FLOW).
-// ÖRNEK kurallar (EXTRA): bir dükkânın uygulamada kendi yazacağı türden ek cevaplar; düğme olarak gösterilmez.
-// Kısıtlı demo: giriş yapmamış ziyaretçi yalnız hazır mesaj/yorum düğmeleriyle dener; dükkân formu, serbest yazı ve
+// ÖRNEK kurallar (EXTRA): bir dükkanın uygulamada kendi yazacağı türden ek cevaplar; düğme olarak gösterilmez.
+// Kısıtlı demo: giriş yapmamış ziyaretçi yalnız hazır mesaj/yorum düğmeleriyle dener; dükkan formu, serbest yazı ve
 // e-posta Sien hesabıyla açılır. Giriş, tarayıcıdaki Supabase oturum kaydından anlaşılır (hesap.html ve app/ aynı kaydı yazar).
 {
   const $ = (id) => document.getElementById(id);
@@ -11,13 +11,13 @@
   const norm = (t) => (t || '').replace(/[İIıŞşĞğÜüÖöÇçÂâÎî]/g, (c) => 'iiissgguuooccaaii'['İIıŞşĞğÜüÖöÇçÂâÎî'.indexOf(c)]).toLowerCase();
   const acik = (() => { try { return Object.keys(localStorage).some((k) => /^sb-[a-z0-9]+-auth-token$/.test(k)); } catch { return false; } })();
   const has = (keywords, t) => keywords.split(',').some((w) => norm(w.trim()) && t.includes(norm(w.trim())));
-  // ---------------------------------------------------------------- dükkân bilgisi
+  // ---------------------------------------------------------------- dükkan bilgisi
   const form = $('dshop');
   const shop = () => {
     const v = (n) => form.elements[n].value.trim();
     const price = (n) => Math.max(0, Math.min(9999999, parseInt(v(n).replace(/\D/g, ''), 10) || 0));
     const products = [[v('p1'), price('f1')], [v('p2'), price('f2')]].filter(([n]) => n);
-    return { name: v('shop') || 'Dükkânın', products };
+    return { name: v('shop') || 'Dükkanın', products };
   };
   const tl = (n) => n.toLocaleString('tr-TR');
   const priceList = (s) => [...s.products].sort((a, b) => a[1] - b[1] || a[0].localeCompare(b[0], 'tr'))
@@ -186,7 +186,7 @@
     step = b.dataset.s; [...$('dsteps').children].forEach((x) => x.setAttribute('aria-pressed', String(x === b))); mail();
   });
 
-  // ---------------------------------------------------------------- sekmeler ve dükkân değişince
+  // ---------------------------------------------------------------- sekmeler ve dükkan değişince
   const tabs = [...document.querySelectorAll('#dene .dtabs button')];
   tabs.forEach((b) => b.addEventListener('click', () => {
     tabs.forEach((x) => x.setAttribute('aria-selected', String(x === b)));
@@ -200,7 +200,7 @@
     const [p] = s.products; $('dpost').textContent = p ? p[0] : 'Ürün'; $('dpprice').textContent = p ? `₺${tl(p[1])}` : '';
     mail();
   };
-  // Kısıtlı demo: dükkân formu, serbest yazı ve e-posta kilitli; hesapla açılır
+  // Kısıtlı demo: dükkan formu, serbest yazı ve e-posta kilitli; hesapla açılır
   $('dene').classList.toggle('kilitli', !acik);
   $('dlock').hidden = acik; form.hidden = !acik; $('dsend').hidden = !acik; $('csend').hidden = !acik;
   form.addEventListener('input', sync);

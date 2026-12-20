@@ -54,7 +54,7 @@
       ['ekran-instagram', 'Instagram botu', 'Mesaj ve yorumlara gece gündüz cevap verir.'],
       ['ekran-stock', 'Stok', 'Satınca stok kendiliğinden düşer.'],
       ['ekran-finance', 'Kazanç', 'Maliyet düşülür, gerçek kârını görürsün.'],
-      ['ekran-siencan', 'Siencan', 'Dükkânın hakkında sor, Siencan cevaplasın.']
+      ['ekran-siencan', 'Siencan', 'Dükkanın hakkında sor, Siencan cevaplasın.']
     ];
     const N = 9;
     for (let k = 0; k < N; k++) {

@@ -1,4 +1,4 @@
-/* Sien sitesi: Siencan destek kutusu. Yapay zekâ yok; ziyaretçi seçeneklere basarak ilerler,
+/* Sien sitesi: Siencan destek kutusu. Yapay zeka yok; ziyaretçi seçeneklere basarak ilerler,
    yalnızca "Diğer" ile mesaj yazar. Mesaj Supabase'teki "destek" fonksiyonuna gider, oradan maile. */
 (() => {
   if (document.getElementById('sd')) return;
@@ -17,7 +17,7 @@
       t: 'Sien nedir, ne işe yarar?', k: 'Uygulama kullanımı', i: 'box',
       q: [
         ['Sien ne işe yarar?', 'Sien, online satış yapanların asistanı. Siparişler, Instagram mesajları, stok, etiket ve kazanç tek uygulamada. Tekrar eden işleri senin yerine yapar.'],
-        ['Kimler kullanabilir?', 'Instagram\'da, Trendyol\'da, WhatsApp\'tan ya da kendi sitesinden satış yapan herkes. Ne sattığın fark etmez; sipariş alıp hazırlayıp gönderen her dükkâna uyar.'],
+        ['Kimler kullanabilir?', 'Instagram\'da, Trendyol\'da, WhatsApp\'tan ya da kendi sitesinden satış yapan herkes. Ne sattığın fark etmez; sipariş alıp hazırlayıp gönderen her dükkana uyar.'],
         ['Hangi cihazlarda çalışıyor?', 'Android telefonda uygulama olarak çalışır. iPhone, tablet ve bilgisayarda hiçbir şey kurmadan tarayıcıdan açarsın. Her yerde aynı hesap, aynı kayıtlar.'],
         ['Nasıl başlarım?', 'Hesabını aç, e-postana gelen bağlantıyla onayla ve giriş yap. Kurulum yok; ilk siparişini birkaç dakikada eklersin.', L('hesap.html?kayit', 'Hesap aç')],
       ],
@@ -45,7 +45,7 @@
       q: [
         ['Onay maili gelmedi', 'Önce Gereksiz (Spam) ve Promosyonlar klasörüne bak. Birkaç dakika içinde gelmezse "Diğer: bize yaz" ile bildir, hemen bakalım.'],
         ['Şifremi unuttum', 'Hesap sayfasında "Şifremi unuttum"a bas ve e-posta adresini yaz. Gelen maildeki bağlantıyla yeni şifreni belirlersin.', L('hesap.html', 'Hesap sayfası')],
-        ['Ekibimi nasıl eklerim?', 'Sien\'de Daha fazla → Kişiler bölümünden "Kişi ekle"ye bas. Pro\'da 3, Plus\'ta 5 kişi aynı dükkânda çalışır; kimin neyi göreceğini sen seçersin.'],
+        ['Ekibimi nasıl eklerim?', 'Sien\'de Daha fazla → Kişiler bölümünden "Kişi ekle"ye bas. Pro\'da 3, Plus\'ta 5 kişi aynı dükkanda çalışır; kimin neyi göreceğini sen seçersin.'],
         ['Hesabımı silmek istiyorum', 'Veri silme sayfasındaki adımlarla talebini iletebilirsin. İstersen önce Ayarlar → Yedek bölümünden kayıtlarının yedeğini al.', L('veri-silme.html', 'Veri silme')],
       ],
     },
@@ -69,8 +69,8 @@
     guven: {
       t: 'Güvenlik ve verilerim', k: 'Diğer', i: 'shield',
       q: [
-        ['Verilerimi kim görüyor?', 'Şifreli bağlantıyla, güvenli sunucularda saklanır. Dükkânının verisini sadece sen ve eklediğin ekip görür.', L('kvkk.html', 'KVKK Aydınlatma Metni')],
-        ['Siencan müşteri bilgilerimi yapay zekâya gönderiyor mu?', 'Hayır. Hesapları kendi kayıtlarından yapar; yapay zekâya sadece sayılar gider, müşteri adı ve mesajı gitmez.'],
+        ['Verilerimi kim görüyor?', 'Şifreli bağlantıyla, güvenli sunucularda saklanır. Dükkanının verisini sadece sen ve eklediğin ekip görür.', L('kvkk.html', 'KVKK Aydınlatma Metni')],
+        ['Siencan müşteri bilgilerimi yapay zekaya gönderiyor mu?', 'Hayır. Hesapları kendi kayıtlarından yapar; yapay zekaya sadece sayılar gider, müşteri adı ve mesajı gitmez.'],
         ['Verilerimi dışarı alabilir miyim?', 'Evet. Ayarlar → Yedek bölümünden bütün kayıtlarının yedeğini alırsın. Raporlar\'dan siparişleri Excel dosyası olarak kaydedersin.'],
       ],
     },

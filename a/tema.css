@@ -132,3 +132,5 @@ footer .copy{width:100%;margin:0;padding-top:20px;border-top:1px solid var(--lin
 .fhero3 .btn.sec:hover{background:rgba(255,255,255,.2);border-color:#fff}
 .fhero3 .caps3 span{border-color:rgba(255,255,255,.6)}
 @media(max-width:980px){.fhero3{padding-top:calc(64px + 20px)}}
+/* Menü ikonları (Ana sayfa, Giriş yap) */
+#hdr nav>a:not(.btn)>.si,#hdr .hlog>.si{width:15px;height:15px}
