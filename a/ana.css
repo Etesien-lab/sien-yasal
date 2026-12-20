@@ -28,86 +28,88 @@
 .ana .shead{display:flex;align-items:center;gap:20px 40px;flex-wrap:wrap}
 .ana .shead p{margin:0;max-width:56ch;color:var(--mute)}
 
-/* Giriş: solda piktogram sahnesi (Sien botu talepleri karşılar), sağda başlık + kaydırmalı paket kartları */
-.ana .ahero{padding:clamp(40px,5vw,72px) 0 clamp(24px,3vw,40px)}
-.ana .hgrid{display:grid;grid-template-columns:minmax(0,1.04fr) minmax(0,1fr);gap:clamp(28px,4.5vw,72px);align-items:center}
-.ana .htxt{min-width:0}
-.ana .ahero h1{font-size:clamp(34px,4.1vw,56px);letter-spacing:-.035em;line-height:1.06}
-.ana .ahero .h1s{display:block;font-size:clamp(15px,1.3vw,17px);font-weight:700;letter-spacing:0;line-height:1.4;color:var(--green);margin-bottom:16px}
-.ana .ahero h1 .hlogo{display:inline-block;vertical-align:-.06em}
-.ana .ahero h1 .hlogo img{display:block;height:.82em;width:auto}
-.ana .hpts{list-style:none;padding:0;margin:26px 0 0;display:grid;gap:10px;font-size:16px;color:var(--gray)}
-.ana .hpts li{display:flex;gap:12px;align-items:center;line-height:1.45}
+/* Archivo (OFL, a/archivo-OFL.txt; kendi sunucumuzda): girişteki büyük başlık ve kart başlıkları */
+@font-face{font-family:'Archivo';font-style:normal;font-weight:100 900;font-stretch:62% 125%;font-display:swap;src:url(archivo-latin-ext-wdth-normal.woff2) format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:'Archivo';font-style:normal;font-weight:100 900;font-stretch:62% 125%;font-display:swap;src:url(archivo-latin-wdth-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+
+/* Giriş: solda büyük başlık, arka planda uzaktan piktogram sahnesi (sahne.js), sağda buğulu paket kartları */
+.ana .ahero{position:relative;isolation:isolate;overflow:hidden;background:linear-gradient(180deg,#EEF0F3 0,#EEF0F3 70%,#fff 100%);padding:clamp(36px,4.5vw,60px) 0 clamp(36px,4vw,56px)}
+.ana .hsc{position:absolute;inset:0;z-index:-1;pointer-events:none;-webkit-mask-image:linear-gradient(#000 68%,transparent 100%);mask-image:linear-gradient(#000 68%,transparent 100%)}
+.ana .hsc::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#EEF0F3 0,#EEF0F3 calc(max(24px,50% - 576px) + 400px),rgba(238,240,243,0) calc(max(24px,50% - 576px) + 600px))}
+.ana .hsvg{position:absolute;inset:0;width:100%;height:100%;display:block;overflow:visible}
+.ana .hin{display:grid;grid-template-columns:minmax(0,min(530px,46%)) minmax(0,1fr);gap:clamp(24px,3.5vw,48px);min-height:clamp(580px,calc(100svh - 230px),680px)}
+.ana .htxt{display:flex;flex-direction:column;justify-content:space-between;gap:36px;min-width:0;padding-top:clamp(4px,1.5vw,20px)}
+.ana .hey{display:flex;align-items:center;gap:10px;margin:0 0 22px;font-size:12px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:#3D4049}
+.ana .heyi{flex:none;display:grid;place-items:center;width:24px;height:24px;border-radius:50%;background:var(--lime)}
+.ana .heyi img{width:14px;height:14px}
+.ana .ahero h1{font-family:Archivo,Manrope,system-ui,sans-serif;font-weight:800;font-stretch:75%;font-size:clamp(40px,4.9vw,64px);line-height:.96;letter-spacing:0;text-transform:uppercase;color:var(--ink)}
+.ana .ahero h1 span{display:block}
+.ana .ahero h1 mark{padding:0 .04em;background:linear-gradient(transparent 56%,var(--lime) 56%,var(--lime) 92%,transparent 92%)}
+.ana .hpts{list-style:none;padding:0;margin:26px 0 0;display:grid;gap:8px;font-size:15.5px;color:#3D4049}
+.ana .hpts li{display:flex;gap:10px;align-items:center;line-height:1.45}
 .ana .hpts i{flex:none;color:var(--green)}
-.ana .hpts i svg{width:20px;height:20px}
-.ana .ahero .acts{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-top:30px}
-.ana .trust{display:flex;flex-wrap:wrap;gap:8px 22px;margin:18px 0 0;font-size:13.5px;color:var(--mute)}
+.ana .hpts i svg{width:18px;height:18px}
+.ana .ahero .acts{display:flex;gap:14px 24px;align-items:center;flex-wrap:wrap}
+.ana .hbtn{display:inline-flex;align-items:center;gap:14px;min-height:56px;padding:0 9px 0 26px;border-radius:999px;background:var(--lime);color:#000;font-size:13.5px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;text-decoration:none;transition:background .25s,transform .25s,box-shadow .25s}
+.ana .hbtn i{width:38px;height:38px;border-radius:50%;background:var(--ink);color:var(--lime);transition:transform .35s cubic-bezier(.2,.7,.2,1)}
+.ana .hbtn i svg{width:16px;height:16px}
+.ana .hbtn:hover{background:#A9F24F;transform:translateY(-1px);box-shadow:0 12px 26px -14px rgba(47,107,15,.6)}
+.ana .hbtn:hover i{transform:rotate(45deg)}
+.ana .hplay{display:inline-flex;align-items:center;gap:12px;min-height:56px;color:var(--ink);text-decoration:none;font-size:11.5px;font-weight:800;letter-spacing:.1em;line-height:1.3;text-transform:uppercase}
+.ana .hplay i{width:56px;height:56px;border-radius:50%;background:var(--ink);color:var(--lime);transition:transform .3s cubic-bezier(.2,.7,.2,1)}
+.ana .hplay i svg{width:22px;height:22px}
+.ana .hplay:hover i{transform:scale(1.07)}
+.ana .trust{display:flex;flex-wrap:wrap;gap:8px 20px;margin:20px 0 0;font-size:12.5px;color:var(--mute)}
 .ana .trust span{display:inline-flex;align-items:center;gap:7px}
-.ana .trust i svg{width:17px;height:17px;color:var(--green)}
+.ana .trust i svg{width:16px;height:16px;color:var(--green)}
+.ana .hbtn:focus-visible,.ana .hplay:focus-visible,.ana .hc:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
 
-/* Sahne: açık gri zemin, alttan yumuşayarak kaybolur */
-.ana .hscene{position:relative;aspect-ratio:640/600;border-radius:28px;background:#EEF0F3;container-type:inline-size;overflow:hidden;-webkit-mask-image:linear-gradient(#000 74%,transparent 100%);mask-image:linear-gradient(#000 74%,transparent 100%)}
-.ana .hsvg,.ana .hfx{position:absolute;inset:0;width:100%;height:100%}
-.ana .hfx{pointer-events:none}
-.ana .hsvg .bring{transform-box:fill-box;transform-origin:center;opacity:0}
-.ana .hsvg .bot{transition:opacity .6s ease}
-.ana .hscene:not(.on) .bot{opacity:.5}
-.ana .hsvg .qm{opacity:0;transition:opacity .4s ease}
-.ana .hscene.busy .qm{opacity:1}
-.ana .hsvg .arm-up{opacity:0;transition:opacity .3s ease}
-.ana .hscene.busy .arm-up{opacity:1}
-.ana .hscene.busy .arm-dn{opacity:0}
-.ana .hsvg .arm-dn{transition:opacity .3s ease}
-.ana .hsvg .okb{opacity:0;transition:opacity .5s ease .2s}
-.ana .hscene.on:not(.busy) .okb{opacity:1}
-.ana .hmods{position:absolute;top:4.5cqw;left:4.5cqw;display:flex;gap:6px;flex-wrap:wrap}
-.ana .hmods span{display:inline-flex;align-items:center;gap:5px;padding:4px 10px;border-radius:999px;background:#fff;border:1px solid var(--line2);font-size:clamp(10px,2cqw,12.5px);font-weight:700;color:var(--ink);transition:background .35s,border-color .35s}
-.ana .hmods small{font-size:inherit;font-weight:500;color:var(--mute)}
-.ana .hmods span::before{content:"";width:6px;height:6px;border-radius:50%;background:#C5C8CF;transition:background .35s,box-shadow .35s}
-.ana .hmods span.on{border-color:#C9F59A;background:#F6FFEC}
-.ana .hmods span.on::before{background:var(--green);box-shadow:0 0 0 3px rgba(185,255,102,.6)}
-.ana .hchip{position:absolute;left:0;top:0;display:grid;grid-template-columns:auto auto;column-gap:6px;align-items:center;padding:6px 10px;border-radius:10px;background:#fff;border:1px solid var(--line2);box-shadow:0 6px 16px -8px rgba(25,26,35,.28);font-size:clamp(10px,2.15cqw,13px);line-height:1.3;white-space:nowrap;will-change:transform,opacity;opacity:0}
-.ana .hchip b{font-weight:700}
-.ana .hchip small{grid-column:2;font-size:inherit;color:var(--mute)}
-.ana .hchip .d{grid-row:1/3;width:7px;height:7px;border-radius:50%;background:#9A9EA8}
-.ana .hchip .d.crm{background:#4F7BFF}.ana .hchip .d.erp{background:#F2A33A}.ana .hchip .d.sku{background:var(--green)}
-.ana .hchip.r{background:var(--ink);border-color:var(--ink);color:#fff;grid-template-columns:auto auto}
-.ana .hchip.r svg{width:1.15em;height:1.15em;color:var(--lime)}
-.ana .hchip.sp{background:#fff;border-color:#C9F59A}
-.ana .hchip.sp .st{grid-row:1/3;color:#E5A100;letter-spacing:-1px}
-
-/* Paket kartları: yatay kaydırılır */
-.ana .hpk{margin-top:30px}
-.ana .hpkh{display:flex;align-items:center;gap:14px;margin-bottom:4px;font-size:14px}
-.ana .hpkh b{font-weight:700}
-.ana .hpkh a{display:inline-flex;align-items:center;gap:3px;min-height:44px;color:var(--mute);text-decoration:none;font-weight:600;transition:color .2s}
-.ana .hpkh a:hover{color:var(--ink)}
-.ana .hpkh a i svg{width:15px;height:15px}
-.ana .hpkn{margin-left:auto;display:flex;gap:6px}
-.ana .hpkn button{display:grid;place-items:center;width:44px;height:44px;border-radius:50%;border:1px solid #CFD2D8;background:#fff;color:var(--ink);cursor:pointer;transition:border-color .2s,background .2s}
-.ana .hpkn button:hover{border-color:var(--ink)}
-.ana .hpkn button:first-child i svg{transform:rotate(180deg)}
-.ana .hpkn i svg{width:16px;height:16px}
-.ana .hcards{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;padding:4px 2px 18px;margin:-4px -2px 0;-webkit-mask-image:linear-gradient(90deg,#000 82%,transparent);mask-image:linear-gradient(90deg,#000 82%,transparent)}
-.ana .hcards::-webkit-scrollbar{display:none}
-.ana .hc{position:relative;flex:none;width:178px;scroll-snap-align:start;display:flex;flex-direction:column;padding:12px 12px 14px;border-radius:20px;background:#fff;border:1px solid var(--line2);box-shadow:var(--sh);color:var(--ink);text-decoration:none;transition:transform .35s cubic-bezier(.2,.7,.2,1),box-shadow .35s,border-color .35s}
-.ana .hci{display:grid;place-items:center;height:78px;margin-bottom:12px;border-radius:14px;background:#F3F4F6;color:var(--green);overflow:hidden}
-.ana .hci i svg{width:30px;height:30px;stroke-width:1.5;transition:transform .5s cubic-bezier(.2,.7,.2,1)}
-.ana .hc b{font-size:15.5px;font-weight:700;letter-spacing:-.01em}
-.ana .hc>small{margin-top:2px;font-size:12.5px;line-height:1.35;color:var(--mute);padding-right:4px}
-.ana .hcp{margin-top:10px;font-size:22px;font-weight:700;letter-spacing:-.02em;line-height:1}
-.ana .hcp small{font-size:12.5px;font-weight:500;letter-spacing:0;color:var(--mute)}
-.ana .hcgo{position:absolute;right:12px;bottom:12px;display:grid;place-items:center;width:32px;height:32px;border-radius:50%;background:var(--ink);color:#fff;transition:background .3s,color .3s,transform .4s cubic-bezier(.2,.7,.2,1)}
-.ana .hcgo i svg{width:15px;height:15px}
-.ana .hc em{position:absolute;z-index:1;top:18px;right:18px;font-style:normal;font-size:10.5px;font-weight:700;padding:2px 8px;border-radius:999px;background:var(--lime);color:var(--ink)}
-.ana .hc:hover{transform:translateY(-4px);box-shadow:var(--sh2);border-color:#CFD2D8}
-.ana .hc:hover .hci i svg{transform:translateY(-3px) scale(1.08)}
-.ana .hc:hover .hcgo{background:var(--lime);color:var(--ink);transform:rotate(45deg)}
-.ana .hc.star{background:var(--ink);border-color:var(--ink);color:#fff}
-.ana .hc.star .hci{background:#262833;color:var(--lime)}
+/* Sağ sütun: bot durumu (üstte), sahnenin oynadığı boşluk, buğulu kartlar (altta) */
+.ana .hside{display:flex;flex-direction:column;align-items:flex-end;min-width:0}
+.ana .hmods{display:flex;gap:2px;margin:0;padding:4px;border-radius:999px;background:rgba(255,255,255,.55);border:1px solid rgba(255,255,255,.85);-webkit-backdrop-filter:blur(14px) saturate(1.3);backdrop-filter:blur(14px) saturate(1.3);box-shadow:0 8px 24px -18px rgba(25,26,35,.4);font-size:11px;font-weight:800;letter-spacing:.08em;color:#8A8F99}
+.ana .hmods span{display:inline-flex;align-items:center;gap:5px;padding:6px 10px;white-space:nowrap;border-radius:999px;transition:background .35s,color .35s}
+.ana .hmods small{font-size:11px;font-weight:600;letter-spacing:0}
+.ana .hmods span.on{background:var(--ink);color:#fff}
+.ana .hmods span.on small{color:#C9CCD3}
+.ana .hmods .hmb{color:var(--ink);letter-spacing:.02em}
+.ana .hmb i{width:7px;height:7px;border-radius:50%;background:#B7BBC3;transition:background .4s,box-shadow .4s}
+.ana .ahero.on .hmb i{background:#5FC21A;box-shadow:0 0 0 3px rgba(185,255,102,.55)}
+.ana .hstage{flex:1;align-self:stretch;min-height:290px}
+.ana .hcards{display:flex;justify-content:flex-end;gap:12px;align-self:stretch}
+.ana .hc{position:relative;flex:1 1 0;min-width:0;max-width:186px;min-height:236px;display:flex;flex-direction:column;padding:16px 16px 14px;border-radius:22px;background:rgba(255,255,255,.5);border:1px solid rgba(255,255,255,.9);-webkit-backdrop-filter:blur(16px) saturate(1.4);backdrop-filter:blur(16px) saturate(1.4);box-shadow:inset 0 1px 0 rgba(255,255,255,.7),0 18px 40px -26px rgba(25,26,35,.45);color:var(--ink);text-decoration:none;overflow:hidden;transition:transform .45s cubic-bezier(.2,.7,.2,1),background .3s,box-shadow .45s}
+.ana .hc b{font-family:Archivo,Manrope,system-ui,sans-serif;font-weight:800;font-stretch:90%;font-size:19px;line-height:1;letter-spacing:.01em;text-transform:uppercase}
+.ana .hc>small{margin-top:6px;font-size:12.5px;line-height:1.35;color:#555A64;max-width:14ch}
+.ana .hcp{margin-top:14px;font-family:Archivo,Manrope,system-ui,sans-serif;font-weight:800;font-size:clamp(25px,2.2vw,30px);line-height:1;letter-spacing:-.01em}
+.ana .hcp small{margin-left:2px;font-family:Manrope,system-ui,sans-serif;font-size:12.5px;font-weight:600;letter-spacing:0;color:#555A64}
+.ana .hcg{position:relative;z-index:1;margin-top:auto;align-self:flex-start;display:inline-flex;align-items:center;gap:6px;height:30px;padding:0 8px 0 12px;border-radius:999px;background:#fff;font-size:11px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;transition:background .3s}
+.ana .hcg i svg{width:13px;height:13px;transition:transform .35s cubic-bezier(.2,.7,.2,1)}
+.ana .hca{position:absolute;right:-6px;bottom:-4px;width:min(104px,58%);height:auto;aspect-ratio:120/100;pointer-events:none;transition:transform .5s cubic-bezier(.2,.7,.2,1)}
+.ana .hc em{position:absolute;top:14px;right:14px;font-style:normal;font-size:10px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;padding:3px 8px;border-radius:999px;background:var(--lime);color:#000}
+.ana .hc:hover{transform:translateY(-6px);background:rgba(255,255,255,.75);box-shadow:inset 0 1px 0 rgba(255,255,255,.7),0 26px 50px -26px rgba(25,26,35,.5)}
+.ana .hc:hover .hcg{background:var(--lime)}
+.ana .hc:hover .hcg i svg{transform:rotate(45deg)}
+.ana .hc:hover .hca{transform:translateY(-4px) scale(1.05)}
+.ana .hc.star{background:rgba(25,26,35,.8);border-color:rgba(255,255,255,.14);color:#fff;box-shadow:inset 0 1px 0 rgba(255,255,255,.1),0 22px 44px -24px rgba(25,26,35,.6)}
 .ana .hc.star>small,.ana .hc.star .hcp small{color:#B5B8C2}
-.ana .hc.star .hcgo{background:var(--lime);color:var(--ink)}
-.ana .hc:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
+.ana .hc.star .hcg{background:var(--lime);color:#000}
+.ana .hc.star:hover{background:rgba(25,26,35,.9)}
+
+/* Sahne: etiketler ve oklar (sahne.js çizer) */
+.ana .htag rect{fill:#fff;stroke:#D7DAE0;stroke-width:1}
+.ana .htag text{font:800 9.5px Manrope,system-ui,sans-serif;letter-spacing:.08em;fill:#4A4F59}
+.ana .htag.ok rect{fill:#F1FFE2;stroke:#BFEA8E}
+.ana .htag.ok text{fill:var(--green)}
+.ana .htag .hck{fill:none;stroke:var(--green);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.ana .htag .hst{fill:#E0A400}
+.ana .htag>g{transform-box:fill-box;transform-origin:center}
+.ana .hsvg .bot{opacity:.5;transition:opacity .6s ease}
+.ana .hsvg.on .bot{opacity:1}
+.ana .hsvg .bring{transform-box:fill-box;transform-origin:center;opacity:0}
+.ana .hsvg .ow-th,.ana .hsvg .ow-id{transition:opacity .4s ease}
+.ana .hsvg .ow-th,.ana .hsvg.busy .ow-id{opacity:0}
+.ana .hsvg.busy .ow-th{opacity:1}
+@media(prefers-reduced-motion:no-preference){.ana .hdash{animation:hdash 1.4s linear infinite}}
+@keyframes hdash{to{stroke-dashoffset:-18}}
 
 /* Paketler */
 .ana .price{padding-top:clamp(40px,5vw,64px)}
@@ -295,8 +297,15 @@
 .ana .feats span{display:block;margin-top:6px;font-size:15px;color:var(--mute)}
 
 @media(max-width:960px){
-  .ana .hgrid{grid-template-columns:minmax(0,1fr);gap:36px}
-  .ana .hscene{order:2;max-width:620px;width:100%;margin-inline:auto}
+  .ana .hin{grid-template-columns:minmax(0,1fr);min-height:0;gap:0}
+  .ana .htxt{gap:30px;padding-top:0}
+  .ana .hside{align-items:stretch}
+  .ana .hmods{align-self:flex-start;margin-top:34px}
+  .ana .hstage{flex:none;height:clamp(300px,82vw,380px);min-height:0}
+  .ana .hcards{overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;margin:0 -24px;padding:4px 24px 10px;scroll-padding:0 24px}
+  .ana .hcards::-webkit-scrollbar{display:none}
+  .ana .hc{flex:none;width:186px;max-width:none;scroll-snap-align:start}
+  .ana .hsc::after{display:none}
   .ana .plans{grid-template-columns:minmax(0,1fr);gap:28px;max-width:560px;margin-inline:auto}
   .ana .aplan.star{order:-1;transform:none}
   .ana .aplan.star:hover{transform:translateY(-6px)}
@@ -308,19 +317,18 @@
 }
 @media(max-width:560px){
   .ana{font-size:16px}
-  .ana .ahero{padding-top:32px}
-  .ana .ahero h1{font-size:clamp(30px,8.6vw,38px)}
+  .ana .ahero{padding-top:28px}
+  .ana .ahero h1{font-size:clamp(34px,10.5vw,56px)}
+  .ana .hmods small{display:none}
+  .ana .hey{font-size:11px;letter-spacing:.1em;margin-bottom:18px}
   .ana .hpts{margin-top:22px;font-size:15px}
-  .ana .ahero .acts{margin-top:24px}
-  .ana .hc{width:162px}
-  .ana .hscene{border-radius:22px}
+  .ana .hc{width:172px}
   .ana .flow{gap:14px;margin-top:32px}
   .ana .fcard{display:grid;grid-template-columns:auto minmax(0,1fr);column-gap:16px;padding:20px;border-radius:22px;box-shadow:var(--sh)}
   .ana .fcard .fi{grid-row:1/4;margin:2px 0 0}
   .ana .fcard .fi svg{width:32px;height:32px}
   .ana .fcard h3{font-size:20px;margin:2px 0 4px}
   .ana .fcard p{font-size:15px}
-  .ana .ahero .h1s{font-size:15px}
   .ana .aplan{padding:26px 22px}
   .ana .feats{gap:12px}
   .ana .feats a{padding:16px;border-radius:18px}

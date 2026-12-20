@@ -1,220 +1,288 @@
-// Giriş sahnesi (piktogram, 2026-12-20): kalabalıktan mesaj/sipariş/stok talepleri gelir, dükkân sahibi yetişemez;
-// yanındaki Sien botu talepleri alır, CRM/ERP/SKU'ya işler ve herkese cevap verir. Müşteriler birbirine tavsiye eder.
-// Gece sahnesindeki müşteri figürü de aynı çizimden (svg[data-pg]).
+// Giriş arka plan sahnesi (2026-12-20, v2): başlığın arkasında, uzaktan bakılan küçük piktogramlar.
+// Müşterilerden mesaj, mail ve sipariş gelir → dükkân sahibi yetişemez → Sien botu devreye girer, kesik çizgili oklarla
+// cevaplar (CRM/ERP/SKU yanar) → müşteriler birbirine tavsiye eder, gelen yeni müşteri bota düşer. Arkada insanlar yürür.
+// Paket kartlarındaki küçük figürler ve gece sahnesindeki müşteri de aynı çizimden.
 (() => {
   const NS = 'http://www.w3.org/2000/svg';
   const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
   const mk = (tag, at, parent) => { const e = document.createElementNS(NS, tag); for (const k in at) e.setAttribute(k, at[k]); if (parent) parent.appendChild(e); return e; };
-  const CHECK = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>';
+  const LIME = '#B9FF66', INK = '#191A23', GREEN = '#2F6B0F';
 
-  // Piktogram: 100x200 yerel ölçü. Omuz (50,60), kalça (50,114). Uzuvların altında zemin renginde ince boşluk (levha tarzı).
-  const line = (g, d, w, col, gap) => {
-    const at = { d, fill: 'none', 'stroke-linecap': 'round', 'stroke-linejoin': 'round' };
-    mk('path', { ...at, stroke: gap, 'stroke-width': w + 6 }, g);
-    mk('path', { ...at, stroke: col, 'stroke-width': w }, g);
+  // ---- Piktogram: 100x200 yerel ölçü, sağa bakar. Baş (50,24), omuz (50,62), kalça (50,108), ayak y≈192 ----
+  const pth = (pts) => 'M' + pts.map((p) => `${p[0]} ${p[1]}`).join(' L');
+  const lerp = (a, b, t) => [a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t];
+  const str = (g, d, w, col) => mk('path', { d, fill: 'none', stroke: col, 'stroke-width': w, 'stroke-linecap': 'round', 'stroke-linejoin': 'round' }, g);
+  // Öndeki uzvun altında zemin renginde ince boşluk (levha tarzı); omuz/kalça ekleminde boşluk olmaz
+  const limb = (g, from, pts, w, col, gap) => { if (gap) str(g, pth([lerp(from, pts[0], 0.4), ...pts]), w + 5, gap); str(g, pth([from, ...pts]), w, col); };
+  const ST = { head: [50, 24], sh: [50, 62], hip: [50, 108], fl: [[53, 150], [55, 192]], bl: [[47, 150], [45, 192]] };
+  const WK = { head: [53, 24], sh: [51, 62], hip: [50, 108], fl: [[62, 148], [70, 191]], bl: [[42, 150], [27, 185]] };
+  const POSE = {
+    stand: { ...ST, ba: [[45, 90], [44, 117]], fa: [[56, 90], [58, 117]] },
+    text: { ...WK, ba: [[43, 89], [37, 114]], fa: [[62, 90], [80, 74]] },
+    box: { ...WK, ba: [[62, 89], [84, 88]], fa: [[66, 92], [90, 88]] },
+    bot: { ...ST, ba: [[44, 90], [42, 117]], fa: [[63, 89], [86, 80]] },
+    owner: { ...ST, ba: [[45, 90], [44, 117]] },
+    cart: { head: [61, 28], sh: [56, 64], hip: [50, 108], ba: [[70, 86], [94, 90]], fa: [[74, 88], [97, 92]] },
   };
-  // Diz ve dirsekte boşluk çizgisi yok: uzuv tek parça görünür
-  const seg = (g, d, w, col) => mk('path', { d, fill: 'none', stroke: col, 'stroke-width': w, 'stroke-linecap': 'round', 'stroke-linejoin': 'round' }, g);
-  const leg = (g, col, gap) => { const t = mk('g', {}, g); seg(t, 'M50 114 L50 154', 22, gap); const k = mk('g', {}, t); seg(k, 'M50 154 L50 192 L59 194', 16, col); seg(t, 'M50 114 L50 156', 16, col); return { t, k }; };
-  const arm = (g, col, gap) => { const u = mk('g', {}, g); seg(u, 'M50 60 L50 88', 18, gap); const f = mk('g', {}, u); seg(f, 'M50 88 L50 116', 12, col); seg(u, 'M50 60 L50 90', 12, col); return { u, f }; };
-  const fig = (parent, kind, col, gap) => {
-    const g = mk('g', {}, parent), P = { g };
-    if (kind === 'box') line(g, 'M50 62 L60 94 L74 92', 11, col, gap);
-    else if (kind !== 'bot' && kind !== 'owner') P.ab = arm(g, col, gap);
-    P.lb = leg(g, col, gap);
-    line(g, 'M50 62 L50 106', 32, col, gap);
-    if (kind !== 'bot') mk('circle', { cx: 50, cy: 24, r: 17, fill: col }, g);
-    P.lf = leg(g, col, gap);
-    if (kind === 'walk') P.af = arm(g, col, gap);
-    if (kind === 'phone') {
-      const a = mk('g', {}, g); line(a, 'M50 62 L64 96 L80 74', 11, col, gap);
-      mk('rect', { x: 73, y: 46, width: 15, height: 25, rx: 3.5, fill: gap, stroke: col, 'stroke-width': 4, transform: 'rotate(16 80 58)' }, a);
-      P.hand = [82, 56];
-    }
-    if (kind === 'box') {
-      mk('rect', { x: 62, y: 72, width: 44, height: 38, rx: 3, fill: col, stroke: gap, 'stroke-width': 5 }, g);
-      mk('path', { d: 'M78 72v9l6-4 6 4v-9', fill: gap }, g);
-      line(g, 'M50 62 L68 96 L88 90', 11, col, gap);
-      P.hand = [84, 74];
-    }
-    return P;
+  const torso = (g, p, col, gap) => { const d = pth([p.sh, [p.hip[0], p.hip[1] - 4]]); if (gap) str(g, d, 38, gap); str(g, d, 33, col); };
+  const ITEM = {
+    phone: (g, col, gap) => mk('rect', { x: 76, y: 61, width: 10, height: 16, rx: 2.5, fill: col, stroke: gap || 'none', 'stroke-width': 3, transform: 'rotate(-14 81 69)' }, g),
+    bubble: (g, col) => {
+      mk('path', { d: 'M84 20h28a5 5 0 0 1 5 5v13a5 5 0 0 1-5 5H98l-7 7v-7h-7a5 5 0 0 1-5-5V25a5 5 0 0 1 5-5z', fill: LIME, stroke: col, 'stroke-width': 3.5, 'stroke-linejoin': 'round' }, g);
+      str(g, 'M88 28h20M88 35h13', 3.5, col);
+    },
+    mail: (g, col) => { mk('rect', { x: 80, y: 24, width: 32, height: 22, rx: 3, fill: LIME, stroke: col, 'stroke-width': 3.5 }, g); str(g, 'M82 27l14 10 14-10', 3.5, col); },
+    box: (g, col) => { mk('rect', { x: 60, y: 64, width: 36, height: 30, rx: 2.5, fill: LIME, stroke: col, 'stroke-width': 4 }, g); str(g, 'M78 64v9', 3.5, col); },
+    cart: (g, col) => {
+      str(g, 'M97 92 L104 176 H158', 5, col);
+      [[106, 148, 24, 26], [132, 148, 22, 26], [118, 121, 22, 26]].forEach(([x, y, w, h]) => mk('rect', { x, y, width: w, height: h, rx: 2, fill: LIME, stroke: col, 'stroke-width': 4 }, g));
+      [110, 150].forEach((cx) => mk('circle', { cx, cy: 184, r: 6.5, fill: col }, g));
+    },
   };
-  // Yürüme adımı (ph: radyan). Yüzü sağa dönük figür; ileri = saat yönünün tersi.
-  const pose = (P, ph) => {
+  // Duran figür. o: { kind, x, y (ayak ortası), s, dir (1 sağa, -1 sola), col, gap, items, noHead }
+  const figure = (parent, o) => {
+    const dir = o.dir || 1, p = POSE[o.kind];
+    const g = mk('g', { transform: `translate(${o.x} ${o.y}) scale(${o.s * dir} ${o.s}) translate(-50 -192)` }, parent);
+    if (o.kind === 'bot') mk('ellipse', { cx: 50, cy: 194, rx: 36, ry: 6, fill: LIME }, g);
+    if (p.ba) limb(g, p.sh, p.ba, 14, o.col);
+    limb(g, p.hip, p.bl, 17, o.col);
+    torso(g, p, o.col, o.gap);
+    if (!o.noHead) mk('circle', { cx: p.head[0], cy: p.head[1], r: 17, fill: o.col }, g);
+    limb(g, p.hip, p.fl, 17, o.col, o.gap);
+    if (p.fa) limb(g, p.sh, p.fa, 14, o.col, o.gap);
+    (o.items || []).forEach((it) => ITEM[it](g, o.col, o.gap));
+    return { g, at: (lx, ly) => ({ x: o.x + dir * o.s * (lx - 50), y: o.y + o.s * (ly - 192) }) };
+  };
+  // Yürüyen figür: bacaklar (ve serbest kollar) eklemden döner
+  const walker = (parent, kind, col, gap) => {
+    const o = mk('g', {}, parent), g = mk('g', {}, o), W = { o, g, kind };
+    const p = POSE[kind === 'walk' ? 'stand' : kind];
+    const legG = (front) => {
+      const t = mk('g', {}, g), k = mk('g', {}, t);
+      if (front) str(k, 'M50 152 L50 190 L57 192', 22, gap);
+      str(k, 'M50 152 L50 190 L57 192', 17, col);
+      if (front) str(t, 'M50 122 L50 146', 22, gap);
+      str(t, 'M50 108 L50 153', 17, col);
+      return { t, k };
+    };
+    const armG = (front) => {
+      const u = mk('g', {}, g), f = mk('g', {}, u);
+      if (front) str(f, 'M50 90 L50 116', 19, gap);
+      str(f, 'M50 90 L50 116', 14, col);
+      if (front) str(u, 'M50 72 L50 86', 19, gap);
+      str(u, 'M50 62 L50 91', 14, col);
+      return { u, f };
+    };
+    if (kind === 'walk') W.ab = armG(false); else limb(g, p.sh, p.ba, 14, col);
+    W.lb = legG(false);
+    torso(g, p, col, gap);
+    mk('circle', { cx: p.head[0], cy: p.head[1], r: 17, fill: col }, g);
+    W.lf = legG(true);
+    if (kind === 'walk') W.af = armG(true); else limb(g, p.sh, p.fa, 14, col, gap);
+    if (kind === 'text') ITEM.phone(g, col, gap);
+    if (kind === 'box' || kind === 'cart') ITEM[kind](g, col);
+    return W;
+  };
+  const pose = (W, ph) => {
     const s = Math.sin(ph), sb = Math.sin(ph + Math.PI);
     const kn = (x) => 6 + 34 * Math.max(0, Math.sin(x - 1.1));
-    P.lf.t.setAttribute('transform', `rotate(${-24 * s} 50 114)`); P.lf.k.setAttribute('transform', `rotate(${kn(ph)} 50 154)`);
-    P.lb.t.setAttribute('transform', `rotate(${-24 * sb} 50 114)`); P.lb.k.setAttribute('transform', `rotate(${kn(ph + Math.PI)} 50 154)`);
-    if (P.af) { P.af.u.setAttribute('transform', `rotate(${22 * s} 50 60)`); P.af.f.setAttribute('transform', `rotate(${-14 - 12 * Math.max(0, -s)} 50 88)`); }
-    if (P.ab) { P.ab.u.setAttribute('transform', `rotate(${22 * sb} 50 60)`); P.ab.f.setAttribute('transform', `rotate(${-14 - 12 * Math.max(0, -sb)} 50 88)`); }
-    P.g.setAttribute('transform', `translate(0 ${-2.2 * Math.abs(Math.cos(ph))})`);
+    W.lf.t.setAttribute('transform', `rotate(${(-24 * s).toFixed(1)} 50 108)`); W.lf.k.setAttribute('transform', `rotate(${kn(ph).toFixed(1)} 50 152)`);
+    W.lb.t.setAttribute('transform', `rotate(${(-24 * sb).toFixed(1)} 50 108)`); W.lb.k.setAttribute('transform', `rotate(${kn(ph + Math.PI).toFixed(1)} 50 152)`);
+    if (W.af) { W.af.u.setAttribute('transform', `rotate(${(22 * s).toFixed(1)} 50 62)`); W.af.f.setAttribute('transform', `rotate(${(-14 - 12 * Math.max(0, -s)).toFixed(1)} 50 90)`); }
+    if (W.ab) { W.ab.u.setAttribute('transform', `rotate(${(22 * sb).toFixed(1)} 50 62)`); W.ab.f.setAttribute('transform', `rotate(${(-14 - 12 * Math.max(0, -sb)).toFixed(1)} 50 90)`); }
+    W.g.setAttribute('transform', `translate(0 ${(-2.4 * Math.abs(Math.cos(ph))).toFixed(2)})`);
   };
 
-  // Gece sahnesi: telefonlu müşteri (durağan)
+  // Gece sahnesi: telefonlu müşteri
   document.querySelectorAll('svg[data-pg]').forEach((svg) => {
     const gap = getComputedStyle(svg.closest('.gstage') || document.body).backgroundColor;
-    const P = fig(mk('g', { transform: 'translate(10 6)' }, svg), svg.dataset.pg, '#4B505C', gap);
-    pose(P, 0.35);
+    figure(svg, { kind: 'text', x: 60, y: 198, s: 1, col: '#4B505C', gap, items: ['phone'] });
+  });
+  // Paket kartları: 1, 3, 5 kişi
+  document.querySelectorAll('svg[data-pp]').forEach((s) => {
+    const dark = !!s.closest('.star'), c1 = dark ? '#D2D5DB' : '#737985', c2 = dark ? '#7E838D' : '#B5BAC2';
+    const n = +s.dataset.pp;
+    if (n === 1) figure(s, { kind: 'text', x: 56, y: 97, s: 0.42, col: c1, items: ['phone', 'bubble'] });
+    if (n === 3) {
+      [34, 90].forEach((x) => figure(s, { kind: 'stand', x, y: 94, s: 0.34, col: c2 }));
+      figure(s, { kind: 'text', x: 58, y: 98, s: 0.42, col: c1, items: ['phone', 'bubble'] });
+    }
+    if (n === 5) {
+      [36, 64, 92].forEach((x) => figure(s, { kind: 'stand', x, y: 88, s: 0.28, col: c2 }));
+      figure(s, { kind: 'text', x: 50, y: 98, s: 0.35, col: c1, items: ['phone'] });
+      figure(s, { kind: 'box', x: 84, y: 98, s: 0.35, col: c1, items: ['box'] });
+    }
   });
 
-  const scene = document.getElementById('hscene');
-  if (!scene) return;
-  const svg = scene.querySelector('.hsvg'), fx = scene.querySelector('.hfx');
-  const BG = '#EEF0F3', CROWD = '#59606D';
-  const W = 640;
-  // Şeritler: arka (küçük, silik) → ön (büyük, alttan kaybolur)
-  const LANES = [
-    { y: 62, s: 0.44, o: 0.3, n: 4, v: 15 },
-    { y: 136, s: 0.6, o: 0.46, n: 4, v: 21 },
-    { y: 470, s: 0.92, o: 0.6, n: 2, v: 30 },
-  ];
-  const KINDS = ['phone', 'walk', 'phone', 'box', 'phone', 'walk'];
-  const layer = (o) => mk('g', { opacity: o }, svg);
-  const walkers = [];
-  let kix = 0;
-  const addLane = (L, li) => {
-    const g = layer(L.o);
-    for (let i = 0; i < L.n; i++) {
-      const dir = (i + li) % 2 ? -1 : 1, kind = KINDS[kix++ % KINDS.length];
-      const outer = mk('g', {}, g), flip = mk('g', {}, outer);
-      if (dir < 0) flip.setAttribute('transform', 'translate(100 0) scale(-1 1)');
-      const P = fig(flip, kind, CROWD, BG);
-      walkers.push({ P, outer, dir, kind, s: L.s, y: L.y, v: L.v * (0.85 + ((i * 37) % 30) / 100), x: (W + 140) * ((i + 0.5 * li) / L.n) - 100, ph: i * 1.7 + li, lane: li });
-    }
+  const hero = document.getElementById('ahero'), svg = document.getElementById('hsvg'), stage = document.getElementById('hstage');
+  if (!hero || !svg || !stage) return;
+  const cards = hero.querySelector('.hcards');
+  const BG = '#EEF0F3', CROWD = '#7B818C', OWNC = '#575D68', FAR = '#B9BEC6';
+  // Ana sahne yerleşimi (tasarım kutusu içinde ayak noktaları; üçüncü değer yön)
+  const LAY = {
+    d: { w: 600, h: 430, C1: [66, 250, 1], P1: [212, 122, 1], P2: [302, 122, -1], C2: [542, 222, -1], OW: [262, 420, 1], BOT: [352, 420, 1], C3: [550, 420, -1] },
+    m: { w: 380, h: 360, C1: [44, 196, 1], P1: [140, 98, 1], P2: [228, 98, -1], C2: [338, 186, -1], OW: [144, 350, 1], BOT: [226, 350, 1], C3: [344, 350, -1] },
   };
-  addLane(LANES[0], 0); addLane(LANES[1], 1);
+  let gen = 0, run = false, walkers = [], Wd = 0, defs, layer, ring, mid = 0, last = 0;
 
-  // Dükkân sahibi (ortada, yetişemiyor) ve Sien botu (yanında)
-  const OW = { x: 150, y: 246, s: 1 }, BOT = { x: 352, y: 240, s: 1.03 };
-  const og = mk('g', { transform: `translate(${OW.x} ${OW.y}) scale(${OW.s})` }, svg);
-  const OP = fig(og, 'owner', '#3C414C', BG);
-  OP.lf.t.setAttribute('transform', 'rotate(-7 50 114)'); OP.lb.t.setAttribute('transform', 'rotate(7 50 114)');
-  const dn = mk('g', { class: 'arm-dn' }, og); line(dn, 'M50 62 L56 92 L58 118', 11, '#3C414C', BG);
-  const up = mk('g', { class: 'arm-up' }, og); line(up, 'M50 62 L82 70 L70 30', 11, '#3C414C', BG);
-  const qm = mk('g', { class: 'qm', fill: '#3C414C', 'font-family': 'Manrope,system-ui,sans-serif', 'font-weight': 700 }, og);
-  [[2, 2, 26], [82, -8, 22], [104, 20, 16]].forEach(([x, y, f]) => { mk('text', { x, y, 'font-size': f }, qm).textContent = '?'; });
-  mk('path', { d: 'M-8 30c4-4 4 4 8 0s4 4 8 0M112 44c4-4 4 4 8 0s4 4 8 0', fill: 'none', stroke: '#3C414C', 'stroke-width': 2.5, 'stroke-linecap': 'round' }, qm);
-  const okb = mk('g', { class: 'okb' }, og);
-  mk('circle', { cx: 86, cy: 6, r: 13, fill: '#B9FF66' }, okb);
-  mk('path', { d: 'M80 6l4 4 8-8', fill: 'none', stroke: '#191A23', 'stroke-width': 3, 'stroke-linecap': 'round', 'stroke-linejoin': 'round' }, okb);
+  // Kısa etiket (ok ortasında, küçük hap)
+  const star = (cx, cy, r) => { let d = ''; for (let i = 0; i < 10; i++) { const a = -Math.PI / 2 + i * Math.PI / 5, rr = i % 2 ? r * 0.45 : r; d += `${i ? 'L' : 'M'}${(cx + rr * Math.cos(a)).toFixed(2)} ${(cy + rr * Math.sin(a)).toFixed(2)}`; } return d + 'Z'; };
+  const tag = (parent, p, text, kind) => {
+    const o = mk('g', { class: 'htag' + (kind === 'ok' ? ' ok' : ''), transform: `translate(${p.x.toFixed(1)} ${p.y.toFixed(1)})` }, parent);
+    const g = mk('g', {}, o);
+    const r = mk('rect', { y: -9, height: 18, rx: 9 }, g);
+    const t = mk('text', { y: 3.3 }, g); t.textContent = text;
+    const ic = kind ? 12 : 0, w = Math.ceil(t.getComputedTextLength()) + 15 + ic;
+    r.setAttribute('x', -w / 2); r.setAttribute('width', w);
+    t.setAttribute('x', -w / 2 + 8 + ic);
+    if (kind === 'ok') mk('path', { class: 'hck', d: `M${-w / 2 + 8.5} 0.3l2.4 2.4 4.8-5` }, g);
+    if (kind === 'star') mk('path', { class: 'hst', d: star(-w / 2 + 12.5, 0, 4.8) }, g);
+    return g;
+  };
+  // Kesik çizgili ok: a → b, yukarı doğru hafif kavisli; çizilerek gelir, etiketi ortada
+  const arrow = (a, b, o = {}) => {
+    const dx = b.x - a.x, dy = b.y - a.y, d = Math.hypot(dx, dy) || 1, ux = dx / d, uy = dy / d;
+    const A = { x: a.x + ux * 6, y: a.y + uy * 6 }, B = { x: b.x - ux * 9, y: b.y - uy * 9 };
+    let nx = uy, ny = -ux; if (ny > 0) { nx = -nx; ny = -ny; }
+    const bend = o.bend ?? 0.2, C = { x: (A.x + B.x) / 2 + nx * d * bend, y: (A.y + B.y) / 2 + ny * d * bend };
+    const dd = `M${A.x.toFixed(1)} ${A.y.toFixed(1)} Q${C.x.toFixed(1)} ${C.y.toFixed(1)} ${B.x.toFixed(1)} ${B.y.toFixed(1)}`;
+    const col = o.ok ? GREEN : '#80868F', g = mk('g', {}, layer), id = `hm${gen}_${++mid}`;
+    g._m = mk('mask', { id, maskUnits: 'userSpaceOnUse', x: -50, y: -50, width: Wd + 100, height: 9999 }, defs);
+    const mp = mk('path', { d: dd, fill: 'none', stroke: '#fff', 'stroke-width': 8, pathLength: 1, 'stroke-dasharray': '1 2', 'stroke-dashoffset': still ? 0 : 1 }, g._m);
+    const p = mk('path', { d: dd, class: 'hdash', fill: 'none', stroke: col, 'stroke-width': 1.6, 'stroke-dasharray': '4 5', 'stroke-linecap': 'round', mask: `url(#${id})` }, g);
+    const L = p.getTotalLength(), e = p.getPointAtLength(L), e2 = p.getPointAtLength(Math.max(0, L - 6));
+    const hd = mk('path', { d: 'M-6 -4.2 L0 0 L-6 4.2', fill: 'none', stroke: col, 'stroke-width': 1.7, 'stroke-linecap': 'round', 'stroke-linejoin': 'round',
+      transform: `translate(${e.x.toFixed(1)} ${e.y.toFixed(1)}) rotate(${(Math.atan2(e.y - e2.y, e.x - e2.x) * 180 / Math.PI).toFixed(1)})` }, g);
+    const tg = tag(g, p.getPointAtLength(L * 0.5), o.label, o.ok ? 'ok' : o.star ? 'star' : '');
+    if (!still) {
+      const dur = Math.min(1100, 380 + L * 1.7);
+      mp.animate([{ strokeDashoffset: '1px' }, { strokeDashoffset: '0px' }], { duration: dur, easing: 'cubic-bezier(.45,0,.2,1)', fill: 'forwards' });
+      hd.animate([{ opacity: 0 }, { opacity: 1 }], { delay: dur * 0.92, duration: 160, fill: 'backwards' });
+      tg.animate([{ opacity: 0, transform: 'scale(.85)' }, { opacity: 1, transform: 'scale(1)' }], { delay: dur * 0.3, duration: 320, easing: 'cubic-bezier(.2,.7,.2,1)', fill: 'backwards' });
+    }
+    return g;
+  };
+  const drop = (g) => { g._m?.remove(); g.remove(); };
+  const fade = (g) => g.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 450, fill: 'forwards' }).finished.then(() => drop(g), () => drop(g));
+  const flash = (m) => { const el = hero.querySelector(`.hmods [data-m="${m}"]`); if (!el) return; el.classList.add('on'); setTimeout(() => el.classList.remove('on'), 1500); };
+  const pulse = () => ring?.animate([{ opacity: 0.9, transform: 'scale(1)' }, { opacity: 0, transform: 'scale(1.7)' }], { duration: 900, easing: 'ease-out' });
+  const placeWalkers = () => walkers.forEach((w) => w.o.setAttribute('transform', `translate(${w.x.toFixed(1)} ${w.y.toFixed(1)}) scale(${w.s * w.dir} ${w.s}) translate(-50 -192)`));
 
-  const bg = mk('g', { class: 'bot', transform: `translate(${BOT.x} ${BOT.y}) scale(${BOT.s})` }, svg);
-  mk('ellipse', { cx: 50, cy: 200, rx: 46, ry: 7, fill: '#B9FF66', opacity: 0.55 }, bg);
-  const BP = fig(bg, 'bot', '#191A23', BG);
-  BP.lf.t.setAttribute('transform', 'rotate(-5 50 114)'); BP.lb.t.setAttribute('transform', 'rotate(5 50 114)');
-  line(bg, 'M50 62 L34 92 L36 118', 11, '#191A23', BG);
-  const barm = mk('g', {}, bg); line(barm, 'M50 62 L68 92 L80 76', 11, '#191A23', BG);
-  mk('circle', { cx: 50, cy: 23, r: 20, fill: '#191A23' }, bg);
-  mk('image', { href: 'a/sien-ikon-beyaz.svg', x: 37, y: 10, width: 26, height: 26 }, bg);
-  const ring = mk('circle', { class: 'bring', cx: 50, cy: 23, r: 26, fill: 'none', stroke: '#B9FF66', 'stroke-width': 4 }, bg);
+  function build() {
+    const g0 = ++gen;
+    svg.textContent = ''; walkers = [];
+    const hr = hero.getBoundingClientRect(), sr = stage.getBoundingClientRect(), cr = cards.getBoundingClientRect();
+    Wd = hr.width;
+    svg.setAttribute('viewBox', `0 0 ${Wd.toFixed(1)} ${hr.height.toFixed(1)}`);
+    defs = mk('defs', {}, svg);
+    // Arka şerit: kartların arkasından geçenler (buğulu camdan görünür)
+    const band = mk('g', {}, svg), bandY = cr.top - hr.top + cr.height * 0.68, bs = 0.24;
+    const KINDS = ['walk', 'text', 'box', 'walk', 'cart', 'text', 'walk'];
+    const n = Math.max(4, Math.round(Wd / 170));
+    for (let i = 0; i < n; i++) {
+      const kind = KINDS[i % KINDS.length], W = walker(band, kind, FAR, '#F1F2F4');
+      Object.assign(W, { dir: i % 3 === 1 ? -1 : 1, s: bs, y: bandY, x: (i + 0.25 + ((i * 37) % 50) / 100) * (Wd / n), v: (15 + ((i * 53) % 10)) * (kind === 'cart' ? 0.7 : 1), ph: i * 1.9 });
+      pose(W, W.ph); walkers.push(W);
+    }
+    placeWalkers();
+    // Ana sahne: sağ sütundaki boşlukta
+    const R = { x: sr.left - hr.left, y: sr.top - hr.top, w: sr.width, h: sr.height };
+    const L = R.w < 520 ? LAY.m : LAY.d, k = Math.min(R.w / L.w, R.h / L.h, 1.1);
+    const ox = R.x + (R.w - L.w * k) / 2, oy = R.y + R.h - L.h * k, fs = 0.34 * k;
+    const at = (key) => ({ x: ox + L[key][0] * k, y: oy + L[key][1] * k, dir: L[key][2] });
+    const main = mk('g', {}, svg);
+    layer = mk('g', {}, svg);
+    const A = {};
+    const add = (key, kind, items) => { const p = at(key); A[key] = figure(main, { kind, x: p.x, y: p.y, s: fs, dir: p.dir, col: CROWD, gap: BG, items }); };
+    add('C1', 'text', ['phone', 'bubble']);
+    add('C2', 'text', ['phone', 'mail']);
+    add('C3', 'box', ['box']);
+    add('P1', 'text', ['phone']);
+    add('P2', 'text', ['phone']);
+    // Dükkân sahibi: yetişemezken eli başında "??", sonra rahatlar (ampul)
+    const po = at('OW');
+    A.OW = figure(main, { kind: 'owner', x: po.x, y: po.y, s: fs, dir: 1, col: OWNC, gap: BG });
+    const sh = POSE.owner.sh, th = mk('g', { class: 'ow-th' }, A.OW.g), id = mk('g', { class: 'ow-id' }, A.OW.g);
+    limb(th, sh, [[75, 46], [64, 13]], 14, OWNC, BG);
+    const q = mk('g', { fill: OWNC, 'font-family': 'Manrope,system-ui,sans-serif', 'font-weight': 800 }, th);
+    mk('text', { x: 76, y: 4, 'font-size': 32 }, q).textContent = '?';
+    mk('text', { x: 97, y: 18, 'font-size': 23 }, q).textContent = '?';
+    limb(id, sh, [[70, 48], [74, 17]], 14, OWNC, BG);
+    mk('circle', { cx: 76, cy: -8, r: 10, fill: LIME, stroke: OWNC, 'stroke-width': 3.5 }, id);
+    mk('rect', { x: 71, y: 3, width: 10, height: 6, rx: 1.5, fill: OWNC }, id);
+    str(id, 'M76 -26v-6M61 -20l-4-4M91 -20l4-4M57 -8h-6M95 -8h6', 3.5, OWNC);
+    // Sien botu: insan biçiminde, başında Sien logosu
+    const pb = at('BOT'), bw = mk('g', { class: 'bot' }, main);
+    A.BOT = figure(bw, { kind: 'bot', x: pb.x, y: pb.y, s: fs * 1.14, dir: 1, col: INK, gap: BG, noHead: true });
+    mk('circle', { cx: 50, cy: 23, r: 20, fill: INK }, A.BOT.g);
+    mk('image', { href: 'a/sien-ikon-beyaz.svg', x: 35, y: 8, width: 30, height: 30 }, A.BOT.g);
+    ring = mk('circle', { class: 'bring', cx: 50, cy: 23, r: 27, fill: 'none', stroke: LIME, 'stroke-width': 4 }, A.BOT.g);
 
-  addLane(LANES[2], 2);
-
-  // Konumlar (sahne ölçüsü → piksel)
-  const k = () => fx.clientWidth / W;
-  const at = (x, y) => ({ x: x * k(), y: y * k() });
-  const handOf = (w) => { const hx = w.dir > 0 ? (w.P.hand?.[0] ?? 70) : 100 - (w.P.hand?.[0] ?? 70); return at(w.x + hx * w.s, w.y + (w.P.hand?.[1] ?? 60) * w.s); };
-  const headOf = (w) => at(w.x + 50 * w.s, w.y + 6 * w.s);
-  const BOTHEAD = () => at(BOT.x + 50 * BOT.s, BOT.y - 6);
-  const OWNHEAD = () => at(OW.x + 50, OW.y - 4);
-  const seen = (w) => w.x > 30 && w.x < W - 30 - 100 * w.s;
-  const pick = (f = () => true) => { const c = walkers.filter((w) => seen(w) && f(w)); return c[Math.floor(Math.random() * c.length)]; };
-
-  const place = () => walkers.forEach((w) => w.outer.setAttribute('transform', `translate(${w.x.toFixed(1)} ${w.y}) scale(${w.s})`));
-  walkers.forEach((w) => pose(w.P, w.ph));
-  place();
-  if (still) {
-    scene.classList.add('on');
-    scene.querySelectorAll('.hmods span').forEach((m) => m.classList.add('on'));
-    return;
+    const P = {
+      c1: () => A.C1.at(98, 32), c2: () => A.C2.at(96, 35), c3: () => A.C3.at(76, 62),
+      own: (x) => A.OW.at(x, 6), bot: () => A.BOT.at(50, 1), hand: () => A.BOT.at(86, 80), head: (f) => A[f].at(50, 4),
+    };
+    if (still) {
+      svg.classList.add('on'); hero.classList.add('on');
+      hero.querySelectorAll('.hmods [data-m]').forEach((m) => m.classList.add('on'));
+      arrow(P.bot(), P.head('C1'), { label: 'CEVAPLANDI', ok: true });
+      arrow(P.hand(), P.head('C3'), { label: 'SİPARİŞ · STOK −1', ok: true });
+      arrow(P.bot(), P.head('C2'), { label: 'MAİL GİTTİ', ok: true });
+      arrow(A.P1.at(81, 64), A.P2.at(81, 64), { label: 'TAVSİYE', star: true, bend: 0.55 });
+      return;
+    }
+    const live = () => g0 === gen;
+    const wait = async (ms) => { await sleep(ms); while (live() && !run) await sleep(250); return live(); };
+    (async () => {
+      for (;;) {
+        svg.classList.add('busy'); svg.classList.remove('on'); hero.classList.remove('on');
+        if (!await wait(700)) return;
+        // 1) Talepler dükkân sahibine yığılır
+        const a1 = arrow(P.c1(), P.own(42), { label: 'MESAJ' }); if (!await wait(650)) return;
+        const a2 = arrow(P.c2(), P.own(54), { label: 'MAİL' }); if (!await wait(650)) return;
+        const a3 = arrow(P.c3(), P.own(62), { label: 'SİPARİŞ', bend: 0.3 }); if (!await wait(1500)) return;
+        // 2) Sien botu devreye girer, herkese cevap verir
+        svg.classList.add('on'); hero.classList.add('on'); pulse();
+        [a1, a2, a3].forEach(fade); if (!await wait(650)) return;
+        arrow(P.bot(), P.head('C1'), { label: 'CEVAPLANDI', ok: true }); flash('crm'); if (!await wait(750)) return;
+        arrow(P.hand(), P.head('C3'), { label: 'SİPARİŞ · STOK −1', ok: true }); flash('erp'); setTimeout(() => flash('sku'), 450); if (!await wait(650)) return;
+        svg.classList.remove('busy');
+        arrow(P.bot(), P.head('C2'), { label: 'MAİL GİTTİ', ok: true }); flash('crm'); if (!await wait(1500)) return;
+        // 3) Müşteri tavsiye eder, yeni müşteri bota düşer
+        arrow(A.P1.at(81, 64), A.P2.at(81, 64), { label: 'TAVSİYE', star: true, bend: 0.55 }); if (!await wait(1200)) return;
+        const ld = arrow(P.head('P2'), A.BOT.at(44, 1), { label: 'YENİ LEAD' }); if (!await wait(1300)) return;
+        fade(ld); pulse();
+        arrow(A.BOT.at(56, 1), P.head('P2'), { label: 'KAYDEDİLDİ', ok: true, bend: 0.32 }); flash('crm');
+        if (!await wait(2800)) return;
+        [...layer.children].forEach(fade); if (!await wait(800)) return;
+      }
+    })();
   }
 
-  let run = false, last = 0;
-  new IntersectionObserver((es) => { run = es[0].isIntersecting; if (run) { last = performance.now(); requestAnimationFrame(tick); } }, { threshold: 0.05 }).observe(scene);
   function tick(t) {
     if (!run) return;
     const dt = Math.min(0.05, (t - last) / 1000); last = t;
     for (const w of walkers) {
       w.x += w.dir * w.v * dt;
-      const span = 100 * w.s;
-      if (w.dir > 0 && w.x > W + 20) w.x = -span - 20;
-      if (w.dir < 0 && w.x < -span - 20) w.x = W + 20;
-      w.ph += dt * w.v / 9.5;
-      pose(w.P, w.ph);
+      const m = 140 * w.s + 30;
+      if (w.dir > 0 && w.x > Wd + m) w.x = -m;
+      if (w.dir < 0 && w.x < -m) w.x = Wd + m;
+      w.ph += (dt * w.v * 0.048) / w.s;
+      pose(w, w.ph);
     }
-    place();
+    placeWalkers();
     requestAnimationFrame(tick);
   }
-
-  // Talep balonları
-  const chip = (cls, html) => { const d = document.createElement('div'); d.className = `hchip ${cls}`; d.innerHTML = html; fx.appendChild(d); return d; };
-  const tr = (p, sc) => `translate(${p.x}px,${p.y}px) translate(-50%,-100%) scale(${sc})`;
-  const fly = (d, a, b, ms, end = 1, endO = 1) => d.animate([
-    { transform: tr(a, 0.6), opacity: 0 },
-    { transform: tr({ x: (a.x + b.x) / 2, y: Math.min(a.y, b.y) - 34 * k() }, 1), opacity: 1, offset: 0.45 },
-    { transform: tr(b, end), opacity: endO },
-  ], { duration: ms, easing: 'cubic-bezier(.45,0,.25,1)', fill: 'forwards' }).finished;
-  const flash = (m) => { const el = scene.querySelector(`.hmods [data-m="${m}"]`); el.classList.add('on'); setTimeout(() => el.classList.remove('on'), 1100); };
-  const pulse = () => { ring.animate([{ opacity: 0.9, transform: 'scale(1)' }, { opacity: 0, transform: 'scale(1.6)' }], { duration: 800, easing: 'ease-out' });
-    barm.animate([{ transform: 'rotate(0)' }, { transform: 'rotate(-14deg)' }, { transform: 'rotate(0)' }], { duration: 600, easing: 'ease-in-out' }); };
-  const REQ = [
-    { m: 'crm', t: 'Yeni mesaj', s: '“Fiyatı nedir?”', r: 'Cevaplandı' },
-    { m: 'erp', t: 'Sipariş', s: '#1043 · 2 adet', r: 'Sipariş açıldı' },
-    { m: 'sku', t: 'Stok sorusu', s: '“M beden var mı?”', r: 'Stok kontrol edildi' },
-    { m: 'crm', t: 'Yorum', s: '“Kargo kaç gün?”', r: 'Yoruma cevap yazıldı' },
-    { m: 'erp', t: 'Kargo', s: 'Takip no istedi', r: 'Takip no gönderildi' },
-    { m: 'sku', t: 'Sipariş', s: 'SKU-204 · stok −1', r: 'Stok düşüldü' },
-  ];
-  let ri = 0;
-  const nextReq = () => REQ[ri++ % REQ.length];
-  const qHtml = (q) => `<i class="d ${q.m}"></i><b>${q.t}</b><small>${q.s}</small>`;
-  const reply = (q) => {
-    const w = pick(); const d = chip('r', `${CHECK}<b>${q.r}</b>`);
-    fly(d, BOTHEAD(), w ? headOf(w) : at(560, 120), 1200, 0.9, 0).then(() => d.remove());
-  };
-  const handle = (q) => { pulse(); flash(q.m); reply(q); };
-  const ask = async (q, toBot = true) => {
-    const w = pick((x) => x.kind === 'phone') || pick(); if (!w) return null;
-    const d = chip('q', qHtml(q));
-    if (toBot) { await fly(d, handOf(w), BOTHEAD(), 1150, 0.7, 0); d.remove(); handle(q); return null; }
-    return { d, from: handOf(w) };
-  };
-  const social = async () => {
-    const a = pick((x) => x.lane === 1) || pick(); const b = pick((x) => x !== a); if (!a || !b) return;
-    const d = chip('sp', '<span class="st">★★★★★</span><b>Tavsiye etti</b><small>“Çok memnun kaldım”</small>');
-    await fly(d, headOf(a), headOf(b), 1500, 0.9, 0); d.remove();
-    const q = { m: 'crm', t: 'Yeni lead', s: 'Tavsiyeyle geldi', r: 'Müşteri kaydedildi' };
-    const c = chip('q', qHtml(q)); await fly(c, headOf(b), BOTHEAD(), 1150, 0.7, 0); c.remove(); handle(q);
-  };
-
-  (async () => {
-    for (;;) {
-      while (!run) await sleep(300);
-      // 1) Talepler sahibine yığılır, yetişemez
-      scene.classList.remove('on'); scene.classList.add('busy');
-      const pile = [];
-      for (let i = 0; i < 5; i++) {
-        const q = nextReq(), r = await ask(q, false); if (!r) continue;
-        // Yığın: başın iki yanında iki sütun, balonlar üst üste binmez ve sahneden taşmaz
-        const o = OWNHEAD(), cw = r.d.offsetWidth, ch = r.d.offsetHeight, side = i % 2 ? 1 : -1;
-        const x = Math.min(fx.clientWidth - cw / 2 - 6, Math.max(cw / 2 + 6, o.x + side * (cw / 2 + 4)));
-        const to = { x, y: Math.max(ch + 6, o.y - Math.floor(i / 2) * (ch + 6)) };
-        await fly(r.d, r.from, to, 900);
-        pile.push({ d: r.d, q, to }); await sleep(260);
-      }
-      await sleep(900);
-      // 2) Sien botu devreye girer: yığını alır, işler, cevaplar
-      scene.classList.add('on'); pulse(); await sleep(500);
-      for (const p of pile) { fly(p.d, p.to, BOTHEAD(), 700, 0.7, 0).then(() => { p.d.remove(); handle(p.q); }); await sleep(320); }
-      await sleep(600); scene.classList.remove('busy');
-      // 3) Yeni talepler doğrudan bota gider; arada müşteriler birbirine tavsiye eder
-      for (let i = 0; i < 6; i++) {
-        if (i === 2) social(); else ask(nextReq());
-        await sleep(1300);
-        while (!run) await sleep(300);
-      }
-      await sleep(2200);
-    }
-  })();
+  let vis = false;
+  const setRun = () => { const was = run; run = vis && !document.hidden && !still; if (run && !was) { last = performance.now(); requestAnimationFrame(tick); } };
+  new IntersectionObserver((es) => { vis = es[0].isIntersecting; setRun(); }, { threshold: 0.02 }).observe(hero);
+  document.addEventListener('visibilitychange', setRun);
+  // Boyut değişince (yazı tipi yüklenmesi, döndürme) sahne yeniden kurulur
+  let sw = 0, sh0 = 0, rt = 0;
+  new ResizeObserver(() => {
+    const r = stage.getBoundingClientRect();
+    if (Math.abs(r.width - sw) < 2 && Math.abs(r.height - sh0) < 2) return;
+    sw = r.width; sh0 = r.height; clearTimeout(rt); rt = setTimeout(build, gen ? 180 : 0);
+  }).observe(stage);
 })();
