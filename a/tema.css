@@ -10,16 +10,20 @@ body{color:var(--ink)}
 .btn.sec,.btn.ghost{border-radius:12px;border:1px solid #CFD2D8;color:var(--ink)}
 .btn.sec:hover,.btn.ghost:hover{border-color:var(--ink);background:#fff}
 
-/* Üst menü: beyaz; solda logo, yazılar sağda */
+/* Üst menü: beyaz; solda bağlantılar, ortada logo, sağda giriş ve uygulama */
 #hdr,#hdr.scrolled,#hdr.open{background:#fff;border-bottom:1px solid var(--line);backdrop-filter:none;-webkit-backdrop-filter:none}
-#hdr .w{max-width:none;padding-inline:clamp(20px,3vw,48px)}
-#hdr .logo img{height:32px;width:auto}
-#hdr nav{margin-left:auto}
-#hdr nav a:not(.btn),#hdr .ddb{font-size:15.5px;font-weight:600;letter-spacing:-.01em;color:#000;isolation:isolate}
+#hdr .w{max-width:none;padding-inline:clamp(20px,3vw,48px);display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:center;gap:16px;height:72px}
+#hdr .logo{grid-column:2;grid-row:1;display:block;line-height:0}
+#hdr .logo img{height:34px;width:auto}
+#hdr .logo .lgb{display:none}
+#hdr nav{grid-column:1;grid-row:1;justify-self:start;margin:0;gap:2px}
+#hdr nav a:not(.btn),#hdr .ddb{font-size:15px;font-weight:600;letter-spacing:-.01em;color:#000;isolation:isolate}
 #hdr nav>a:not(.btn)::after,#hdr .ddb::after{left:8px;right:8px;bottom:9px;height:8px;border-radius:2px;background:var(--lime);z-index:-1}
 #hdr nav>a:not(.btn):hover,#hdr .ddb:hover{color:#000}
-#hdr .cta{border-radius:12px;transition:background .2s,color .2s,transform .2s,box-shadow .2s}
-#hdr .openbtn{border:1px solid #CFD2D8;border-radius:12px;font-weight:600;color:#000}
+#hdr .hacts{grid-column:3;grid-row:1;justify-self:end;display:flex;align-items:center;gap:6px}
+#hdr .hlog{display:inline-flex;align-items:center;min-height:44px;padding:0 14px;font-size:15px;font-weight:600;color:#000;text-decoration:none;border-radius:12px;transition:background .2s}
+#hdr .hlog:hover{background:var(--soft)}
+#hdr .openbtn{min-height:44px;border:1px solid #CFD2D8;border-radius:12px;font-weight:600;color:#000;padding:4px 14px 4px 10px}
 #hdr .openbtn:hover{background:#fff;border-color:var(--ink)}
 #hdr .openbtn .oi{background:none;border-radius:0;width:22px;height:22px}
 #hdr .openbtn .oi img{width:22px}
@@ -28,6 +32,30 @@ body{color:var(--ink)}
 #hdr .ddm{border:1px solid var(--line2);border-radius:20px;box-shadow:var(--sh2)}
 #hdr .ddm a:hover{background:#F0FFE0}
 #hdr .ddm .di,#hdr .ddm a:hover .di{color:var(--green)}
+@media(min-width:981px){#hdr nav a.hs{display:none}}
+@media(max-width:980px){
+  #hdr .w{grid-template-columns:auto minmax(0,1fr) auto;height:64px;gap:10px}
+  #hdr .burger{grid-column:1;grid-row:1}
+  #hdr nav{justify-self:stretch}
+  #hdr .logo{justify-self:center}
+  #hdr .logo img{height:28px}
+  #hdr .hlog{display:none}
+  #hdr .openbtn{margin:0;padding:4px 12px 4px 8px;font-size:14px}
+}
+@media(max-width:420px){#hdr .openbtn .oa{display:none}#hdr .openbtn{padding:4px 12px 4px 8px;gap:7px}}
+@media(max-width:350px){#hdr .openbtn .oi{display:none}#hdr .openbtn{padding:4px 12px}}
+/* Ana sayfa: menü yeşil girişin üstünde şeffaf başlar, kayınca beyazlaşır */
+#hdr.ov:not(.scrolled):not(.open){background:transparent;border-bottom-color:transparent}
+#hdr.ov:not(.scrolled):not(.open) .logo .lgk{display:none}
+#hdr.ov:not(.scrolled):not(.open) .logo .lgb{display:block}
+#hdr.ov:not(.scrolled):not(.open) nav>a:not(.btn),#hdr.ov:not(.scrolled):not(.open) .ddb,#hdr.ov:not(.scrolled):not(.open) .hlog{color:#fff}
+#hdr.ov:not(.scrolled):not(.open) nav>a:not(.btn):hover,#hdr.ov:not(.scrolled):not(.open) .ddb:hover{color:#000}
+#hdr.ov:not(.scrolled):not(.open) .hlog:hover{background:rgba(255,255,255,.12)}
+#hdr.ov:not(.scrolled):not(.open) .openbtn{background:rgba(255,255,255,.1);border-color:rgba(255,255,255,.45);color:#fff}
+#hdr.ov:not(.scrolled):not(.open) .openbtn:hover{background:rgba(255,255,255,.18);border-color:#fff}
+#hdr.ov:not(.scrolled):not(.open) .openbtn .oi img{filter:brightness(0) invert(1)}
+#hdr.ov:not(.scrolled):not(.open) .openbtn .oa{color:#fff}
+#hdr.ov:not(.scrolled):not(.open) .burger{background:transparent;border-color:rgba(255,255,255,.45);color:#fff}
 
 /* Alt bilgi: sola toplu, başlıkların altında */
 footer{background:#fff;color:var(--mute);border-top:1px solid var(--line)}

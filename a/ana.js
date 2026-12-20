@@ -1,4 +1,4 @@
-// Ana sayfa (2026-12-18, yeşil-siyah tema): ikonlar, paket kartları, akış, Instagram mesajı, film, sayaçlar ("Kendin dene" deneme.js'te)
+// Ana sayfa (yeşil-siyah tema): ikonlar, 3D telefon, akış, Instagram mesajı, film, sayaçlar ("Kendin dene" deneme.js'te)
 {
   const I = {
     tag: '<path d="M12.6 2.6a2 2 0 0 0-1.4-.6H4a2 2 0 0 0-2 2v7.2a2 2 0 0 0 .6 1.4l8.7 8.7a2.4 2.4 0 0 0 3.4 0l6.6-6.6a2.4 2.4 0 0 0 0-3.4z"/><circle cx="7.5" cy="7.5" r="1"/>',
@@ -43,6 +43,52 @@
   const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
   const vis = (el) => { el.dataset.on = '0'; new IntersectionObserver((es) => es.forEach((x) => { el.dataset.on = x.isIntersecting ? '1' : '0'; }), { threshold: .3 }).observe(el); };
   const loop = (el, fn) => { vis(el); (async () => { for (;;) { while (el.dataset.on !== '1') await sleep(300); await fn(); } })(); };
+  // Girişteki 3D telefon: kasa katmanları, dönüşte ekran değişir, imlece göre hafif eğilir
+  const spin = document.getElementById('spin'), simg = document.getElementById('spinImg');
+  const pcap = document.getElementById('pcap'), pdots = document.getElementById('pdots'), ptilt = document.getElementById('ptilt');
+  const SH = [
+    ['home', 'Ana sayfa', 'Günün siparişi, stoğu ve kazancı tek bakışta.'],
+    ['orders', 'Siparişler', 'Her kanaldan gelen sipariş tek listede.'],
+    ['instagram', 'Instagram botu', 'Mesaj ve yorumlara gece gündüz cevap verir.'],
+    ['stock', 'Stok', 'Satınca stok kendiliğinden düşer.'],
+    ['finance', 'Kazanç', 'Maliyet düşülür, gerçek kârını görürsün.'],
+    ['siencan3', 'Siencan', 'Dükkânın hakkında sor, Siencan cevaplasın.']
+  ];
+  const N = 9;
+  for (let k = 0; k < N; k++) {
+    const l = document.createElement('div'), t = (k / (N - 1) - .5) * .9;
+    l.className = 'pl'; l.style.setProperty('--t', t.toFixed(3));
+    l.style.setProperty('--c', `hsl(150 4% ${Math.round(46 - Math.abs(t) * 56)}%)`);
+    spin.prepend(l);
+  }
+  const pre = SH.map(([f]) => { const im = new Image(); im.src = `a/${f}.webp`; im.decode().catch(() => {}); return im; });
+  let cur = 0, ang = 0, busy = false;
+  const show = (k) => {
+    cur = k; simg.src = pre[k].src;
+    pcap.innerHTML = `<b>${SH[k][1]}</b>${SH[k][2]}`;
+    [...pdots.children].forEach((d, j) => d.setAttribute('aria-current', String(j === k)));
+  };
+  SH.forEach(([, n], k) => { const d = document.createElement('button'); d.type = 'button'; d.setAttribute('aria-label', n); pdots.appendChild(d); d.addEventListener('click', () => go(k)); });
+  const go = async (k) => {
+    if (busy || k === cur) return;
+    if (still) { show(k); return; }
+    busy = true; ang += 360; spin.style.transform = `rotateY(${ang - 18}deg) rotateX(6deg)`;
+    await sleep(850); show(k); await sleep(950); busy = false;
+  };
+  show(0);
+  if (!still) {
+    loop(document.getElementById('hph'), async () => { await sleep(3400); await go((cur + 1) % SH.length); });
+    if (matchMedia('(hover: hover)').matches) {
+      const hero = document.getElementById('ahero'); let raf = 0;
+      hero.addEventListener('pointermove', (e) => {
+        if (raf) return;
+        raf = requestAnimationFrame(() => { raf = 0;
+          const r = hero.getBoundingClientRect(), x = (e.clientX - r.left) / r.width - .5, y = (e.clientY - r.top) / r.height - .5;
+          ptilt.style.transform = `rotateY(${(x * 16).toFixed(1)}deg) rotateX(${(-y * 10).toFixed(1)}deg)`; });
+      });
+      hero.addEventListener('pointerleave', () => { ptilt.style.transform = ''; });
+    }
+  }
   // Tanıtım filmi: dokununca sesli oynar; "1 dakikada izle" filme kaydırıp başlatır
   const film = document.getElementById('film'), vplay = document.getElementById('vplay');
   const oyna = () => { film.muted = false; film.controls = true; vplay.classList.add('hide'); film.play(); };
@@ -70,14 +116,6 @@
       add(w, t); await sleep(w === 'u' ? 900 : 1400);
     }
     clock.textContent = '03:13'; dmn.classList.add('show'); await sleep(4200);
-  });
-  // Gece sahnesi: müşteri yazar, mesaj Sien'e düşer, bot sipariş açıp cevaplar; dükkân sahibi uyur
-  const gs = document.getElementById('gstage');
-  const gset = (n) => { for (let k = 1; k <= 6; k++) gs.classList.toggle(`s${k}`, k <= n); };
-  if (still) gset(6);
-  else loop(gs, async () => {
-    gset(0); await sleep(700); gset(1); await sleep(1400); gset(2); await sleep(900);
-    gset(3); await sleep(1100); gset(4); await sleep(1200); gset(5); await sleep(1100); gset(6); await sleep(4000);
   });
   // Sayaçlar
   const cio = new IntersectionObserver((es) => es.forEach((x) => { if (!x.isIntersecting) return; cio.unobserve(x.target);

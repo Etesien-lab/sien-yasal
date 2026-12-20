@@ -278,11 +278,10 @@
   document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && !panel.hidden) setOpen(false); });
   document.addEventListener('click', (e) => { if (!panel.hidden && !mobil.matches && e.target.isConnected && !root.contains(e.target)) setOpen(false); });
 
-  // Telefonda ana sayfanın ilk ekranında düğme gizli (fiyat satırını örtmesin); biraz kaydırınca görünür
+  // Ana sayfanın ilk ekranında düğme gizli (paket kartlarını örtmesin); biraz kaydırınca görünür
   if (document.querySelector('.ahero')) {
-    const yer = () => root.classList.toggle('uzak', mobil.matches && scrollY < 360 && panel.hidden);
+    const yer = () => root.classList.toggle('uzak', scrollY < innerHeight * .6 && panel.hidden);
     addEventListener('scroll', yer, { passive: true });
-    mobil.addEventListener('change', yer);
     yer();
   }
   if (location.hash === '#destek') setOpen(true);
