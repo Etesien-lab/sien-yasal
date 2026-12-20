@@ -1,6 +1,7 @@
-// Ana sayfa (yeşil-siyah tema): ikonlar, 3D telefon, akış, Instagram mesajı, film, sayaçlar ("Kendin dene" deneme.js'te)
+// Ana sayfa ve Sien nedir (yeşil tema): ikonlar, 3D telefon, akış, Instagram mesajı, film, sayaçlar; her parça sayfada varsa çalışır ("Kendin dene" deneme.js'te)
 {
   const I = {
+    bookmark: '<path d="M6 3h12v18l-6-4-6 4z"/>',
     tag: '<path d="M12.6 2.6a2 2 0 0 0-1.4-.6H4a2 2 0 0 0-2 2v7.2a2 2 0 0 0 .6 1.4l8.7 8.7a2.4 2.4 0 0 0 3.4 0l6.6-6.6a2.4 2.4 0 0 0 0-3.4z"/><circle cx="7.5" cy="7.5" r="1"/>',
     seed: '<path d="M7 20h10M10 20c5.5-2.5.8-6.4 3-10"/><path d="M9.5 9.4c1.1.8 1.8 2.2 2.3 3.7-2 .4-3.5.4-4.8-.3-1.2-.6-2.3-1.9-3-4.2 2.8-.5 4.4 0 5.5.8z"/><path d="M14.1 6a7 7 0 0 0-1.1 4c1.9-.1 3.3-.6 4.3-1.4 1-1 1.6-2.3 1.7-4.6-2.7.1-4 1-4.9 2z"/>',
     spark: '<path d="M12 3l1.8 5.4L19 10l-5.2 1.6L12 17l-1.8-5.4L5 10l5.2-1.6z"/><path d="M19 17v4M17 19h4"/>',
@@ -45,78 +46,87 @@
   const loop = (el, fn) => { vis(el); (async () => { for (;;) { while (el.dataset.on !== '1') await sleep(300); await fn(); } })(); };
   // Girişteki 3D telefon: kasa katmanları, dönüşte ekran değişir, imlece göre hafif eğilir
   const spin = document.getElementById('spin'), simg = document.getElementById('spinImg');
-  const pcap = document.getElementById('pcap'), pdots = document.getElementById('pdots'), ptilt = document.getElementById('ptilt');
-  const SH = [
-    ['ekran-home', 'Ana sayfa', 'Günün siparişi, stoğu ve kazancı tek bakışta.'],
-    ['ekran-orders', 'Siparişler', 'Her kanaldan gelen sipariş tek listede.'],
-    ['ekran-instagram', 'Instagram botu', 'Mesaj ve yorumlara gece gündüz cevap verir.'],
-    ['ekran-stock', 'Stok', 'Satınca stok kendiliğinden düşer.'],
-    ['ekran-finance', 'Kazanç', 'Maliyet düşülür, gerçek kârını görürsün.'],
-    ['ekran-siencan', 'Siencan', 'Dükkânın hakkında sor, Siencan cevaplasın.']
-  ];
-  const N = 9;
-  for (let k = 0; k < N; k++) {
-    const l = document.createElement('div'), t = (k / (N - 1) - .5) * .9;
-    l.className = 'pl'; l.style.setProperty('--t', t.toFixed(3));
-    l.style.setProperty('--c', `hsl(210 3% ${Math.round(34 - Math.abs(t) * 44)}%)`);
-    spin.prepend(l);
-  }
-  const pre = SH.map(([f]) => { const im = new Image(); im.src = `a/${f}.webp`; im.decode().catch(() => {}); return im; });
-  let cur = 0, ang = 0, busy = false;
-  const show = (k) => {
-    cur = k; simg.src = pre[k].src;
-    pcap.innerHTML = `<b>${SH[k][1]}</b>${SH[k][2]}`;
-    [...pdots.children].forEach((d, j) => d.setAttribute('aria-current', String(j === k)));
-  };
-  SH.forEach(([, n], k) => { const d = document.createElement('button'); d.type = 'button'; d.setAttribute('aria-label', n); pdots.appendChild(d); d.addEventListener('click', () => go(k)); });
-  const go = async (k) => {
-    if (busy || k === cur) return;
-    if (still) { show(k); return; }
-    busy = true; ang += 360; spin.style.transform = `rotateY(${ang - 18}deg) rotateX(6deg)`;
-    await sleep(850); show(k); await sleep(950); busy = false;
-  };
-  show(0);
-  if (!still) {
-    loop(document.getElementById('hph'), async () => { await sleep(3400); await go((cur + 1) % SH.length); });
-    if (matchMedia('(hover: hover)').matches) {
-      const hero = document.getElementById('ahero'); let raf = 0;
-      hero.addEventListener('pointermove', (e) => {
-        if (raf) return;
-        raf = requestAnimationFrame(() => { raf = 0;
-          const r = hero.getBoundingClientRect(), x = (e.clientX - r.left) / r.width - .5, y = (e.clientY - r.top) / r.height - .5;
-          ptilt.style.transform = `rotateY(${(x * 16).toFixed(1)}deg) rotateX(${(-y * 10).toFixed(1)}deg)`; });
-      });
-      hero.addEventListener('pointerleave', () => { ptilt.style.transform = ''; });
+  if (spin) {
+    const pcap = document.getElementById('pcap'), pdots = document.getElementById('pdots'), ptilt = document.getElementById('ptilt');
+    const SH = [
+      ['ekran-home', 'Ana sayfa', 'Günün siparişi, stoğu ve kazancı tek bakışta.'],
+      ['ekran-orders', 'Siparişler', 'Her kanaldan gelen sipariş tek listede.'],
+      ['ekran-instagram', 'Instagram botu', 'Mesaj ve yorumlara gece gündüz cevap verir.'],
+      ['ekran-stock', 'Stok', 'Satınca stok kendiliğinden düşer.'],
+      ['ekran-finance', 'Kazanç', 'Maliyet düşülür, gerçek kârını görürsün.'],
+      ['ekran-siencan', 'Siencan', 'Dükkânın hakkında sor, Siencan cevaplasın.']
+    ];
+    const N = 9;
+    for (let k = 0; k < N; k++) {
+      const l = document.createElement('div'), t = (k / (N - 1) - .5) * .9;
+      l.className = 'pl'; l.style.setProperty('--t', t.toFixed(3));
+      l.style.setProperty('--c', `hsl(210 3% ${Math.round(34 - Math.abs(t) * 44)}%)`);
+      spin.prepend(l);
+    }
+    const pre = SH.map(([f]) => { const im = new Image(); im.src = `a/${f}.webp`; im.decode().catch(() => {}); return im; });
+    let cur = 0, ang = 0, busy = false;
+    const show = (k) => {
+      cur = k; simg.src = pre[k].src;
+      pcap.innerHTML = `<b>${SH[k][1]}</b>${SH[k][2]}`;
+      [...pdots.children].forEach((d, j) => d.setAttribute('aria-current', String(j === k)));
+    };
+    SH.forEach(([, n], k) => { const d = document.createElement('button'); d.type = 'button'; d.setAttribute('aria-label', n); pdots.appendChild(d); d.addEventListener('click', () => go(k)); });
+    const go = async (k) => {
+      if (busy || k === cur) return;
+      if (still) { show(k); return; }
+      busy = true; ang += 360; spin.style.transform = `rotateY(${ang - 18}deg) rotateX(6deg)`;
+      await sleep(850); show(k); await sleep(950); busy = false;
+    };
+    show(0);
+    if (!still) {
+      loop(document.getElementById('hph'), async () => { await sleep(3400); await go((cur + 1) % SH.length); });
+      if (matchMedia('(hover: hover)').matches) {
+        const hero = document.getElementById('ahero'); let raf = 0;
+        hero.addEventListener('pointermove', (e) => {
+          if (raf) return;
+          raf = requestAnimationFrame(() => { raf = 0;
+            const r = hero.getBoundingClientRect(), x = (e.clientX - r.left) / r.width - .5, y = (e.clientY - r.top) / r.height - .5;
+            ptilt.style.transform = `rotateY(${(x * 16).toFixed(1)}deg) rotateX(${(-y * 10).toFixed(1)}deg)`; });
+        });
+        hero.addEventListener('pointerleave', () => { ptilt.style.transform = ''; });
+      }
     }
   }
-  // Tanıtım filmi: dokununca sesli oynar; "1 dakikada izle" filme kaydırıp başlatır
+  // Tanıtım filmi (Sien nedir sayfası): dokununca sesli oynar; #tanitim ile gelinirse filme kayar
   const film = document.getElementById('film'), vplay = document.getElementById('vplay');
-  const oyna = () => { film.muted = false; film.controls = true; vplay.classList.add('hide'); film.play(); };
-  vplay.addEventListener('click', oyna);
-  film.addEventListener('pause', () => { if (film.currentTime === 0 || film.ended) vplay.classList.remove('hide'); });
-  document.querySelectorAll('[data-film]').forEach((a) => a.addEventListener('click', (e) => {
-    e.preventDefault();
-    const git = () => film.scrollIntoView({ block: 'center', behavior: still ? 'auto' : 'smooth' });
-    git(); setTimeout(git, 900); oyna();
-  }));
+  if (film) {
+    const oyna = () => { film.muted = false; film.controls = true; vplay.classList.add('hide'); film.play(); };
+    vplay.addEventListener('click', oyna);
+    film.addEventListener('pause', () => { if (film.currentTime === 0 || film.ended) vplay.classList.remove('hide'); });
+    document.querySelectorAll('[data-film]').forEach((a) => a.addEventListener('click', (e) => {
+      e.preventDefault();
+      const git = () => film.scrollIntoView({ block: 'center', behavior: still ? 'auto' : 'smooth' });
+      git(); setTimeout(git, 900); oyna();
+    }));
+  }
   // Akış: kartlar sırayla yeşile döner
-  const flow = document.getElementById('flow'), fs = [...flow.children];
-  let fk = 0;
-  const step = (k) => fs.forEach((d, j) => d.classList.toggle('act', j === k));
-  if (still) step(0); else loop(flow, async () => { step(fk); fk = (fk + 1) % 3; await sleep(2200); });
+  const flow = document.getElementById('flow');
+  if (flow) {
+    const fs = [...flow.children];
+    let fk = 0;
+    const step = (k) => fs.forEach((d, j) => d.classList.toggle('act', j === k));
+    if (still) step(0); else loop(flow, async () => { step(fk); fk = (fk + 1) % 3; await sleep(2200); });
+  }
   // Instagram DM
   const dmb = document.getElementById('dmb'), dmn = document.getElementById('dmn'), clock = document.getElementById('clock');
-  const DM = [['u', 'Merhaba, isimli kolye fiyatı ne kadar?'], ['b', 'Merhaba! İsimli kolye ₺650, 2 iş gününde kargoda. Hangi isim olsun?'], ['u', 'Elif yazılsın, 1 tane lütfen'], ['b', 'Siparişini aldım. Ödeme bilgisini hemen gönderiyorum.']];
-  const add = (w, t, cls = '') => { const d = document.createElement('div'); d.className = `m ${w} pop ${cls}`; d.innerHTML = t; dmb.appendChild(d); return d; };
-  if (still) { DM.forEach(([w, t]) => add(w, t)); dmn.classList.add('show'); }
-  else loop(document.getElementById('dmw'), async () => {
-    dmb.innerHTML = ''; dmn.classList.remove('show'); clock.textContent = '03:12';
-    for (const [w, t] of DM) {
-      if (w === 'b') { const ty = add('b', '<i></i><i></i><i></i>', 'typing'); await sleep(1100); ty.remove(); }
-      add(w, t); await sleep(w === 'u' ? 900 : 1400);
-    }
-    clock.textContent = '03:13'; dmn.classList.add('show'); await sleep(4200);
-  });
+  if (dmb) {
+    const DM = [['u', 'Merhaba, isimli kolye fiyatı ne kadar?'], ['b', 'Merhaba! İsimli kolye ₺650, 2 iş gününde kargoda. Hangi isim olsun?'], ['u', 'Elif yazılsın, 1 tane lütfen'], ['b', 'Siparişini aldım. Ödeme bilgisini hemen gönderiyorum.']];
+    const add = (w, t, cls = '') => { const d = document.createElement('div'); d.className = `m ${w} pop ${cls}`; d.innerHTML = t; dmb.appendChild(d); return d; };
+    if (still) { DM.forEach(([w, t]) => add(w, t)); dmn.classList.add('show'); }
+    else loop(document.getElementById('dmw'), async () => {
+      dmb.innerHTML = ''; dmn.classList.remove('show'); clock.textContent = '03:12';
+      for (const [w, t] of DM) {
+        if (w === 'b') { const ty = add('b', '<i></i><i></i><i></i>', 'typing'); await sleep(1100); ty.remove(); }
+        add(w, t); await sleep(w === 'u' ? 900 : 1400);
+      }
+      clock.textContent = '03:13'; dmn.classList.add('show'); await sleep(4200);
+    });
+  }
   // Sayaçlar
   const cio = new IntersectionObserver((es) => es.forEach((x) => { if (!x.isIntersecting) return; cio.unobserve(x.target);
     const el = x.target, to = +el.dataset.to; if (still) return; const t0 = performance.now();

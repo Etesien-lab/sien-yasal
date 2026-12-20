@@ -3,10 +3,13 @@
 // mesaj: supabase/migrations/20261211120000_instagram.sql (ig_bot_reply) + src/data/instagram.ts DEFAULT_RULES,
 // yorum: DEFAULT_COMMENT_RULES (emoji'siz), e-posta: supabase/functions/mail (DEFAULT_MESSAGES, STEP_SUBJECT, FLOW).
 // ÖRNEK kurallar (EXTRA): bir dükkânın uygulamada kendi yazacağı türden ek cevaplar; düğme olarak gösterilmez.
+// Kısıtlı demo: giriş yapmamış ziyaretçi yalnız hazır mesaj/yorum düğmeleriyle dener; dükkân formu, serbest yazı ve
+// e-posta Sien hesabıyla açılır. Giriş, tarayıcıdaki Supabase oturum kaydından anlaşılır (hesap.html ve app/ aynı kaydı yazar).
 {
   const $ = (id) => document.getElementById(id);
   const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
   const norm = (t) => (t || '').replace(/[İIıŞşĞğÜüÖöÇçÂâÎî]/g, (c) => 'iiissgguuooccaaii'['İIıŞşĞğÜüÖöÇçÂâÎî'.indexOf(c)]).toLowerCase();
+  const acik = (() => { try { return Object.keys(localStorage).some((k) => /^sb-[a-z0-9]+-auth-token$/.test(k)); } catch { return false; } })();
   const has = (keywords, t) => keywords.split(',').some((w) => norm(w.trim()) && t.includes(norm(w.trim())));
   // ---------------------------------------------------------------- dükkân bilgisi
   const form = $('dshop');
@@ -95,9 +98,11 @@
   let busy = false;
   function say(text, payload = '', image = false) {
     if (busy) return; busy = true;
+    msgs.querySelector('.dhint')?.remove();
     bubble('u', image ? '<span class="dimg">Fotoğraf</span>' : esc(text));
     setQuick([]);
     const r = reply(text, payload, image);
+    if (!acik) r.q = st === 'no' ? [{ t: 'S-1042', p: '' }] : r.q.length ? r.q : menu();
     // Gerçekçi gecikme: önce "görüldü", sonra cevabın uzunluğuna göre "yazıyor…"
     const seen = Math.round(500 + Math.random() * 500), typing = Math.min(2600, 700 + r.text.length * 14);
     setTimeout(() => {
@@ -106,7 +111,7 @@
       setTimeout(() => { sn.remove(); ty.remove(); bubble('b', esc(r.text).replace(/\n/g, '<br>')); setQuick(r.q); busy = false; }, still ? 0 : typing);
     }, still ? 0 : seen);
   }
-  const resetDm = () => { st = null; inbound = 0; busy = false; msgs.innerHTML = '<p class="dhint">Müşteri gibi bir mesaj yaz ya da aşağıdan seç.</p>'; setQuick(START); };
+  const resetDm = () => { st = null; inbound = 0; busy = false; msgs.innerHTML = `<p class="dhint">${acik ? 'Müşteri gibi bir mesaj yaz ya da aşağıdan seç.' : 'Müşteri gibi aşağıdaki mesajlardan birini seç.'}</p>`; setQuick(START); };
   quick.addEventListener('click', (e) => {
     const b = e.target.closest('button'); if (!b) return;
     const p = b.dataset.p; if (p === 'image') say('', '', true); else say(b.textContent, p);
@@ -124,17 +129,24 @@
     { k: 'teşekkür, teşekkürler, sağol, sağ ol', r: ['Biz teşekkür ederiz', 'Rica ederiz'] },
   ];
   const coms = $('dcoms');
+  const KIM = ['ayse.yilmaz', 'mert_demir', 'zeynep.kaya', 'can.yldz'];
+  const HEART = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg>';
+  let kim = 0;
+  const yorum = (ad, metin, alt, cls = '') => `<div class="igc ${cls}"><span class="ca">${esc(ad[0].toLocaleUpperCase('tr-TR'))}</span><div><p><b>${esc(ad)}</b> ${metin}</p><small>${alt}</small></div>${HEART}</div>`;
   function comment(text) {
-    const s = shop(), t = norm(text), r = CRULES.find((x) => has(x.k, t));
+    const s = shop(), t = norm(text), r = CRULES.find((x) => has(x.k, t)), ad = KIM[kim++ % KIM.length], dk = handle(s);
+    coms.querySelector('.dhint')?.remove();
     const d = document.createElement('div'); d.className = 'dcw pop';
-    d.innerHTML = `<div class="dc"><b>ayse.yilmaz</b> ${esc(text)}</div>` + (r ? '<div class="dct">Bot cevap yazıyor…</div>' : '');
+    const ilk = yorum(ad, esc(text), 'şimdi · Yanıtla');
+    d.innerHTML = ilk + (r ? `<p class="dct">${esc(dk)} yazıyor…</p>` : '');
     coms.prepend(d);
     while (coms.children.length > 3) coms.lastChild.remove();
-    let h = `<div class="dc"><b>ayse.yilmaz</b> ${esc(text)}</div>`;
+    coms.scrollTop = 0;
+    let h = ilk;
     if (r) {
-      h += `<div class="dc dcr"><b>${esc(handle(s))}</b> ${esc(r.r[Math.floor(Math.random() * r.r.length)])}<small>Bot cevapladı</small></div>`;
+      h += yorum(dk, `<span class="igat">@${esc(ad)}</span> ${esc(r.r[Math.floor(Math.random() * r.r.length)])}`, 'şimdi · <em>Bot cevapladı</em>', 'r s');
       if (r.dm) h += `<div class="ddm"><span>Özel mesaj gönderildi</span>${esc(r.dm.replace('{fiyat_listesi}', priceList(s))).replace(/\n/g, '<br>')}</div>`;
-    } else h += '<div class="dc dcn">Bu yoruma uyan kural yok: bot cevap yazmaz, yorumu uygulamada sen görürsün.</div>';
+    } else h += '<p class="dcn">Bu yoruma uyan kural yok: bot cevap yazmaz, yorumu uygulamada sen görürsün.</p>';
     setTimeout(() => { d.innerHTML = h; }, r && !still ? 1400 + Math.random() * 600 : 0);
   }
   document.querySelector('#d-yorum .dquick').addEventListener('click', (e) => { const b = e.target.closest('button'); if (b) comment(b.dataset.c); });
@@ -178,14 +190,19 @@
   const tabs = [...document.querySelectorAll('#dene .dtabs button')];
   tabs.forEach((b) => b.addEventListener('click', () => {
     tabs.forEach((x) => x.setAttribute('aria-selected', String(x === b)));
-    ['dm', 'yorum', 'mail'].forEach((k) => { $('d-' + k).hidden = k !== b.dataset.t; });
+    const t = !acik && b.dataset.t === 'mail' ? 'kilit' : b.dataset.t;
+    ['dm', 'yorum', 'mail', 'kilit'].forEach((k) => { $('d-' + k).hidden = k !== t; });
   }));
   const sync = () => {
     const s = shop(), h = handle(s);
-    $('dname').textContent = h; $('dav').textContent = (s.name[0] || 'D').toLocaleUpperCase('tr-TR');
+    const harf = (s.name[0] || 'D').toLocaleUpperCase('tr-TR');
+    $('dname').textContent = h; $('cname').textContent = h; $('cname2').textContent = h; $('dav').textContent = harf; $('cav').textContent = harf;
     const [p] = s.products; $('dpost').textContent = p ? p[0] : 'Ürün'; $('dpprice').textContent = p ? `₺${tl(p[1])}` : '';
     mail();
   };
+  // Kısıtlı demo: dükkân formu, serbest yazı ve e-posta kilitli; hesapla açılır
+  $('dene').classList.toggle('kilitli', !acik);
+  $('dlock').hidden = acik; form.hidden = !acik; $('dsend').hidden = !acik; $('csend').hidden = !acik;
   form.addEventListener('input', sync);
   form.addEventListener('submit', (e) => e.preventDefault());
   sync(); resetDm();
