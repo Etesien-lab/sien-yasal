@@ -459,14 +459,8 @@ footer a{padding-block:10px}
 
 /* Üst menü */
 #hdr{background:transparent;border-bottom:1px solid transparent;color:var(--ink);backdrop-filter:none;-webkit-backdrop-filter:none;transition:background .25s,border-color .25s}
-#hdr.scrolled,#hdr.open{background:rgba(255,255,255,.94);border-bottom-color:var(--line);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px)}
 #hdr .logo img{height:30px}
 #hdr nav a:not(.btn),#hdr .ddb{color:var(--ink);background:none;position:relative;transition:color .2s}
-#hdr nav>a:not(.btn)::after,#hdr .ddb::after{content:"";position:absolute;left:10px;right:10px;bottom:4px;height:2px;border-radius:2px;background:var(--acc);transform:scaleX(0);transform-origin:left;transition:transform .25s}
-#hdr nav>a:not(.btn):hover,#hdr .ddb:hover{color:var(--acc)}
-#hdr nav>a:not(.btn):hover::after,#hdr .ddb:hover::after{transform:scaleX(1)}
-#hdr .cta,#hdr .cta:hover{box-shadow:none}
-#hdr .cta:hover{transform:translateY(-1px)}
 #hdr .openbtn{background:#fff;border:1px solid var(--line);color:var(--ink);box-shadow:none;transition:border-color .2s,transform .2s}
 #hdr .openbtn:hover{border-color:var(--ink);background:#fff;transform:translateY(-1px);box-shadow:none}
 #hdr .openbtn .oi{background:var(--soft);box-shadow:none}
@@ -521,14 +515,14 @@ footer .flogo{height:30px;width:auto}
    Ana düğmeler koyu turuncu (2026-12-18: tek eylem rengi), vurgu turuncu. Küçük yazıda koyu turuncu (#191A23, beyaz zeminde okunur),
    büyük başlık ve ikonlarda canlı turuncu (#2F6B0F). Logo "i": #F26A1B. */
 :root{--ink:#191A23;--night:#191A23;--acc:#191A23;--accs:#F0FFE0;--blue:#191A23;--blue2:#2F6B0F;--bluesoft:#F0FFE0}
-.btn.hot,.dark .btn.hot,.hero.dark .btn.hot,#hdr .cta,#hdr #nav .mcta{background:#191A23;color:#fff}
-.btn.hot:hover,.dark .btn.hot:hover,#hdr .cta:hover{background:#000000;color:#fff;box-shadow:none}
+.btn.hot,.dark .btn.hot,.hero.dark .btn.hot,#hdr #nav .mcta{background:#191A23;color:#fff}
+.btn.hot:hover,.dark .btn.hot:hover{background:#000000;color:#fff;box-shadow:none}
 /* Hesap sayfası da beyaz */
-.acct.dark{background:#fff;color:var(--ink);border-bottom:1px solid var(--line)}
-.acct.dark h1{color:var(--ink)}
-.acct.dark h1 em{color:#2F6B0F}
-.acct.dark .sub{color:var(--mute)}
-.acct.dark .eyebrow{color:var(--acc)}
-.acct.dark .asteps span{color:var(--mute)}
-.acct.dark .asteps li::before{background:var(--accs);border-color:transparent;color:var(--acc)}
+.acct.dark{background:var(--velvet);color:#fff;border-bottom:0;padding-top:64px}
+.acct.dark h1{color:#fff}
+.acct.dark h1 em{color:var(--lime)}
+.acct.dark .sub{color:rgba(255,255,255,.86)}
+.acct.dark .eyebrow{color:var(--lime)}
+.acct.dark .asteps span{color:rgba(255,255,255,.78)}
+.acct.dark .asteps li::before{background:var(--lime);border-color:transparent;color:#000}
 .acct.dark .acard{box-shadow:0 24px 48px -28px rgba(17,20,24,.35),0 0 0 1px var(--line)}

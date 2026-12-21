@@ -11,14 +11,24 @@ for (const D of document.querySelectorAll('.demo3')) {
       sun: '<svg class="si" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>',
     };
 
+    // Telefonda panel masaüstündeki gibi çizilir ve ekrana sığacak kadar küçültülür (sütunlar sıkışmaz)
+    const PW = 520, box = document.createElement('div');
+    box.className = 'pbox3'; P.before(box); box.append(P);
+    const fit = () => {
+      const w = box.clientWidth;
+      if (w && w < PW) { P.style.width = PW + 'px'; P.style.transform = `scale(${w / PW})`; box.style.height = P.offsetHeight * w / PW + 'px'; }
+      else { P.style.width = P.style.transform = box.style.height = ''; }
+    };
+    new ResizeObserver(fit).observe(box); fit();
+
     let vis = false;
     new IntersectionObserver((es) => { vis = es[0].isIntersecting; }, { threshold: 0.25 }).observe(P);
     const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
     const wait = async (ms) => { let t = 0; while (t < ms) { await sleep(50); if (vis && !document.hidden) t += 50; } };
     const q = (s) => P.querySelector(s);
     const pos = (el, fx = 0.5, fy = 0.5) => {
-      const a = P.getBoundingClientRect(), b = el.getBoundingClientRect();
-      return [b.left - a.left + b.width * fx, b.top - a.top + b.height * fy];
+      const a = P.getBoundingClientRect(), b = el.getBoundingClientRect(), k = a.width / P.offsetWidth || 1;
+      return [(b.left - a.left + b.width * fx) / k, (b.top - a.top + b.height * fy) / k];
     };
     const to = async (el, fx, fy, ms = 650) => {
       const [x, y] = pos(el, fx, fy);
@@ -61,7 +71,8 @@ for (const D of document.querySelectorAll('.demo3')) {
       before ? target.insertBefore(el, before) : target.appendChild(el);
       const l = el.getBoundingClientRect();
       el.style.transition = 'none';
-      el.style.transform = `translate(${f.left - l.left}px,${f.top - l.top}px) rotate(-2deg)`;
+      const k = P.getBoundingClientRect().width / P.offsetWidth || 1;
+      el.style.transform = `translate(${(f.left - l.left) / k}px,${(f.top - l.top) / k}px) rotate(-2deg)`;
       void el.offsetWidth;
       el.style.transition = 'transform .8s cubic-bezier(.45,0,.2,1)';
       el.style.transform = 'rotate(-2deg)';
@@ -76,7 +87,7 @@ for (const D of document.querySelectorAll('.demo3')) {
       for (let i = 1; i <= n; i++) { el.textContent = fmt(from + (toV - from) * (1 - Math.pow(1 - i / n, 3))); await wait(40); }
     };
     const badge = (key, v) => { const e = q(`#ni-${key} em`); if (!e) return; e.textContent = v; e.classList.toggle('on', !!v); };
-    const park = () => { cur.style.transitionDuration = '0ms'; const r = P.getBoundingClientRect(); cur.style.transform = `translate(${r.width * 0.72}px,${r.height * 0.82}px)`; };
+    const park = () => { cur.style.transitionDuration = '0ms'; cur.style.transform = `translate(${P.offsetWidth * 0.72}px,${P.offsetHeight * 0.82}px)`; };
 
     const S = {};
 
