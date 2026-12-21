@@ -2,7 +2,7 @@
    Renkler: --ink #191A23 (yazı, ana düğme) · --lime #B9FF66 (vurgu zemini, üzerine gelme) · --green #2F6B0F (beyaz zeminde yeşil ikon/yazı). */
 :root{--sh:0 1px 2px rgba(25,26,35,.05),0 14px 36px -18px rgba(25,26,35,.22);--sh2:0 2px 4px rgba(25,26,35,.06),0 22px 44px -20px rgba(25,26,35,.3);--line2:#E2E4E9;--ink:#191A23;--night:#191A23;--acc:#191A23;--mute:#575A63;--line:#E6E6E6;--soft:#F3F3F3;--lime:#B9FF66;--green:#2F6B0F}
 /* Kadife yeşil (düz değil): ince gren + parlak ve koyu geçişler. Ana sayfa girişi, özellik sayfası girişleri, hesap, Instagram bölümü. */
-:root{--velvet:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .09 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"),radial-gradient(38% 46% at 50% 44%,rgba(185,255,102,.30),rgba(185,255,102,0) 70%),radial-gradient(30% 60% at 18% 8%,rgba(150,225,80,.20),rgba(150,225,80,0) 70%),radial-gradient(34% 70% at 82% 96%,rgba(150,225,80,.16),rgba(150,225,80,0) 70%),linear-gradient(112deg,rgba(255,255,255,0) 22%,rgba(255,255,255,.05) 34%,rgba(255,255,255,0) 44%,rgba(0,0,0,0) 62%,rgba(0,0,0,.14) 74%,rgba(0,0,0,0) 86%),radial-gradient(120% 100% at 50% 42%,#3F8C17 0,#2C6A10 38%,#184A09 70%,#0C2C05 100%)}
+:root{--velvet:url(kadife-doku.webp),radial-gradient(38% 46% at 50% 44%,rgba(185,255,102,.30),rgba(185,255,102,0) 70%),radial-gradient(30% 60% at 18% 8%,rgba(150,225,80,.20),rgba(150,225,80,0) 70%),radial-gradient(34% 70% at 82% 96%,rgba(150,225,80,.16),rgba(150,225,80,0) 70%),linear-gradient(112deg,rgba(255,255,255,0) 22%,rgba(255,255,255,.05) 34%,rgba(255,255,255,0) 44%,rgba(0,0,0,0) 62%,rgba(0,0,0,.14) 74%,rgba(0,0,0,0) 86%),radial-gradient(120% 100% at 50% 42%,#3F8C17 0,#2C6A10 38%,#184A09 70%,#0C2C05 100%)}
 
 body{color:var(--ink)}
 
@@ -22,7 +22,7 @@ body{color:var(--ink)}
 #hdr nav{grid-column:1;grid-row:1;justify-self:start;margin:0;gap:8px}
 #hdr .hacts{grid-column:3;grid-row:1;justify-self:end;display:flex;align-items:center;gap:8px}
 #hdr .hacts a,#hdr .burger{--pb:rgba(25,26,35,.05);--pl:rgba(25,26,35,.1)}
-#hdr .hlog,#hdr .openbtn{display:inline-flex;align-items:center;gap:8px;min-height:40px;padding:0 16px;border-radius:999px;background:var(--pb);border:1px solid var(--pl);color:#000;font-size:12.5px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;text-decoration:none;-webkit-backdrop-filter:blur(12px) saturate(1.3);backdrop-filter:blur(12px) saturate(1.3);transition:background .2s,border-color .2s,color .2s}
+#hdr .hlog,#hdr .openbtn{display:inline-flex;align-items:center;gap:8px;min-height:40px;padding:0 16px;border-radius:999px;background:var(--pb);border:1px solid var(--pl);color:#000;font-size:12.5px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;text-decoration:none;transition:background .2s,border-color .2s,color .2s}
 #hdr .openbtn{padding-left:10px}
 #hdr .hlog:hover,#hdr .openbtn:hover{background:rgba(25,26,35,.1);border-color:rgba(25,26,35,.16);transform:none}
 #hdr .openbtn .oi{background:none;border-radius:0;width:20px;height:20px;box-shadow:none}
@@ -34,7 +34,7 @@ body{color:var(--ink)}
 #hdr .ddm .di,#hdr .ddm a:hover .di{color:var(--green)}
 @media(min-width:981px){
   #hdr #nav>a.hs{display:none}
-  #hdr nav>a:not(.btn),#hdr .ddb{display:inline-flex;align-items:center;gap:6px;min-height:40px;padding:0 16px;border-radius:999px;background:rgba(25,26,35,.05);border:1px solid rgba(25,26,35,.1);color:#000;font-size:12.5px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;-webkit-backdrop-filter:blur(12px) saturate(1.3);backdrop-filter:blur(12px) saturate(1.3);transition:background .2s,border-color .2s,color .2s}
+  #hdr nav>a:not(.btn),#hdr .ddb{display:inline-flex;align-items:center;gap:6px;min-height:40px;padding:0 16px;border-radius:999px;background:rgba(25,26,35,.05);border:1px solid rgba(25,26,35,.1);color:#000;font-size:12.5px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;transition:background .2s,border-color .2s,color .2s}
   #hdr nav>a:not(.btn):hover,#hdr .ddb:hover,#hdr .dd.open .ddb{background:rgba(25,26,35,.1);color:#000}
   #hdr nav>a[aria-current="page"],#hdr .ddb.on{background:var(--ink);border-color:var(--ink);color:#fff}
   #hdr nav>a[aria-current="page"]:hover,#hdr .ddb.on:hover{background:#000;color:#fff}
@@ -134,3 +134,8 @@ footer .copy{width:100%;margin:0;padding-top:20px;border-top:1px solid var(--lin
 @media(max-width:980px){.fhero3{padding-top:calc(64px + 20px)}}
 /* Menü ikonları (Ana sayfa, Giriş yap) */
 #hdr nav>a:not(.btn)>.si,#hdr .hlog>.si{width:15px;height:15px}
+/* Özellik sayfası: yeşil zeminde altyazılar beyaz (siyah okunmuyordu) */
+.fhero3 .capline3{color:#fff}
+.fhero3 .sample3{color:rgba(255,255,255,.72)}
+.pbox3{position:relative}
+.pbox3>.panel3{transform-origin:0 0}

@@ -93,7 +93,7 @@
   }
 
   const msgs = $('dmsgs'), quick = $('dquick'), still = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const bubble = (who, html) => { const d = document.createElement('div'); d.className = `m ${who} pop`; d.innerHTML = html; msgs.appendChild(d); msgs.scrollTop = msgs.scrollHeight; return d; };
+  const bubble = (who, html) => { const d = document.createElement('div'); d.className = `m ${who} pop`; d.innerHTML = html; msgs.appendChild(d); while (msgs.children.length > 8) msgs.firstChild.remove(); return d; };
   const setQuick = (q) => { quick.innerHTML = q.map((x) => `<button type="button" data-p="${esc(x.p)}">${esc(x.t)}</button>`).join(''); };
   let busy = false;
   function say(text, payload = '', image = false) {
@@ -141,7 +141,6 @@
     d.innerHTML = ilk + (r ? `<p class="dct">${esc(dk)} yazıyor…</p>` : '');
     coms.prepend(d);
     while (coms.children.length > 3) coms.lastChild.remove();
-    coms.scrollTop = 0;
     let h = ilk;
     if (r) {
       h += yorum(dk, `<span class="igat">@${esc(ad)}</span> ${esc(r.r[Math.floor(Math.random() * r.r.length)])}`, 'şimdi · <em>Bot cevapladı</em>', 'r s');

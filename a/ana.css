@@ -119,13 +119,13 @@
 .ana .hside{grid-area:side;display:flex;flex-direction:column;align-items:flex-end;justify-content:space-between;gap:20px;min-width:0;padding-top:clamp(0px,2svh,24px)}
 .ana .hbadge{max-width:250px;text-align:right}
 .ana .hav{display:flex;justify-content:flex-end;margin:0 0 10px}
-.ana .hav span{display:grid;place-items:center;width:46px;height:46px;margin-left:-6px;border-radius:50%;background:rgba(255,255,255,.16);border:2px solid rgba(255,255,255,.55);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);font-size:10.5px;font-weight:800;letter-spacing:.04em;color:#fff}
+.ana .hav span{display:grid;place-items:center;width:46px;height:46px;margin-left:-6px;border-radius:50%;background:rgba(255,255,255,.16);border:2px solid rgba(255,255,255,.55);font-size:10.5px;font-weight:800;letter-spacing:.04em;color:#fff}
 .ana .hav span.hs1{background:var(--lime);border-color:var(--lime)}
 .ana .hav img{width:22px;height:22px}
 .ana .hbt{margin:0;font-family:Archivo,Manrope,system-ui,sans-serif;font-weight:800;font-stretch:88%;font-size:21px;line-height:1.1;color:#fff}
 .ana .hbs{margin:6px 0 0;font-size:13.5px;color:rgba(255,255,255,.8)}
 .ana .hcards{display:flex;justify-content:flex-end;gap:12px;width:100%;padding-top:10px}
-.ana .hc{position:relative;flex:1 1 0;min-width:0;max-width:168px;min-height:clamp(168px,27svh,222px);display:flex;flex-direction:column;padding:16px 16px 14px;border-radius:22px;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.26);-webkit-backdrop-filter:blur(18px) saturate(1.3);backdrop-filter:blur(18px) saturate(1.3);box-shadow:inset 0 1px 0 rgba(255,255,255,.18),0 22px 44px -26px rgba(0,0,0,.55);color:#fff;text-decoration:none;transition:transform .45s cubic-bezier(.2,.7,.2,1),background .3s,border-color .3s}
+.ana .hc{position:relative;flex:1 1 0;min-width:0;max-width:168px;min-height:clamp(168px,27svh,222px);display:flex;flex-direction:column;padding:16px 16px 14px;border-radius:22px;background:rgba(255,255,255,.13);border:1px solid rgba(255,255,255,.26);box-shadow:inset 0 1px 0 rgba(255,255,255,.18),0 22px 44px -26px rgba(0,0,0,.55);color:#fff;text-decoration:none;transition:transform .45s cubic-bezier(.2,.7,.2,1),background .3s,border-color .3s}
 .ana .hc b{font-family:Archivo,Manrope,system-ui,sans-serif;font-weight:800;font-stretch:90%;font-size:19px;line-height:1;letter-spacing:.01em;text-transform:uppercase}
 .ana .hc>small{margin-top:7px;font-size:12.5px;line-height:1.35;color:rgba(255,255,255,.78)}
 .ana .hcp{margin-top:auto;padding-top:14px;font-family:Archivo,Manrope,system-ui,sans-serif;font-weight:800;font-size:31px;line-height:1;letter-spacing:-.01em}
@@ -151,21 +151,47 @@
   .ana .hcards{width:auto}
   .ana .hc{flex:none;width:162px}
 }
+/* Tablet ve telefon: masaüstünün küçük hali. Yazı solda, telefon sağda, 3 paket kartı yan yana; hiçbir şey kaymaz, alta düşmez */
 @media(max-width:960px){
-  .ana .ahero{height:auto;min-height:0;padding:84px 0 36px}
-  .ana .hin{grid-template-columns:minmax(0,1fr);grid-template-areas:"txt" "ph" "side";gap:36px}
-  .ana .htxt{padding-top:8px}
-  .ana .hph{--W:min(62vw,290px)}
-  .ana .hside{flex-direction:column;align-items:stretch;gap:24px}
-  .ana .hcards{overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;margin:0 calc(-1 * clamp(20px,3vw,48px));padding:14px clamp(20px,3vw,48px) 12px;scroll-padding:0 clamp(20px,3vw,48px)}
-  .ana .hcards::-webkit-scrollbar{display:none}
-  .ana .hc{flex:none;width:162px;max-width:none;scroll-snap-align:start}
+  .ana .ahero{padding:80px 0 30px}
+  .ana .hin{grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"txt ph" "acts acts" "side side";column-gap:clamp(10px,3vw,32px);row-gap:22px}
+  .ana .htxt{display:contents}
+  .ana .htxt>div:first-child{grid-area:txt;align-self:center}
+  .ana .ahero .acts{grid-area:acts;flex-wrap:nowrap}
+  .ana .hph{--W:clamp(112px,31vw,250px);align-self:center}
+  .ana .hside{flex-direction:column;align-items:stretch;gap:16px}
+  .ana .hbadge{max-width:none;display:grid;grid-template-columns:auto minmax(0,1fr);align-items:center;column-gap:14px;text-align:left}
+  .ana .hav{grid-row:span 2;margin:0;padding-left:6px}
+  .ana .ahero h1{font-size:min(7.4vw,58px)}
+  .ana .hcards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;padding-top:12px}
+  .ana .hc{width:auto;max-width:none}
 }
-@media(max-width:560px){
-  .ana .ahero h1{font-size:clamp(36px,11vw,56px)}
-  .ana .hey{font-size:11px;letter-spacing:.1em;margin-bottom:18px}
-  .ana .hpts{margin-top:22px;font-size:15px}
-  .ana .hc{width:156px}
+@media(max-width:600px){
+  .ana .ahero{padding:76px 0 26px}
+  .ana .hey{font-size:9.5px;letter-spacing:.08em;gap:7px;margin-bottom:12px}
+  .ana .heyi{width:20px;height:20px}.ana .heyi img{width:12px;height:12px}
+  .ana .ahero h1{font-size:min(7.4vw,40px)}
+  .ana .hpts{margin-top:14px;gap:7px;font-size:12.5px}
+  .ana .hpts li{gap:8px;line-height:1.35}
+  .ana .hpts i svg{width:15px;height:15px}
+  .ana .pcap{font-size:11px;max-width:34vw}
+  .ana .pcap b{font-size:12px}
+  .ana .pdots{gap:0}.ana .pdots button{width:20px}
+  .ana .hbtn{flex:1 1 auto;justify-content:space-between;min-height:50px;padding:0 6px 0 16px;font-size:11px;letter-spacing:.04em;white-space:nowrap;gap:8px}
+  .ana .hbtn i{width:38px;height:38px}
+  .ana .hplay{flex:none;min-height:50px;padding:0 14px 0 6px;gap:8px;font-size:10px}
+  .ana .hplay i{width:38px;height:38px}
+  .ana .hav span{width:36px;height:36px;font-size:9px;margin-left:-7px}
+  .ana .hav img{width:18px;height:18px}
+  .ana .hbt{font-size:16px}
+  .ana .hbs{font-size:12px;margin-top:3px}
+  .ana .hc{min-height:0;padding:13px 10px 11px;border-radius:18px}
+  .ana .hc b{font-size:14.5px}
+  .ana .hc>small{font-size:10.5px;margin-top:5px}
+  .ana .hcp{font-size:22px;padding-top:10px}
+  .ana .hcp small{font-size:10px}
+  .ana .hcg{height:28px;margin-top:10px;padding:0 7px 0 10px;font-size:9.5px;gap:4px}
+  .ana .hc em{font-size:8.5px;left:10px;padding:2px 6px}
 }
 @media(prefers-reduced-motion:reduce){.ana .phone3,.ana .ptilt{transition:none}}
 
@@ -292,8 +318,10 @@
 .ana .dtop small{display:block;color:var(--mute);font-size:12.5px}
 .ana .dav{flex:none;display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:var(--ink);color:var(--lime);font-weight:700}
 .ana .dreset{margin-left:auto;white-space:nowrap;font:inherit;font-size:13px;font-weight:600;color:var(--ink);text-decoration:underline;text-decoration-color:currentColor;text-decoration-thickness:1px;text-underline-offset:3px;background:none;border:0;cursor:pointer;padding:10px 4px}
-.ana .dmsgs{display:grid;gap:8px;align-content:start;height:340px;overflow-y:auto;padding:16px;overscroll-behavior:contain}
-.ana .dhint{color:var(--mute);font-size:14px;text-align:center;align-self:center;margin-top:120px}
+/* İç kaydırma yok: telefonda parmak sayfayı kaydırsın; son mesajlar altta görünür, eskiler üstten taşar */
+.ana .dmsgs{display:grid;gap:8px;align-content:end;height:340px;overflow:hidden;padding:16px}
+.ana .dmsgs:has(.dhint){align-content:center}
+.ana .dhint{color:var(--mute);font-size:14px;text-align:center;margin:0}
 .ana .dimg{display:inline-flex;align-items:center;gap:6px;opacity:.85}
 .ana .dseen{justify-self:start;font-size:12px;color:var(--mute);margin-top:-4px}
 .ana .dquick{display:flex;flex-wrap:wrap;gap:8px;padding:0 16px 12px}
@@ -347,23 +375,26 @@
   .ana .aplan.star:hover{transform:translateY(-6px)}
   .ana .aplan .awho{min-height:0}
   .ana .feats{grid-template-columns:repeat(2,minmax(0,1fr))}
-  .ana .split,.ana .flow,.ana .dgrid{grid-template-columns:minmax(0,1fr)}
+  .ana .dgrid{grid-template-columns:minmax(0,1fr)}
+  .ana .split{gap:28px}
+  .ana .flow{gap:12px}
+  .ana .fcard{padding:20px 16px;border-radius:22px}
   .ana .dshop{order:2}
 }
 @media(max-width:560px){
   .ana{font-size:16px}
-  .ana .flow{gap:14px;margin-top:32px}
-  .ana .fcard{display:grid;grid-template-columns:auto minmax(0,1fr);column-gap:16px;padding:20px;border-radius:22px;box-shadow:var(--sh)}
-  .ana .fcard .fi{grid-row:1/4;margin:2px 0 0}
-  .ana .fcard .fi svg{width:32px;height:32px}
-  .ana .fcard h3{font-size:20px;margin:2px 0 4px}
-  .ana .fcard p{font-size:15px}
+  .ana .flow{gap:8px;margin-top:28px}
+  .ana .fcard{padding:14px 10px 14px;border-radius:18px}
+  .ana .fcard .fi{margin-bottom:8px}.ana .fcard .fi svg{width:26px;height:26px}
+  .ana .fcard .fno{font-size:11px}
+  .ana .fcard h3{font-size:15px;line-height:1.15;margin:4px 0 6px}
+  .ana .fcard p{font-size:12px;line-height:1.4}
   .ana .aplan{padding:26px 22px}
   .ana .feats{gap:12px}
   .ana .feats a{padding:16px;border-radius:18px}
   .ana .feats svg{width:28px;height:28px;margin-bottom:10px}
   .ana .feats span{font-size:13.5px}
-  .ana .dmsgs{height:300px}
+  .ana .dmsgs{height:260px}
 }
 @media(prefers-reduced-motion:reduce){
   .ana .rv{opacity:1;transform:none}
@@ -397,7 +428,7 @@
 
 /* Sien nedir: CRM / ERP / SKU kısa kartları (yeşil bantta buzlu) */
 .ana .ndr{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;margin-top:48px}
-.ana .ndr a{display:block;padding:28px;border-radius:28px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.2);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);color:#fff;text-decoration:none;transition:background .3s,border-color .3s,transform .3s}
+.ana .ndr a{display:block;padding:28px;border-radius:28px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.2);color:#fff;text-decoration:none;transition:background .3s,border-color .3s,transform .3s}
 .ana .ndr a:hover{background:rgba(255,255,255,.14);border-color:rgba(255,255,255,.4);transform:translateY(-3px)}
 .ana .ndr b{display:block;font-family:Archivo,Manrope,system-ui,sans-serif;font-weight:800;font-stretch:84%;font-size:clamp(44px,5vw,60px);line-height:1;color:var(--lime)}
 .ana .ndr span{display:block;margin-top:10px;font-weight:700;font-size:18px}
@@ -441,7 +472,7 @@
 .ana .iga .igbm{margin-left:auto}
 .ana .igcap{margin:0 0 6px;font-size:14px;line-height:1.45}
 .ana .igcap b{margin-right:4px}
-.ana .dcoms{display:grid;gap:14px;align-content:start;height:196px;overflow-y:auto;padding:8px 0;border-top:1px solid var(--line);overscroll-behavior:contain}
+.ana .dcoms{display:grid;gap:14px;align-content:start;height:196px;overflow:hidden;padding:8px 0;border-top:1px solid var(--line)}
 .ana .dcoms .dhint{margin:auto;font-size:13.5px}
 .ana .igc{display:grid;grid-template-columns:32px minmax(0,1fr) 14px;gap:10px;align-items:start}
 .ana .igc .ca{display:grid;place-items:center;width:32px;height:32px;border-radius:50%;background:var(--soft);font-size:13px;font-weight:700}
@@ -458,8 +489,8 @@
 .ana .dsend .igpost{width:auto;height:46px;padding:0 16px;font:inherit;font-weight:700;color:var(--green);background:none;border:0;cursor:pointer}
 
 @media(max-width:960px){
-  .ana .ndr{grid-template-columns:minmax(0,1fr);gap:12px}
-  .ana .ndr a{padding:22px}
+  .ana .ndr{gap:10px}
+  .ana .ndr a{padding:18px 14px;border-radius:20px}
   .ana .dlock{order:2}
 }
 
@@ -473,7 +504,7 @@
 .ana .nvis{position:relative;width:min(400px,100%);aspect-ratio:1;justify-self:center}
 .ana .nvl{position:absolute;inset:0;width:100%;height:100%}
 .ana .nvl path{fill:none;stroke:rgba(255,255,255,.45);stroke-width:1.5;stroke-dasharray:5 7}
-.ana .nv{position:absolute;display:grid;place-items:center;align-content:center;width:31%;aspect-ratio:1;border-radius:50%;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.28);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);color:rgba(255,255,255,.82);font-size:12.5px;font-weight:600;translate:-50% -50%;animation:nvf 6s ease-in-out infinite}
+.ana .nv{position:absolute;display:grid;place-items:center;align-content:center;width:31%;aspect-ratio:1;border-radius:50%;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.28);color:rgba(255,255,255,.82);font-size:12.5px;font-weight:600;translate:-50% -50%;animation:nvf 6s ease-in-out infinite}
 .ana .nv b{font-family:Archivo,Manrope,system-ui,sans-serif;font-weight:800;font-stretch:84%;font-size:clamp(24px,3vw,32px);line-height:1;color:#fff}
 .ana .n1{left:23%;top:24%}
 .ana .n2{left:77%;top:24%;animation-delay:-2s}
@@ -512,10 +543,11 @@
 .ana .afilm .vwrap{border-color:rgba(255,255,255,.2)}
 .ana .nsb{display:flex;justify-content:center;flex-wrap:wrap;gap:12px;margin-top:32px}
 @media(max-width:960px){
-  .ana .nhin,.ana .ucg,.ana .nfg{grid-template-columns:minmax(0,1fr)}
+  .ana .ucg,.ana .nfg{grid-template-columns:minmax(0,1fr)}
+  .ana .nhin{grid-template-columns:minmax(0,1fr) auto;gap:14px}
   .ana .ong{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
   .ana .nhero{padding-top:calc(64px + 40px)}
-  .ana .nvis{width:min(300px,80%)}
+  .ana .nvis{width:clamp(130px,38vw,300px)}
 }
 @media(max-width:560px){.ana .ong{grid-template-columns:minmax(0,1fr)}.ana .on{padding:20px}}
 @media(prefers-reduced-motion:reduce){.ana .nv{animation:none}}
@@ -527,3 +559,36 @@
 /* Vurgulanan cümleler */
 .ana .shead p strong,.ana .lead strong,.ana .fcard p strong,.ana .on p strong,.ana .uc>p strong{font-weight:700;color:var(--ink)}
 .ana .bg .shead p strong,.ana .bg .lead strong,.ana .bg .on p strong{color:var(--lime)}
+
+/* Vurgu cümlesi (slogan) */
+.ana p.slogan,.ana p.uslo{margin:0;flex-basis:100%;padding-left:14px;border-left:3px solid var(--green);font-family:Archivo,Manrope,system-ui,sans-serif;font-weight:800;font-stretch:88%;font-size:clamp(18px,1.9vw,22px);line-height:1.25;color:var(--ink);max-width:none}
+.ana p.uslo{margin-top:16px;font-size:17px}
+.ana section.bg p.slogan,.ana section.bg p.uslo{color:var(--lime);border-color:var(--lime)}
+.ana .shead.c p.slogan{border-left:0;padding-left:0}
+@media(max-width:600px){
+  .ana .ndr{gap:8px;margin-top:28px}
+  .ana .ndr a{padding:14px 10px;border-radius:16px}
+  .ana .ndr b{font-size:30px}
+  .ana .ndr span{font-size:13px;margin-top:6px;line-height:1.25}
+  .ana .ndr p{font-size:11.5px;line-height:1.4}
+}
+.ana h2+p.slogan,.ana .lead+p.slogan{margin-top:14px}
+/* Telefonda paketler yan yana kayar (sonraki kart kenardan görünür); dikey kaydırma sayfayı kaydırır */
+@media(max-width:600px){
+  .ana .plans{display:flex;gap:14px;max-width:none;overflow-x:auto;scroll-snap-type:x mandatory;overscroll-behavior-x:contain;scrollbar-width:none;margin:0 -20px;padding:16px 20px 8px;scroll-padding:0 20px}
+  .ana .plans::-webkit-scrollbar{display:none}
+  .ana .plans>.aplan{flex:0 0 84%;scroll-snap-align:start}
+}
+@media(max-width:600px){
+  .ana .nhero h1{font-size:min(7.6vw,40px)}
+  .ana .nhero .lead{font-size:13.5px}
+  .ana .nhero .acts{gap:10px}
+  .ana .nv{font-size:0}.ana .nv b{font-size:13px}.ana .nvs img{width:45%;height:auto}
+}
+@media(max-width:380px){
+  .ana .hbtn{font-size:10px;letter-spacing:.02em;padding-left:12px;gap:6px}
+  .ana .hbtn i{width:34px;height:34px}
+  .ana .hplay{font-size:9px;padding-right:10px;gap:6px}
+  .ana .hplay i{width:34px;height:34px}
+}
+@media(max-width:600px){.ana .split{grid-template-columns:minmax(0,1fr)}}
