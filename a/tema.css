@@ -158,3 +158,10 @@ footer .copy{width:100%;margin:0;padding-top:20px;border-top:1px solid var(--lin
 .yazi .tw td:nth-child(-n+3),.yazi .tw th{white-space:nowrap}
 .yazi .not{font-size:14.5px;color:var(--mute)}
 .rehber .btns{margin-top:36px}
+.yazi .tw table:has(th:nth-child(-n+3):last-child){min-width:0}
+.yazi .tw table:has(th:nth-child(-n+3):last-child) :is(td,th){white-space:normal}
+/* İlgili yazılar: özellik sayfaları ve yazı sonu */
+.ilgili{display:grid;gap:4px;margin-top:28px}
+.ilgili b{margin-bottom:4px}
+.ilgili a{display:flex;align-items:center;gap:10px;min-height:44px;color:var(--ink);font-weight:600;text-underline-offset:4px}
+.ilgili .si{width:16px;height:16px;flex:none;color:var(--acc)}
