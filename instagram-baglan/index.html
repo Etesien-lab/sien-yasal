@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<meta name="referrer" content="no-referrer">
+<title>Instagram bağlantısı · Sien</title>
+<style>
+@font-face{font-family:Manrope;src:url(../a/manrope-latin-wght-normal.woff2) format("woff2");font-weight:200 800;font-display:swap}
+body{margin:0;min-height:100vh;display:grid;place-items:center;font:500 16px/1.55 Manrope,system-ui,sans-serif;color:#191A23;background:#fff}
+main{width:min(400px,calc(100vw - 48px));text-align:center}
+img{display:block;margin:0 auto 28px}
+h1{margin:0 0 8px;font-size:24px;line-height:1.25}
+p{margin:0 0 24px;color:#575A63}
+a{display:block;padding:15px 20px;border-radius:12px;background:#B9FF66;color:#000;font-weight:700;text-decoration:none}
+</style>
+</head>
+<body>
+<main>
+  <img src="../a/sien-logo-yatay.svg" alt="Sien" width="150" height="44">
+  <h1 id="b">Son bir adım kaldı</h1>
+  <p id="m">Bağlantının tamamlanması için Sien'e dön.</p>
+  <a id="g" href="../app/#/instagram">Sien'e dön</a>
+</main>
+<script>
+(function () {
+  var q = new URLSearchParams(location.search), kod = q.get('code'), durum = q.get('state') || '';
+  history.replaceState(null, '', location.pathname);
+  if (!kod && !q.get('error')) {
+    document.getElementById('b').textContent = 'Instagram bağlantısı';
+    document.getElementById('m').textContent = "Hesabını Sien uygulamasındaki Instagram ekranından bağlayabilirsin.";
+    return;
+  }
+  var ek = new URLSearchParams();
+  if (kod) { ek.set('ig_kod', kod); ek.set('ig_durum', durum); } else {
+    ek.set('ig_hata', '1');
+    document.getElementById('b').textContent = 'Instagram bağlanmadı';
+    document.getElementById('m').textContent = "İzin verilmedi ya da vazgeçildi. Sien'e dönüp yeniden deneyebilirsin.";
+  }
+  var telefon = durum.charAt(0) === 'm';
+  var hedef = (telefon ? 'com.sien.yonetim://instagram?' : '../app/#/instagram?') + ek;
+  document.getElementById('g').href = hedef;
+  if (telefon) location.href = hedef; else location.replace(hedef);
+})();
+</script>
+</body>
+</html>
