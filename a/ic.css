@@ -43,6 +43,7 @@ body{font:400 15px/1.5 Manrope,system-ui,sans-serif;color:var(--ink);background:
 .ml{overflow-wrap:anywhere;font-size:14px}
 .st{color:var(--mute);font-size:13.5px}
 .nt{margin-top:4px;padding-left:10px;border-left:3px solid var(--lime);font-size:14px;white-space:pre-line;overflow-wrap:anywhere}
+.lnk{justify-self:start;display:inline-flex;align-items:center;min-height:44px;color:var(--ink);font-size:14px;font-weight:600;text-decoration:underline;text-underline-offset:3px}
 .msg{margin:4px 0;font-size:14.5px;white-space:pre-line;overflow-wrap:anywhere}
 .ra{display:flex;gap:8px;flex:none}
 .pl{font-size:12px;font-weight:700;line-height:1;padding:5px 9px;border-radius:999px;border:1px solid #CFD2D8}

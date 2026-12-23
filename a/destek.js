@@ -247,7 +247,7 @@
         { label: 'Kapat', i: 'x', cls: 'ghost', say: false, fn: () => setOpen(false) },
       ]);
     } catch (e) {
-      err.textContent = e instanceof TypeError ? 'Bağlantı kurulamadı. İnternetini kontrol edip tekrar dene.' : e.message;
+      err.textContent = e instanceof TypeError ? 'Mesajın gönderilemedi. İnternetin çalışıyorsa sorun bizdedir, biraz sonra tekrar dene.' : e.message;
       btn.disabled = false;
       btn.querySelector('span').textContent = 'Gönder';
     }
