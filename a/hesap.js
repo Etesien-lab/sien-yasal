@@ -51,6 +51,9 @@
       var d = Math.max(0, Math.ceil((Date.parse(s.trial_ends) - Date.now()) / 86400000));
       $('#h-trial').textContent = d === 0 ? 'Denemen bugün bitiyor.' : 'Denemenin bitmesine ' + d + ' gün kaldı.';
       $('#h-trial').hidden = false;
+    } else if (s.paid_until) {
+      $('#h-trial').textContent = 'Paketinin bitiş günü: ' + new Date(s.paid_until).toLocaleDateString('tr-TR', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'Europe/Istanbul' }) + '. Kendiliğinden yenilenmez.';
+      $('#h-trial').hidden = false;
     } else if (s.plan === 'standart') {
       $('#h-trial').textContent = 'Ücretsiz pakettesin: ayda 30 sipariş. Siencan, Instagram botu ve etiket Pro\'da.';
       $('#h-trial').hidden = false;
