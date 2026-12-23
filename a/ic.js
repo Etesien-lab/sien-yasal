@@ -23,7 +23,12 @@
   }
   function num(n) { return Number(n).toLocaleString('tr-TR'); }
   function tl(n) { return '₺' + num(n); }
-  function mail(to, subject) { return 'mailto:' + encodeURIComponent(to).replace('%40', '@') + (subject ? '?subject=' + encodeURIComponent(subject) : ''); }
+  // Kendi e-postandan yazma: telefonda posta uygulaması, bilgisayarda Gmail'in yazma penceresi açılır.
+  function mailLink(cls, text, to, subject) {
+    var tel = /Android|iPhone|iPad/.test(navigator.userAgent), a = encodeURIComponent(to), k = encodeURIComponent(subject || '');
+    return el('a', { class: cls, text: text, target: tel ? null : '_blank', rel: 'noopener noreferrer',
+      href: tel ? 'mailto:' + a.replace('%40', '@') + (k && '?subject=' + k) : 'https://mail.google.com/mail/?view=cm&fs=1&to=' + a + (k && '&su=' + k) });
+  }
   function failText(e, other) { return e.code === 'P0001' ? e.message : other; }
   function day(v, year) { return new Date(v).toLocaleDateString('tr-TR', { day: 'numeric', month: 'short', year: year ? 'numeric' : undefined, timeZone: TZ }); }
   function dayNo(v) { return Math.floor(Date.parse(new Date(v).toLocaleDateString('en-CA', { timeZone: TZ })) / GUN); }
@@ -101,7 +106,7 @@
       tile('Cevap bekleyen', num(data.support.filter(function (t) { return !t.done; }).length), 'Destek mesajı'));
   }
 
-  // Destek kutusuna yazanlar. Cevap e-postayla gider; işaret yalnızca paneldeki listeyi düzenler.
+  // Destek kutusuna yazanlar. Cevabı "destek" sunucu fonksiyonu yollar ve mesajı cevaplandı diye işaretler.
   function support() {
     var wait = data.support.filter(function (t) { return !t.done; }), done = data.support.filter(function (t) { return t.done; });
     function item(t) {
@@ -112,7 +117,7 @@
           el('p', { class: 'msg', text: t.message }),
           el('p', { class: 'st', text: day(t.at, true) })),
         el('div', { class: 'ra' },
-          !t.done && el('a', { class: 'b', href: mail(t.email, 'Sien destek: ' + t.subject), text: 'Cevap yaz' }),
+          !t.done && el('button', { type: 'button', class: 'b', text: 'Cevap yaz', onclick: function () { replyBox(t); } }),
           el('button', { type: 'button', class: 'b', text: t.done ? 'Bekleyene al' : 'Cevaplandı', onclick: async function (e) {
             e.target.disabled = true;
             var r = await sb.rpc('admin_support_done', { p_id: t.id, p_done: !t.done });
@@ -155,7 +160,7 @@
         el('p', { class: 'st', text: info.filter(Boolean).join(' · ') }),
         s.note && el('p', { class: 'nt', text: s.note })),
       el('div', { class: 'ra' },
-        brief && s.email && el('a', { class: 'b', href: mail(s.email), text: 'E-posta' }),
+        brief && s.email && mailLink('b', 'E-posta', s.email),
         el('button', { type: 'button', class: 'b', text: 'Not', 'aria-label': name(s) + ' için not', onclick: function () { noteBox(s); } }),
         s.plan !== 'sahip' && el('button', { type: 'button', class: 'b', text: 'Paket', 'aria-label': name(s) + ' paketini değiştir', onclick: function () { planBox(s); } })));
   }
@@ -256,6 +261,22 @@
       if (r.error) return failText(r.error, 'Not kaydedilemedi. İnternetini kontrol edip tekrar dene.');
       s.note = t.value.trim() || null; draw(); toast('Not kaydedildi.');
     });
+  }
+  function replyBox(t) {
+    var a = el('textarea', { rows: 7, maxlength: 3000, 'aria-label': 'Cevabın', placeholder: 'Merhaba, …', oninput: function () { t.draft = a.value; } });
+    a.value = t.draft || '';
+    openBox(t.name || t.email, 'Cevap yaz', [el('p', { class: 'st', text: t.email + ' · ' + t.subject }), el('p', { class: 'sum msg', text: t.message }), a,
+      el('p', { class: 'st', text: 'Sien Destek adıyla e-posta gider, bir kopyası sana gelir.' }),
+      mailLink('lnk', 'Kendi e-postamdan yazayım', t.email, 'Sien destek: ' + t.subject)], async function () {
+      if (a.value.trim().length < 2) return 'Cevabını yaz.';
+      var r = await sb.functions.invoke('destek', { body: { cevap: { id: t.id, metin: a.value } } });
+      if (r.error) {
+        var j = r.error.context && r.error.context.json ? await r.error.context.json().catch(function () { return null; }) : null;
+        return (j && j.error) || "Cevap gitmedi. Destek fonksiyonunun yeni hali Supabase'e yüklenmemiş olabilir.";
+      }
+      t.done = r.data.isaret; t.draft = ''; draw(); toast(r.data.isaret ? 'Cevabın gönderildi.' : 'Cevabın gönderildi. Mesajı "Cevaplandı" diye işaretle.');
+    }).textContent = 'Gönder';
+    a.focus();
   }
   function undoBox(l, who, back) {
     openBox('İşlem geri alınsın mı?', 'İşlemi geri al', el('p', { class: 'sum', text: who + ' eski haline döner: ' + back + '.' + (Number(l.amount) ? ' ' + tl(l.amount) + ' gelen paradan düşer.' : '') }), async function () {
