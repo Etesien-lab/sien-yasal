@@ -21,7 +21,7 @@ body{font:400 15px/1.5 Manrope,system-ui,sans-serif;color:var(--ink);background:
 .ic-login label{display:grid;gap:6px;font-weight:600;font-size:14px}
 .ic input{width:100%;min-height:46px;padding:0 14px;border:1px solid #CFD2D8;border-radius:12px;background:#fff;color:var(--ink);font:400 16px Manrope,system-ui,sans-serif}
 .ic-err{color:var(--red);font-size:14px}
-.tiles{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.tiles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
 .tile{background:#fff;border:1px solid var(--line);border-radius:18px;padding:16px;display:grid;gap:2px}
 .tile span{font-size:13px;color:var(--mute);font-weight:600}
 .tile b{font-size:32px;line-height:1.2;font-weight:700}
@@ -42,11 +42,16 @@ body{font:400 15px/1.5 Manrope,system-ui,sans-serif;color:var(--ink);background:
 .nm{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
 .ml{overflow-wrap:anywhere;font-size:14px}
 .st{color:var(--mute);font-size:13.5px}
+.nt{margin-top:4px;padding-left:10px;border-left:3px solid var(--lime);font-size:14px;white-space:pre-line;overflow-wrap:anywhere}
+.msg{margin:4px 0;font-size:14.5px;white-space:pre-line;overflow-wrap:anywhere}
 .ra{display:flex;gap:8px;flex:none}
 .pl{font-size:12px;font-weight:700;line-height:1;padding:5px 9px;border-radius:999px;border:1px solid #CFD2D8}
 .pl.deneme{background:var(--lime);border-color:transparent;color:#000}
 .pl.pro{background:var(--ink);border-color:transparent;color:#fff}
 .pl.plus{background:var(--green);border-color:transparent;color:#fff}
+.yol{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.yol dt{font-size:13px;font-weight:600;color:var(--mute)}
+.yol dd{margin:0;font-size:22px;font-weight:700;line-height:1.3}
 .chart{display:grid;gap:6px}
 .chart figcaption{font-size:13px;font-weight:600;color:var(--mute);margin-bottom:26px}
 .cw{display:grid;grid-template-columns:auto minmax(0,1fr);gap:8px}
@@ -72,7 +77,10 @@ th:first-child,td:first-child{text-align:left}
 .ranks li b{font-variant-numeric:tabular-nums}
 .ranks li div{grid-column:1/-1;height:6px}
 .ranks li i{display:block;height:100%;background:var(--green);border-radius:0 4px 4px 0}
-.log li{display:flex;gap:14px;padding:10px 0;border-top:1px solid var(--line);font-size:14px}
+.log p{flex:1;min-width:0}
+.log .undone{color:var(--mute)}
+.log .undone b{font-weight:600}
+.log li{display:flex;align-items:center;gap:14px;padding:10px 0;border-top:1px solid var(--line);font-size:14px}
 .log li:first-child{border-top:0;padding-top:0}
 .log span{color:var(--mute);flex:none;min-width:92px}
 .box{margin:auto;width:min(440px,calc(100vw - 24px));border:0;border-radius:22px;padding:0;color:var(--ink);background:#fff;box-shadow:0 30px 80px -20px rgba(25,26,35,.5)}
@@ -80,6 +88,8 @@ th:first-child,td:first-child{text-align:left}
 .box .in{display:grid;gap:6px;padding:22px}
 .box .fld{display:grid;gap:8px;margin-top:12px;font-weight:600;font-size:14px}
 .box .sum{margin-top:12px;background:var(--soft);border-radius:12px;padding:12px 14px;font-size:14px}
+.box textarea,.box input{width:100%;padding:12px 14px;min-height:46px;border:1px solid #CFD2D8;border-radius:12px;background:#fff;color:var(--ink);font:400 16px/1.45 Manrope,system-ui,sans-serif;resize:vertical}
+.box textarea{margin-top:8px}
 .box .foot{display:flex;justify-content:flex-end;gap:8px;margin-top:12px}
 .toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);max-width:calc(100vw - 32px);background:var(--ink);color:#fff;border-radius:14px;padding:12px 18px;font-size:14px;font-weight:600}
 @media(max-width:720px){
@@ -88,7 +98,11 @@ th:first-child,td:first-child{text-align:left}
   .two{grid-template-columns:minmax(0,1fr);gap:20px}
   .ic-sec{padding:16px}
   .row.brief{flex-direction:column;align-items:stretch;gap:10px}
-  .row.brief .b{flex:1}
+  .row.brief .b{flex:1;padding:0 10px}
+  .row:not(.brief) .ra{flex-direction:column}
+  .log li{flex-wrap:wrap;gap:2px 12px}
+  .log p{flex-basis:0;min-width:55%}
+  .log span{flex-basis:100%}
   .chips button{flex:1 1 auto;padding:0 10px}
 }
 [hidden][hidden]{display:none}

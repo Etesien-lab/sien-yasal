@@ -6,6 +6,7 @@
   var SAYFA = { '/': 'Ana sayfa', '/hesap': 'Hesap', '/sorular': 'Sorular', '/sien-nedir': 'Sien nedir', '/rehber/': 'Rehber', '/siparisler/': 'Siparişler',
     '/siencan/': 'Siencan', '/instagram/': 'Instagram botu', '/etiket/': 'Etiket ve barkod', '/stok/': 'Stok ve malzeme', '/kazanc/': 'Kazanç ve rapor',
     '/pazar-yerleri/': 'Pazar yerleri', '/ekip/': 'Ekip', '/gizlilik': 'Gizlilik', '/kvkk': 'KVKK', '/kullanim': 'Sözleşme', '/abonelik': 'Abonelik', '/veri-silme': 'Veri silme' };
+  var FIYAT = { pro: 499, plus: 849 }; // tutar kutusunu doldurur; paket fiyatı değişirse burası da değişir (build3.py denetler)
   var GUN = 86400000, TZ = 'Europe/Istanbul';
   var data = null, filter = 'hepsi', query = '', shown = 20;
 
@@ -21,6 +22,9 @@
     return e;
   }
   function num(n) { return Number(n).toLocaleString('tr-TR'); }
+  function tl(n) { return '₺' + num(n); }
+  function mail(to, subject) { return 'mailto:' + encodeURIComponent(to).replace('%40', '@') + (subject ? '?subject=' + encodeURIComponent(subject) : ''); }
+  function failText(e, other) { return e.code === 'P0001' ? e.message : other; }
   function day(v, year) { return new Date(v).toLocaleDateString('tr-TR', { day: 'numeric', month: 'short', year: year ? 'numeric' : undefined, timeZone: TZ }); }
   function dayNo(v) { return Math.floor(Date.parse(new Date(v).toLocaleDateString('en-CA', { timeZone: TZ })) / GUN); }
   // Bugüne göre takvim günü farkı: 0 bugün, 1 yarın, -1 dün
@@ -78,21 +82,47 @@
 
   // ---------------------------------------------------------------- ekran
   function draw() {
-    root.replaceChildren(top(true), el('main', {}, tiles(), todo(), members(), visitors(), history()));
+    root.replaceChildren(top(true), el('main', {}, tiles(), support(), todo(), members(), visitors(), history()));
   }
   function section(title, sub) {
     return el.apply(null, ['section', { class: 'ic-sec' }, el('div', { class: 'ic-h' }, el('h2', { text: title }), sub && el('p', { text: sub }))].concat(Array.prototype.slice.call(arguments, 2)));
   }
-  function tile(label, value, sub) { return el('div', { class: 'tile' }, el('span', { text: label }), el('b', { text: num(value) }), el('small', { text: sub })); }
+  function tile(label, value, sub) { return el('div', { class: 'tile' }, el('span', { text: label }), el('b', { text: value }), el('small', { text: sub })); }
   function tiles() {
     var s = data.shops, d = data.days, count = function (p) { return s.filter(function (x) { return x.plan === p; }).length; };
     var week = s.filter(function (x) { return diff(x.created_at) > -7; }).length;
     var pro = count('pro'), plus = count('plus');
     return el('div', { class: 'tiles' },
-      tile('Bugünkü ziyaret', d[29].visits, 'Dün ' + num(d[28].visits)),
-      tile('Üye dükkan', data.total, 'Son 7 günde ' + num(week) + ' yeni'),
-      tile('Denemede', count('deneme'), '7 gün ücretsiz'),
-      tile('Ücretli', pro + plus, num(pro) + ' Pro, ' + num(plus) + ' Plus'));
+      tile('Bugünkü ziyaret', num(d[29].visits), 'Dün ' + num(d[28].visits)),
+      tile('Üye dükkan', num(data.total), 'Son 7 günde ' + num(week) + ' yeni'),
+      tile('Denemede', num(count('deneme')), '7 gün ücretsiz'),
+      tile('Ücretli', num(pro + plus), num(pro) + ' Pro, ' + num(plus) + ' Plus'),
+      tile('Bu ay gelen para', tl(data.income), 'Geçen ay ' + tl(data.income_last)),
+      tile('Cevap bekleyen', num(data.support.filter(function (t) { return !t.done; }).length), 'Destek mesajı'));
+  }
+
+  // Destek kutusuna yazanlar. Cevap e-postayla gider; işaret yalnızca paneldeki listeyi düzenler.
+  function support() {
+    var wait = data.support.filter(function (t) { return !t.done; }), done = data.support.filter(function (t) { return t.done; });
+    function item(t) {
+      return el('li', { class: 'row brief' },
+        el('div', { class: 'who' },
+          el('p', { class: 'nm' }, el('b', { text: t.name || t.email }), el('span', { class: 'pl', text: t.subject })),
+          t.name && el('p', { class: 'ml', text: t.email }),
+          el('p', { class: 'msg', text: t.message }),
+          el('p', { class: 'st', text: day(t.at, true) })),
+        el('div', { class: 'ra' },
+          !t.done && el('a', { class: 'b', href: mail(t.email, 'Sien destek: ' + t.subject), text: 'Cevap yaz' }),
+          el('button', { type: 'button', class: 'b', text: t.done ? 'Bekleyene al' : 'Cevaplandı', onclick: async function (e) {
+            e.target.disabled = true;
+            var r = await sb.rpc('admin_support_done', { p_id: t.id, p_done: !t.done });
+            if (r.error) { e.target.disabled = false; return toast('İşaretlenemedi. İnternetini kontrol edip tekrar dene.'); }
+            t.done = !t.done; draw();
+          } })));
+    }
+    return section('Destek mesajları', null,
+      wait.length ? el('ul', { class: 'rows' }, wait.map(item)) : el('p', { class: 'empty', text: 'Cevap bekleyen mesaj yok.' }),
+      done.length && el('details', {}, el('summary', { text: 'Cevaplananlar (' + done.length + ')' }), el('ul', { class: 'rows' }, done.map(item))));
   }
 
   // Paketin durumu tek cümle
@@ -122,9 +152,11 @@
       el('div', { class: 'who' },
         el('p', { class: 'nm' }, el('b', { text: name(s) }), el('span', { class: 'pl ' + s.plan, text: PLAN[s.plan] || s.plan })),
         el('p', { class: 'ml', text: s.email }),
-        el('p', { class: 'st', text: info.filter(Boolean).join(' · ') })),
+        el('p', { class: 'st', text: info.filter(Boolean).join(' · ') }),
+        s.note && el('p', { class: 'nt', text: s.note })),
       el('div', { class: 'ra' },
-        brief && s.email && el('a', { class: 'b', href: 'mailto:' + encodeURIComponent(s.email).replace('%40', '@'), text: 'E-posta yaz' }),
+        brief && s.email && el('a', { class: 'b', href: mail(s.email), text: 'E-posta' }),
+        el('button', { type: 'button', class: 'b', text: 'Not', 'aria-label': name(s) + ' için not', onclick: function () { noteBox(s); } }),
         s.plan !== 'sahip' && el('button', { type: 'button', class: 'b', text: 'Paket', 'aria-label': name(s) + ' paketini değiştir', onclick: function () { planBox(s); } })));
   }
   function members() {
@@ -153,7 +185,8 @@
   function visitors() {
     var total = data.days.reduce(function (a, d) { return a + Number(d.visits); }, 0);
     if (!total) return section('Ziyaretçiler', null, el('p', { class: 'empty', text: 'Henüz ziyaret yok. Sayaç, yeni site yayına girince saymaya başlar.' }));
-    return section('Ziyaretçiler', 'Son 30 günde ' + num(total) + ' ziyaret, %' + Math.round(data.mobile / total * 100) + ' telefondan.',
+    return section('Ziyaretçiler', 'Son 30 günde ziyaretlerin %' + Math.round(data.mobile / total * 100) + ' kadarı telefondan.',
+      el('dl', { class: 'yol' }, [['Ziyaret', total], ['Yeni üye', data.joined], ['Paket alan', data.bought]].map(function (x) { return el('div', {}, el('dt', { text: x[0] }), el('dd', { text: num(x[1]) })); })),
       chart(),
       el('details', {}, el('summary', { text: 'Günlük tablo' }), el('table', {},
         el('thead', {}, el('tr', {}, ['Gün', 'Ziyaret', 'Açılan sayfa'].map(function (t) { return el('th', { scope: 'col', text: t }); }))),
@@ -193,55 +226,91 @@
   function history() {
     var was = function (p, u) { return (PLAN[p] || p) + (u ? ' (' + day(u, true) + ')' : ''); };
     return section('Paket geçmişi', null, data.log.length ? el('ul', { class: 'log' }, data.log.map(function (l) {
-      return el('li', {}, el('span', { text: day(l.at, true) }), el('p', {}, el('b', { text: l.name || l.email || 'Silinen hesap' }), ' ' + was(l.old_plan, l.old_until) + ' → ' + was(l.new_plan, l.new_until)));
+      var who = l.name || l.email || 'Silinen hesap';
+      return el('li', { class: l.undone ? 'undone' : null }, el('span', { text: day(l.at, true) }),
+        el('p', {}, el('b', { text: who }), ' ' + was(l.old_plan, l.old_until) + ' → ' + was(l.new_plan, l.new_until) + (Number(l.amount) ? ' · ' + tl(l.amount) : '') + (l.undone ? ' · Geri alındı' : '')),
+        l.can_undo && el('button', { type: 'button', class: 'b', text: 'Geri al', 'aria-label': who + ' işlemini geri al', onclick: function () { undoBox(l, who, was(l.old_plan, l.old_until)); } }));
     })) : el('p', { class: 'empty', text: 'Henüz paket açılmadı.' }));
   }
 
-  // ---------------------------------------------------------------- paket penceresi
+  // ---------------------------------------------------------------- pencereler
+  // Ortak pencere: başlık + içerik + Vazgeç / onay. save() hata metni döndürürse pencere açık kalır.
+  function openBox(title, label, body, save) {
+    var err = el('p', { class: 'ic-err', role: 'alert', hidden: true });
+    var ok = el('button', { type: 'button', class: 'b hot', text: 'Kaydet', onclick: async function () {
+      ok.disabled = true; err.hidden = true;
+      var fail = await save();
+      if (fail) { ok.disabled = false; err.textContent = fail; err.hidden = false; } else box.close();
+    } });
+    var box = el('dialog', { class: 'box', 'aria-label': label, onclose: function () { box.remove(); }, onclick: function (e) { if (e.target === box) box.close(); } },
+      el('div', { class: 'in' }, el('h2', { text: title }), body, err,
+        el('div', { class: 'foot' }, el('button', { type: 'button', class: 'b', text: 'Vazgeç', onclick: function () { box.close(); } }), ok)));
+    document.body.append(box); box.showModal();
+    return ok;
+  }
+  function noteBox(s) {
+    var t = el('textarea', { rows: 4, maxlength: 500, 'aria-label': 'Not', placeholder: 'Örneğin: Arandı, haftaya dönecek' });
+    t.value = s.note || '';
+    openBox(name(s), 'Not yaz', [el('p', { class: 'st', text: 'Bu notu yalnızca sen görürsün.' }), t], async function () {
+      var r = await sb.rpc('admin_set_note', { p_shop: s.id, p_note: t.value });
+      if (r.error) return failText(r.error, 'Not kaydedilemedi. İnternetini kontrol edip tekrar dene.');
+      s.note = t.value.trim() || null; draw(); toast('Not kaydedildi.');
+    });
+  }
+  function undoBox(l, who, back) {
+    openBox('İşlem geri alınsın mı?', 'İşlemi geri al', el('p', { class: 'sum', text: who + ' eski haline döner: ' + back + '.' + (Number(l.amount) ? ' ' + tl(l.amount) + ' gelen paradan düşer.' : '') }), async function () {
+      var r = await sb.rpc('admin_undo', { p_id: l.id });
+      if (r.error) return failText(r.error, 'Geri alınamadı. İnternetini kontrol edip tekrar dene.');
+      await load(); toast(who + ' eski haline döndü.');
+    }).textContent = 'Geri al';
+  }
   function addMonths(from, n) { // sunucudaki gibi: ay sonu taşarsa ayın son günü
     var d = new Date(from), g = d.getUTCDate(); d.setUTCDate(1); d.setUTCMonth(d.getUTCMonth() + n);
     d.setUTCDate(Math.min(g, new Date(Date.UTC(d.getUTCFullYear(), d.getUTCMonth() + 1, 0)).getUTCDate())); return d;
   }
   function planBox(s) {
+    var active = s.paid_until && s.plan === s.raw_plan, paying = s.plan === 'pro' || s.plan === 'plus', left = active ? diff(s.paid_until) : 0;
     var plan = s.raw_plan === 'plus' ? 'plus' : 'pro', months = 1;
-    var sum = el('p', { class: 'sum' }), err = el('p', { class: 'ic-err', role: 'alert', hidden: true });
-    var ok = el('button', { type: 'button', class: 'b hot', onclick: save }), dur;
+    var sum = el('p', { class: 'sum' }), paid = el('input', { type: 'number', inputmode: 'decimal', min: 0, step: 'any' });
     function group(label, items, get, set) {
-      var g = el('div', { class: 'seg', role: 'group', 'aria-label': label }, items.map(function (i) { return el('button', { type: 'button', 'data-v': i[0], text: i[1], onclick: function () { set(i[0]); sync(); } }); }));
+      var g = el('div', { class: 'seg', role: 'group', 'aria-label': label }, items.map(function (i) { return el('button', { type: 'button', 'data-v': i[0], text: i[1], onclick: function () { set(i[0]); sync(true); } }); }));
       g.sync = function () { g.querySelectorAll('button').forEach(function (b) { b.setAttribute('aria-pressed', String(b.dataset.v === String(get()))); }); };
       return g;
     }
-    var gp = group('Paket', [['pro', 'Pro'], ['plus', 'Plus'], ['standart', 'Standart']], function () { return plan; }, function (v) { plan = v; });
-    var gm = group('Süre', [[1, '1 ay'], [3, '3 ay'], [6, '6 ay'], [12, '12 ay']], function () { return months; }, function (v) { months = v; });
-    function sync() {
+    // Süren ücretli pakete deneme açılmaz; zaten Standart olana Standart sunulmaz.
+    var plans = [['pro', 'Pro'], ['plus', 'Plus']].concat(paying ? [] : [['deneme', '7 gün deneme']], s.raw_plan === 'standart' ? [] : [['standart', 'Standart']]);
+    var gp = group('Paket', plans, function () { return plan; }, function (v) { plan = v; });
+    var gm = group('Süre', [[1, '1 ay'], [3, '3 ay'], [6, '6 ay'], [12, '12 ay']], function () { return months; }, function (v) { months = Number(v); });
+    var dur = el('div', { class: 'fld' }, el('span', { text: 'Süre' }), gm), money = el('label', { class: 'fld' }, el('span', { text: 'Hesabına gelen para (₺)' }), paid);
+    var ok = openBox(name(s), 'Paketi değiştir', [el('p', { class: 'ml', text: s.email }), el('p', { class: 'st', text: ['Şu an ' + PLAN[s.plan], state(s)].filter(Boolean).join(' · ') }),
+      el('div', { class: 'fld' }, el('span', { text: 'Paket' }), gp), dur, money, sum], save);
+    function sync(fill) {
       gp.sync(); gm.sync();
-      var active = s.paid_until && s.plan === s.raw_plan, left = active ? diff(s.paid_until) : 0;
-      dur.hidden = plan === 'standart';
-      if (plan === 'standart') {
-        sum.textContent = 'Dükkan hemen ücretsiz Standart pakete döner. Kayıtları silinmez.' + (left > 0 ? ' Kalan ' + left + ' gün iptal olur.' : '');
-        ok.textContent = "Standart'a al";
-        ok.disabled = s.raw_plan === 'standart';
-      } else {
+      dur.hidden = money.hidden = !FIYAT[plan];
+      if (FIYAT[plan]) {
+        if (fill) paid.value = FIYAT[plan] * months;
         var same = active && s.raw_plan === plan;
         sum.textContent = 'Yeni bitiş: ' + day(addMonths(same ? s.paid_until : data.now, months), true) + '.' + (same ? ' Kalan ' + left + ' günün üstüne eklenir.' : left > 0 ? ' ' + PLAN[s.raw_plan] + ' paketinden kalan ' + left + ' gün iptal olur.' : '');
         ok.textContent = PLAN[plan] + ', ' + months + ' ay ' + (same ? 'uzat' : 'aç');
-        ok.disabled = false;
+      } else if (plan === 'deneme') {
+        var on = s.plan === 'deneme' && s.trial_ends;
+        sum.textContent = 'Yeni bitiş: ' + day((on ? Date.parse(s.trial_ends) : Date.parse(data.now)) + 7 * GUN, true) + '.' + (on ? ' Kalan günlerin üstüne eklenir.' : '') + ' Ücretsizdir.';
+        ok.textContent = '7 gün ekle';
+      } else {
+        sum.textContent = 'Dükkan hemen ücretsiz Standart pakete döner. Kayıtları silinmez.' + (left > 0 ? ' Kalan ' + left + ' gün iptal olur.' : '');
+        ok.textContent = "Standart'a al";
       }
     }
     async function save() {
-      ok.disabled = true; err.hidden = true;
-      var r = await sb.rpc('admin_set_plan', { p_shop: s.id, p_plan: plan, p_months: plan === 'standart' ? null : Number(months) });
-      if (r.error) { ok.disabled = false; err.textContent = r.error.code === 'P0001' ? r.error.message : 'Paket değişmedi. İnternetini kontrol edip tekrar dene.'; err.hidden = false; return; }
-      box.close(); await load(); toast(name(s) + ': ' + PLAN[r.data.plan] + (r.data.paid_until ? ', bitiş ' + day(r.data.paid_until, true) : ''));
+      if (FIYAT[plan] && (paid.value === '' || !(Number(paid.value) >= 0))) return 'Gelen parayı yaz. Ücretsiz açıyorsan 0 yaz.';
+      var r = plan === 'deneme' ? await sb.rpc('admin_extend_trial', { p_shop: s.id })
+        : await sb.rpc('admin_set_plan', { p_shop: s.id, p_plan: plan, p_months: FIYAT[plan] ? months : null, p_amount: FIYAT[plan] ? Number(paid.value) : null });
+      if (r.error) return failText(r.error, 'Paket değişmedi. İnternetini kontrol edip tekrar dene.');
+      await load(); toast(name(s) + ': ' + PLAN[r.data.plan] + (r.data.until ? ', bitiş ' + day(r.data.until, true) : ''));
     }
-    dur = el('div', { class: 'fld' }, el('span', { text: 'Ne kadar ödedi?' }), gm);
-    var box = el('dialog', { class: 'box', 'aria-label': 'Paketi değiştir', onclose: function () { box.remove(); }, onclick: function (e) { if (e.target === box) box.close(); } },
-      el('div', { class: 'in' }, el('h2', { text: name(s) }), el('p', { class: 'ml', text: s.email }), el('p', { class: 'st', text: ['Şu an ' + PLAN[s.plan], state(s)].filter(Boolean).join(' · ') }),
-        el('div', { class: 'fld' }, el('span', { text: 'Paket' }), gp), dur, sum, err,
-        el('div', { class: 'foot' }, el('button', { type: 'button', class: 'b', text: 'Vazgeç', onclick: function () { box.close(); } }), ok)));
-    sync(); document.body.append(box); box.showModal();
+    sync(true);
   }
-  function toast(t) { var e = el('div', { class: 'toast', role: 'status', text: t }); document.body.append(e); setTimeout(function () { e.remove(); }, 5000); }
+  function toast(t) { document.querySelectorAll('.toast').forEach(function (x) { x.remove(); }); var e = el('div', { class: 'toast', role: 'status', text: t }); document.body.append(e); setTimeout(function () { e.remove(); }, 5000); }
 
   (async function () { var r = await sb.auth.getSession(); if (r.data.session) load(); else login(); })();
 })();
