@@ -573,6 +573,7 @@
 @media(max-width:600px){.ana .split{grid-template-columns:minmax(0,1fr)}}
 /* Sien nedir: biz de satıcıyız */
 .ana .nhik .aw{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.5fr);gap:20px clamp(32px,6vw,88px);align-items:start}
-.ana .nhik p{margin:0;font-size:clamp(19px,1.9vw,25px);line-height:1.6;color:var(--ink)}
+.ana .nhik p{margin:0;font-size:clamp(18px,1.6vw,21px);line-height:1.6;color:var(--ink)}
+.ana .nhik p+p{margin-top:18px}
 .ana .nhik a{color:var(--ink);font-weight:700;text-decoration-color:var(--green);text-decoration-thickness:2px;text-underline-offset:5px}
 @media(max-width:860px){.ana .nhik .aw{grid-template-columns:minmax(0,1fr)}}
