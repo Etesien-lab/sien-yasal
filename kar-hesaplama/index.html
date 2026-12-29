@@ -2,9 +2,9 @@
 <html lang="tr">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1,interactive-widget=resizes-content">
 <title>Trendyol kâr hesaplama aracı (ücretsiz) · Sien</title>
-<meta name="description" content="Satış fiyatı, komisyon, kargo ve maliyeti yaz; net kârını, zarar etmeyeceğin en düşük fiyatı ve istediğin kâr için kaça satman gerektiğini gör. Üyeliksiz, ücretsiz.">
+<meta name="description" content="Satış fiyatı, komisyon, kargo ve maliyeti yaz; cebine ne kaldığını ve en az kaça satman gerektiğini gör. Üyeliksiz, ücretsiz.">
 <link rel="icon" href="/favicon.ico" sizes="48x48">
 <link rel="icon" href="../a/favicon.svg" type="image/svg+xml" sizes="any">
 <link rel="icon" href="../a/favicon-192.png" type="image/png" sizes="192x192">
@@ -20,13 +20,12 @@
 <meta property="og:site_name" content="Sien">
 <meta property="og:locale" content="tr_TR">
 <meta property="og:title" content="Trendyol kâr hesaplama aracı (ücretsiz) · Sien">
-<meta property="og:description" content="Satış fiyatı, komisyon, kargo ve maliyeti yaz; net kârını, zarar etmeyeceğin en düşük fiyatı ve istediğin kâr için kaça satman gerektiğini gör. Üyeliksiz, ücretsiz.">
+<meta property="og:description" content="Satış fiyatı, komisyon, kargo ve maliyeti yaz; cebine ne kaldığını ve en az kaça satman gerektiğini gör. Üyeliksiz, ücretsiz.">
 <meta property="og:url" content="https://sieno.com.tr/kar-hesaplama/">
 <meta property="og:image" content="https://sieno.com.tr/a/paylasim.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Trendyol komisyon oranımı nereden öğrenirim?", "acceptedAnswer": {"@type": "Answer", "text": "Trendyol satıcı panelindeki komisyon bilgilerinden. Oran kategoriye göre değişir ve güncellenir, o yüzden buraya hazır oran koymadık."}}, {"@type": "Question", "name": "Bu araç Hepsiburada, Shopier ve Instagram satışı için de olur mu?", "acceptedAnswer": {"@type": "Answer", "text": "Olur. Komisyon yerine o kanalın oranını yaz. Kesinti yoksa komisyona 0 yaz."}}, {"@type": "Question", "name": "Sonuca KDV ve gelir vergisi dahil mi?", "acceptedAnswer": {"@type": "Answer", "text": "Hayır, çıkan tutar vergiden öncedir. Vergi işletme türüne göre değişir, mali müşavirine sor."}}, {"@type": "Question", "name": "Yazdığım rakamlar kaydediliyor mu?", "acceptedAnswer": {"@type": "Answer", "text": "Hayır. Hesap senin tarayıcında yapılır, rakamlar hiçbir yere gönderilmez."}}]}</script>
 </head>
 <body>
 <header id="hdr">
@@ -52,32 +51,20 @@
 <main id="top">
 <section class="sss kar">
   <div class="w">
-    <nav class="crumb3" aria-label="Konum"><a href="../">Ana sayfa</a><span>/</span><b>Kâr hesaplama</b></nav>
     <h1>Trendyol Kâr Hesaplama</h1>
-    <p class="sub">Komisyon, kargo ve maliyet düşünce elinde ne kalıyor? Aşağıdaki rakamlar örnek, kendininkini yaz. Üyelik gerekmez.</p>
-    <div class="kara">
-      <div class="kmini" id="kmini" aria-hidden="true"><span>Satış başına kalan</span><b>₺145</b></div>
-      <form class="kform" id="kform" autocomplete="off"><div class="kf"><label for="k-fiyat">Satış fiyatı</label><span class="kg"><input id="k-fiyat" name="fiyat" type="text" inputmode="decimal" autocomplete="off" maxlength="12" value="500" aria-describedby="k-fiyat-n"><i aria-hidden="true">₺</i></span><small id="k-fiyat-n">Müşterinin ödediği tutar</small></div><div class="kf"><label for="k-maliyet">Ürün maliyeti</label><span class="kg"><input id="k-maliyet" name="maliyet" type="text" inputmode="decimal" autocomplete="off" maxlength="12" value="150" aria-describedby="k-maliyet-n"><i aria-hidden="true">₺</i></span><small id="k-maliyet-n">Alış fiyatı ya da malzeme ve emek</small></div><div class="kf"><label for="k-komisyon">Komisyon oranı</label><span class="kg"><input id="k-komisyon" name="komisyon" type="text" inputmode="decimal" autocomplete="off" maxlength="12" value="20" aria-describedby="k-komisyon-n"><i aria-hidden="true">%</i></span><small id="k-komisyon-n">Satıcı panelinde kategorine bak</small></div><div class="kf"><label for="k-kargo">Kargo</label><span class="kg"><input id="k-kargo" name="kargo" type="text" inputmode="decimal" autocomplete="off" maxlength="12" value="80" aria-describedby="k-kargo-n"><i aria-hidden="true">₺</i></span><small id="k-kargo-n">Senin ödediğin kısım</small></div><div class="kf"><label for="k-hizmet">Hizmet bedeli</label><span class="kg"><input id="k-hizmet" name="hizmet" type="text" inputmode="decimal" autocomplete="off" maxlength="12" value="10" aria-describedby="k-hizmet-n"><i aria-hidden="true">₺</i></span><small id="k-hizmet-n">Sipariş başına kesilen tutar</small></div><div class="kf"><label for="k-paket">Paket</label><span class="kg"><input id="k-paket" name="paket" type="text" inputmode="decimal" autocomplete="off" maxlength="12" value="15" aria-describedby="k-paket-n"><i aria-hidden="true">₺</i></span><small id="k-paket-n">Kutu, poşet, bant, etiket</small></div><div class="kf"><label for="k-diger">Reklam ve iade payı</label><span class="kg"><input id="k-diger" name="diger" type="text" inputmode="decimal" autocomplete="off" maxlength="12" value="0" aria-describedby="k-diger-n"><i aria-hidden="true">₺</i></span><small id="k-diger-n">Aylık tutarı sipariş sayına böl</small></div><div class="kf"><label for="k-adet">Aylık satış</label><span class="kg"><input id="k-adet" name="adet" type="text" inputmode="decimal" autocomplete="off" maxlength="12" value="30" aria-describedby="k-adet-n"><i aria-hidden="true">adet</i></span><small id="k-adet-n">Aylık kazancı görmek için</small></div><div class="kf"><label for="k-hedef">Satış başına istediğin kâr</label><span class="kg"><input id="k-hedef" name="hedef" type="text" inputmode="decimal" autocomplete="off" maxlength="12" value="100" aria-describedby="k-hedef-n"><i aria-hidden="true">₺</i></span><small id="k-hedef-n">Kaça satman gerektiğini bulur</small></div></form>
-      <div class="ksonuc" id="ksonuc">
-        <div class="kust"><p id="k-baslik">Satış başına kalan</p><output id="k-net" for="kform">₺145</output><p id="k-oran">Satış fiyatının %29 kadarı, vergiden önce</p></div>
-        <dl>
-          <div><dt>Toplam kesinti ve masraf</dt><dd id="k-masraf">₺355</dd></div>
-          <div><dt>Aylık kalan</dt><dd id="k-ay">₺4.350</dd></div>
-          <div><dt>Zarar etmemek için en az</dt><dd id="k-basabas">₺319</dd></div>
-          <div><dt>İstediğin kâr için fiyat</dt><dd id="k-hedefe">₺444</dd></div>
-        </dl>
-        <p class="kuyari" id="k-uyari" role="status"></p>
+    <form id="kform" class="kara" autocomplete="off">
+      <div class="kfis">
+        <div class="ks"><label for="k-fiyat">Satış fiyatı</label><input id="k-fiyat" name="fiyat" type="text" inputmode="decimal" autocomplete="off" maxlength="12" value="500"><i aria-hidden="true">₺</i></div><div class="ks"><label for="k-maliyet">Ürünün maliyeti</label><input id="k-maliyet" name="maliyet" type="text" inputmode="decimal" autocomplete="off" maxlength="12" value="150"><i aria-hidden="true">₺</i></div><div class="ks"><label for="k-komisyon">Komisyon <span id="k-kesinti">₺100</span></label><input id="k-komisyon" name="komisyon" type="text" inputmode="decimal" autocomplete="off" maxlength="12" value="20"><i aria-hidden="true">%</i></div><div class="ks"><label for="k-kargo">Kargo</label><input id="k-kargo" name="kargo" type="text" inputmode="decimal" autocomplete="off" maxlength="12" value="80"><i aria-hidden="true">₺</i></div><div class="ks"><label for="k-hizmet">Hizmet bedeli</label><input id="k-hizmet" name="hizmet" type="text" inputmode="decimal" autocomplete="off" maxlength="12" value="10"><i aria-hidden="true">₺</i></div><div class="ks"><label for="k-diger">Paket, reklam, iade</label><input id="k-diger" name="diger" type="text" inputmode="decimal" autocomplete="off" maxlength="12" value="15"><i aria-hidden="true">₺</i></div>
+        <div class="ktop" id="ktop"><p><b id="k-baslik">Cebine kalan</b><small id="k-oran" role="status">%29 · vergiden önce</small></p><output id="k-net" for="kform">₺145</output></div>
       </div>
-    </div>
-    <div class="kcta"><div><b>Bunu her siparişte elle yapma</b><p>Sien'e siparişi gir, malzeme maliyeti kendiliğinden düşsün. Net kârını sipariş sipariş, ay ay gör.</p></div><div class="btns"><a class="btn hot" href="../hesap.html?kayit">7 gün ücretsiz dene</a><a class="btn sec" href="../kazanc/">Nasıl çalışır?</a></div></div>
-    <article class="ydoc yazi">
-      <h2>Hesap Nasıl Yapılıyor?</h2>
-      <p><b>Kalan = satış fiyatı − komisyon − kargo − hizmet bedeli − ürün maliyeti − paket − reklam ve iade payı</b></p>
-      <p>Komisyon satış fiyatından yüzdeyle kesilir. Bu yüzden fiyatı bulurken masrafın üstüne kârı eklemek yetmez:</p>
-      <p><b>Satış fiyatı = (masraflar + istediğin kâr) ÷ (1 − komisyon oranı)</b></p>
-      <p>Örnek hesabı adım adım görmek istersen <a href="../rehber/trendyol-kar-hesaplama/">Trendyol'da net kâr nasıl hesaplanır?</a> yazısına bak.</p>
-    </article>
-    <div class="sgrp"><h2>Sık Sorulanlar</h2><details><summary>Trendyol komisyon oranımı nereden öğrenirim?</summary><p>Trendyol satıcı panelindeki komisyon bilgilerinden. Oran kategoriye göre değişir ve güncellenir, o yüzden buraya hazır oran koymadık.</p></details><details><summary>Bu araç Hepsiburada, Shopier ve Instagram satışı için de olur mu?</summary><p>Olur. Komisyon yerine o kanalın oranını yaz. Kesinti yoksa komisyona 0 yaz.</p></details><details><summary>Sonuca KDV ve gelir vergisi dahil mi?</summary><p>Hayır, çıkan tutar vergiden öncedir. Vergi işletme türüne göre değişir, mali müşavirine sor.</p></details><details><summary>Yazdığım rakamlar kaydediliyor mu?</summary><p>Hayır. Hesap senin tarayıcında yapılır, rakamlar hiçbir yere gönderilmez.</p></details></div>
+      <div class="kne">
+        <p>Zarar etmeden en az <b id="k-basabas">₺319</b>.</p>
+        <p><input id="k-hedef" name="hedef" type="text" inputmode="decimal" autocomplete="off" maxlength="12" value="100" aria-label="Satış başına istediğin kâr, lira"> ₺ kalsın dersen <b id="k-hedefe">₺444</b>.</p>
+        <p>Ayda <input id="k-adet" name="adet" type="text" inputmode="decimal" autocomplete="off" maxlength="12" value="30" aria-label="Aylık satış adedi"> satışta <b id="k-ay">₺4.350</b> <span id="k-aysoz">kalır</span>.</p>
+        <p class="kcta">Her siparişte oturup bunu mu hesaplayacaksın? <a class="btn hot" href="../hesap.html?kayit">7 gün ücretsiz dene</a></p>
+      </div>
+    </form>
+    <p class="kson"><a href="../rehber/trendyol-kar-hesaplama/">Trendyol'da net kâr nasıl hesaplanır?</a></p>
   </div>
 </section>
 </main>
