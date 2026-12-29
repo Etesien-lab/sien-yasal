@@ -157,3 +157,6 @@ footer .copy{width:100%;margin:0;padding-top:20px;border-top:1px solid var(--lin
 .ilgili b{margin-bottom:4px}
 .ilgili a{display:flex;align-items:center;gap:10px;min-height:44px;color:var(--ink);font-weight:600;text-underline-offset:4px}
 .ilgili .si{width:16px;height:16px;flex:none;color:var(--acc)}
+/* Özellik sayfasının altındaki kapalı sorular */
+.sss.merak{padding:28px 0 0}
+@media(max-width:560px){.sss summary{padding-block:14px}}
