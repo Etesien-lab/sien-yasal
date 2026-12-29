@@ -284,11 +284,6 @@ nav a.login:hover{border-color:#fff}
 .acct::before{content:"";position:absolute;right:-10%;top:-30%;width:60%;height:160%;background:radial-gradient(closest-side,rgba(47,107,15,.22),transparent 70%);pointer-events:none}
 .acct .w{position:relative;display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:64px;align-items:center}
 .acct .sub{margin-top:16px;max-width:500px}
-.asteps{list-style:none;padding:0;margin:32px 0 0;display:grid;gap:18px;counter-reset:as}
-.asteps li{counter-increment:as;display:grid;grid-template-columns:40px 1fr;column-gap:14px;align-items:center}
-.asteps li::before{content:counter(as);grid-row:span 2;width:40px;height:40px;border-radius:50%;display:grid;place-items:center;font-weight:800;background:#1a2533;border:1px solid #2c3a4c;color:#fff}
-.asteps b{font-weight:700}
-.asteps span{color:#a3adba;font-size:15px}
 .acard{background:#fff;color:var(--ink);border-radius:22px;padding:30px;box-shadow:0 40px 80px -30px rgba(0,0,0,.6);display:grid;gap:14px;transform:rotate(-1.2deg);transition:transform .4s cubic-bezier(.2,.8,.2,1)}
 .acard:hover{transform:rotate(0) translateY(-4px)}
 .actitle{font-weight:800;font-size:22px;letter-spacing:-.01em;margin-bottom:4px}
@@ -349,7 +344,6 @@ nav .mcta,.ddh{display:none}
 .di{width:36px;height:36px;border-radius:10px;background:#1c1c1e;border:1px solid #243142;display:grid;place-items:center;color:#e8e8e4;flex:none;transition:color .15s,border-color .15s}
 .ddm a:hover .di{color:var(--acc);border-color:#33435a}
 .ddm b{display:block;font-size:14.5px;font-weight:700}
-.ddm small{display:block;font-size:13px;color:#8b94a0;line-height:1.35;margin-top:1px}
 /* Sien'i aç: sade */
 .openbtn{display:inline-flex;align-items:center;gap:9px;padding:4px 14px 4px 4px;border-radius:999px;background:#131d2a;border:1px solid #2c3a4c;color:#fff;font-weight:700;font-size:15px;text-decoration:none;white-space:nowrap;flex:none;transition:border-color .2s,background .2s}
 .openbtn:hover{border-color:#8b94a0;background:#18222f}
@@ -371,7 +365,6 @@ nav .mcta,.ddh{display:none}
   .ddm{position:static;opacity:1;visibility:visible;translate:none;width:auto;grid-template-columns:1fr 1fr;gap:8px;background:none;border:0;padding:0 0 14px;box-shadow:none;border-bottom:1px solid #1a2533;margin-bottom:4px}
   .ddm::before{display:none}
   #nav .ddm a{background:#161618;border:1px solid #232325;padding:12px;border-bottom:1px solid #232325;border-radius:12px;font-size:14px}
-  .ddm small{display:none}
   .ddm b{font-size:14px}
   .di{width:32px;height:32px;border-radius:9px}
   .burger{display:grid;place-items:center;width:40px;height:40px;border-radius:10px;background:#161618;border:1px solid #243142;color:#fff;cursor:pointer;flex:none;padding:0}
@@ -426,7 +419,6 @@ header .cta:hover{box-shadow:0 0 0 4px rgba(47,107,15,.16)}
 
 /* Hesap bandı: güven veren mavi */
 .acct .eyebrow{color:var(--blue2)}
-.asteps li::before{background:rgba(47,107,15,.12);border-color:rgba(26,156,135,.45);color:#cfdcff}
 .acard{box-shadow:0 40px 80px -30px rgba(0,0,0,.6),0 0 0 1px rgba(26,156,135,.18),0 0 60px -20px rgba(47,107,15,.35)}
 /* Pro kartı: çok hafif turuncu ışık */
 .plan.star{box-shadow:0 24px 60px -34px rgba(47,107,15,.55)}

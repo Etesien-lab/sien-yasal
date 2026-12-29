@@ -3,7 +3,7 @@ for (const D of document.querySelectorAll('.demo3')) {
     const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
     const P = D.querySelector('.panel3'), M = P.querySelector('.pmain3'), SIDE = P.querySelector('.pside3');
     const cur = P.querySelector('.cur3'), T = P.querySelector('.ptoast3'), N = P.querySelector('.pnote3');
-    const chips = [...D.querySelectorAll('.caps3 span')], CL = D.querySelector('.capline3');
+    const chips = [...D.querySelectorAll('.caps3 span')];
     const scene = D.dataset.scene, init = M.innerHTML, sideInit = SIDE.innerHTML;
     const IC = {
       ok: '<svg class="si" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>',
@@ -52,7 +52,6 @@ for (const D of document.querySelectorAll('.demo3')) {
     };
     const step = (i) => {
       chips.forEach((c, j) => { c.classList.toggle('on', j === i); c.classList.toggle('done', j < i); });
-      if (CL && chips[i]) CL.textContent = chips[i].dataset.t;
     };
     const toast = async (html, ms = 2300) => { T.innerHTML = html; T.classList.add('on'); await wait(ms); T.classList.remove('on'); await wait(300); };
     const note = (html) => { N.innerHTML = html; N.classList.add('on'); };
@@ -338,16 +337,13 @@ for (const D of document.querySelectorAll('.demo3')) {
       q('#rc').classList.add('on');
       await click(q('#ek'));
       q('#md').classList.remove('on'); M.classList.remove('dim');
-      add(q('#pl'), '<div class="pr3 hl"><span class="av3 b">A</span><div><b>Ali</b><small>ali@dukkan.com · Davet gönderildi</small></div><span class="tg">Çalışan</span></div>');
+      add(q('#pl'), '<div class="pr3 hl"><span class="av3 b">A</span><div><b>Ali</b><small>ali@dukkan.com</small></div><span class="tg">Çalışan</span></div>');
       q('#lim').textContent = '2 / 3 kişi';
-      await toast(IC.mail + 'Ali\'ye davet maili gitti');
+      await toast(IC.ok + 'Kişi eklendi');
       step(1);
       q('#pm').classList.add('on');
       await wait(800);
-      const kz = q('#kz .sw');
-      await click(kz);
-      kz.classList.remove('on');
-      await toast(IC.ok + 'Ali kazancını göremez');
+      await wait(1400);
       step(2);
       await wait(400);
       note('<b>Ali · şimdi</b>Yeni sipariş ekledi: S-1013 · Keten elbise');

@@ -103,15 +103,11 @@ footer .copy{width:100%;margin:0;padding-top:20px;border-top:1px solid var(--lin
 /* Özellik sayfaları: ana sayfayla aynı yeşil-siyah dil */
 .fhero3 .eyebrow{display:inline-flex;padding:5px 12px;border-radius:999px;background:var(--lime);color:#000;letter-spacing:.06em}
 .fhero3 .eyebrow .si{color:#000}
-.fhs .ticks li::before{background-color:var(--lime);box-shadow:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 18 18'%3E%3Cpath d='M5 9.3l2.6 2.6L13 6.6' fill='none' stroke='%23191A23' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E")}
 .caps3 span{border-color:#CFD2D8;color:var(--ink)}
 .caps3 span.on{background:var(--lime);border-color:var(--lime);color:#000;box-shadow:none}
 .caps3 span.on i{background:var(--ink);color:#fff}
 .caps3 span.done i{background:#F0FFE0;color:var(--green)}
 .panel3{border:1px solid var(--line2);box-shadow:var(--sh2)}
-.hs3 li{border-color:var(--line2);background:#fff;box-shadow:var(--sh)}
-.hs3 li::before{background:var(--lime);color:#000;box-shadow:none}
-.hs3 span{color:#292A32}
 .plan3{border-color:var(--line2);box-shadow:var(--sh)}
 .pc3{border-color:var(--line2);background:#fff}
 .pc3 span{color:var(--green)}
@@ -120,14 +116,12 @@ footer .copy{width:100%;margin:0;padding-top:20px;border-top:1px solid var(--lin
 .others3 .fc .fi{color:var(--green)}
 .others3 .fc:hover{background:#fff;border-color:#CFD2D8;box-shadow:var(--sh2)}
 .others3 .fc:hover b{color:#000}
-.others3 .fc em{text-decoration:underline;text-decoration-color:currentColor;text-decoration-thickness:1px;text-underline-offset:4px}
 
 /* Özellik sayfası girişleri: kadife yeşil, beyaz yazı; menü üstünde şeffaf */
 .fhero3{background:var(--velvet);color:#fff;border-bottom:0;padding-top:calc(72px + clamp(20px,3vw,40px))}
 .fhero3 .crumb3,.fhero3 .crumb3 a{color:rgba(255,255,255,.75)}
 .fhero3 .crumb3 a:hover,.fhero3 .crumb3 b{color:#fff}
 .fhero3 h1{color:#fff}
-.fhero3 .lead,.fhero3 .ticks li{color:rgba(255,255,255,.86)}
 .fhero3 .btn.sec{background:rgba(255,255,255,.12);border-color:rgba(255,255,255,.4);color:#fff}
 .fhero3 .btn.sec:hover{background:rgba(255,255,255,.2);border-color:#fff}
 .fhero3 .caps3 span{border-color:rgba(255,255,255,.6)}
@@ -135,7 +129,6 @@ footer .copy{width:100%;margin:0;padding-top:20px;border-top:1px solid var(--lin
 /* Menü ikonları (Ana sayfa, Giriş yap) */
 #hdr nav>a:not(.btn)>.si,#hdr .hlog>.si{width:15px;height:15px}
 /* Özellik sayfası: yeşil zeminde altyazılar beyaz (siyah okunmuyordu) */
-.fhero3 .capline3{color:#fff}
 .fhero3 .sample3{color:rgba(255,255,255,.72)}
 .pbox3{position:relative}
 .pbox3>.panel3{transform-origin:0 0}
@@ -146,7 +139,6 @@ footer .copy{width:100%;margin:0;padding-top:20px;border-top:1px solid var(--lin
 .rk:hover{border-color:var(--ink)}
 .rk small{font-size:14px;color:var(--mute)}
 .rk b{font-size:21px;line-height:1.3}
-.rk span{color:#292A32}
 .yazi{font-size:17px}
 .sss .yazi h1{font-size:clamp(30px,4.4vw,46px);line-height:1.12;margin-top:20px}
 .yazi .sub{font-size:15px;margin-bottom:28px}
@@ -165,3 +157,6 @@ footer .copy{width:100%;margin:0;padding-top:20px;border-top:1px solid var(--lin
 .ilgili b{margin-bottom:4px}
 .ilgili a{display:flex;align-items:center;gap:10px;min-height:44px;color:var(--ink);font-weight:600;text-underline-offset:4px}
 .ilgili .si{width:16px;height:16px;flex:none;color:var(--acc)}
+/* Özellik sayfasının altındaki kapalı sorular */
+.sss.merak{padding:28px 0 0}
+@media(max-width:560px){.sss summary{padding-block:14px}}

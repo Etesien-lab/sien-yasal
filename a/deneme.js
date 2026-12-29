@@ -111,7 +111,7 @@
       setTimeout(() => { sn.remove(); ty.remove(); bubble('b', esc(r.text).replace(/\n/g, '<br>')); setQuick(r.q); busy = false; }, still ? 0 : typing);
     }, still ? 0 : seen);
   }
-  const resetDm = () => { st = null; inbound = 0; busy = false; msgs.innerHTML = `<p class="dhint">${acik ? 'Müşteri gibi bir mesaj yaz ya da aşağıdan seç.' : 'Müşteri gibi aşağıdaki mesajlardan birini seç.'}</p>`; setQuick(START); };
+  const resetDm = () => { st = null; inbound = 0; busy = false; msgs.innerHTML = `<p class="dhint">${acik ? 'Müşterin gibi yaz.' : 'Bir mesaj seç.'}</p>`; setQuick(START); };
   quick.addEventListener('click', (e) => {
     const b = e.target.closest('button'); if (!b) return;
     const p = b.dataset.p; if (p === 'image') say('', '', true); else say(b.textContent, p);

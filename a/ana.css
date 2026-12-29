@@ -108,7 +108,7 @@
 .ana .phone3 .lidar{left:68%;top:74%;width:12%;aspect-ratio:1;border-radius:50%;transform:translateZ(8px);background:radial-gradient(circle,#2a2f35,#07090b 70%);box-shadow:0 0 0 1.5px #0e0f10}
 .ana .pshadow{width:calc(var(--W) * 1.1);height:calc(var(--W) * .14);margin-top:calc(var(--W) * -.02);border-radius:50%;background:radial-gradient(closest-side,rgba(0,0,0,.42),rgba(0,0,0,0));pointer-events:none}
 /* Telefonun altında: gösterilen özellik ve geçiş noktaları */
-.ana .pcap{margin:8px 0 0;min-height:40px;text-align:center;font-size:14px;line-height:1.4;color:rgba(255,255,255,.8);max-width:30ch}
+.ana .pcap{margin:8px 0 0;text-align:center;font-size:14px;line-height:1.4;color:rgba(255,255,255,.8);max-width:30ch}
 .ana .pcap b{display:block;color:#fff;font-size:15px;letter-spacing:.02em}
 .ana .pdots{display:flex;gap:2px;margin-top:6px}
 .ana .pdots button{width:28px;height:28px;display:grid;place-items:center;padding:0;border:0;background:none;cursor:pointer}
@@ -206,11 +206,10 @@
 .ana .aplan .pic svg{width:40px;height:40px;stroke-width:1.5}
 .ana .aplan.star .pic{color:var(--lime)}
 .ana .aplan h3{font-size:24px}
-.ana .aplan .awho{font-size:14.5px;color:var(--mute);margin:6px 0 0;min-height:44px}
 .ana .aplan .aamt{font-size:56px;font-weight:700;letter-spacing:-.04em;line-height:1;margin:22px 0 6px}
 .ana .aplan .aamt small{font-size:16px;font-weight:500;letter-spacing:0;color:var(--mute)}
 .ana .aplan .per{font-size:14px;color:var(--mute);margin:0 0 22px}
-.ana .aplan.star .awho,.ana .aplan.star .aamt small,.ana .aplan.star .per{color:#c9cad1}
+.ana .aplan.star .aamt small,.ana .aplan.star .per{color:#c9cad1}
 .ana .aplan .abtn{width:100%}
 .ana .aplan>*:not(.aart){position:relative;z-index:1}
 .ana .aplan>.abadge{position:absolute;top:22px;right:22px;display:inline-flex;align-items:center;gap:6px;background:var(--lime);color:var(--ink);font-size:13px;font-weight:700;padding:6px 12px;border-radius:999px}
@@ -255,20 +254,14 @@
 .ana .vplay.hide{display:none}
 
 /* Nasıl çalışır */
-.ana .flow{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;margin-top:48px}
-.ana .fcard{padding:30px;border:1px solid var(--line2);border-radius:28px;background:var(--soft);box-shadow:var(--sh);transition:background .5s,transform .5s}
+.ana .flow{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px;margin-top:40px}
+.ana .fcard{padding:26px 24px;border:1px solid var(--line2);border-radius:28px;background:var(--soft);box-shadow:var(--sh);transition:background .5s,transform .5s}
 .ana .fcard.act{background:#F6FFEC;border-color:#C9F59A;transform:none}
-.ana .fcard .fi{display:inline-grid;margin-bottom:18px}
-.ana .fcard .fi svg{width:40px;height:40px;stroke-width:1.5;transition:transform .5s}
-.ana .fcard.act .fi svg{transform:scale(1.06);color:var(--green)}
-.ana .fno{display:block;font-size:14px;font-weight:700;color:var(--mute)}
-.ana .fcard h3{font-size:24px;margin:6px 0 8px}
-.ana .fcard p{margin:0;color:var(--gray)}
+.ana .fcard>i svg{display:block;width:40px;height:40px;stroke-width:1.5;transition:transform .5s}
+.ana .fcard.act>i svg{transform:scale(1.06);color:var(--green)}
+.ana .fcard h3{font-size:22px;margin:16px 0 0}
 
 /* Instagram botu: kadife yeşil panel */
-.ana .aticks{list-style:none;padding:0;margin:28px 0 0;display:grid;gap:14px}
-.ana .aticks li{display:flex;gap:12px;align-items:center}
-.ana .aticks svg{width:24px;height:24px;color:var(--green)}
 .ana .dmw{justify-self:center;width:min(330px,100%);border-radius:40px;background:#000;padding:10px;box-shadow:inset 0 0 0 1px #3a3b44}
 .ana .dm{background:#fff;color:var(--ink);border-radius:31px;overflow:hidden;min-height:440px;display:flex;flex-direction:column}
 .ana .dmh{display:flex;align-items:center;gap:10px;padding:18px 16px 12px;border-bottom:1px solid var(--line)}
@@ -361,19 +354,17 @@
 
 /* Neler yapar */
 .ana .feats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px;margin-top:48px}
-.ana .feats a{display:block;padding:24px;border:1px solid var(--line);border-radius:24px;color:var(--ink);text-decoration:none;transition:border-color .3s,box-shadow .3s,transform .3s,background .3s}
+.ana .feats a{display:flex;align-items:center;gap:14px;padding:20px;border:1px solid var(--line);border-radius:24px;color:var(--ink);text-decoration:none;transition:border-color .3s,box-shadow .3s,transform .3s,background .3s}
 .ana .feats a:hover{border-color:#CFD2D8;box-shadow:var(--sh2);transform:translateY(-3px)}
-.ana .feats svg{display:block;width:36px;height:36px;stroke-width:1.5;color:var(--green);margin-bottom:16px;transition:transform .35s,color .35s}
+.ana .feats svg{flex:none;width:30px;height:30px;stroke-width:1.5;color:var(--green);transition:transform .35s,color .35s}
 .ana .feats a:hover svg{transform:translateY(-2px)}
 .ana .feats b{display:inline;font-weight:700;background:linear-gradient(var(--lime),var(--lime)) 0 88%/0 40% no-repeat;transition:background-size .35s}
 .ana .feats a:hover b{background-size:100% 40%}
-.ana .feats span{display:block;margin-top:6px;font-size:15px;color:var(--mute)}
 
 @media(max-width:960px){
   .ana .plans{grid-template-columns:minmax(0,1fr);gap:28px;max-width:560px;margin-inline:auto}
   .ana .aplan.star{order:-1;transform:none}
   .ana .aplan.star:hover{transform:translateY(-6px)}
-  .ana .aplan .awho{min-height:0}
   .ana .feats{grid-template-columns:repeat(2,minmax(0,1fr))}
   .ana .dgrid{grid-template-columns:minmax(0,1fr)}
   .ana .split{gap:28px}
@@ -383,17 +374,14 @@
 }
 @media(max-width:560px){
   .ana{font-size:16px}
-  .ana .flow{gap:8px;margin-top:28px}
+  .ana .flow{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:24px}
   .ana .fcard{padding:14px 10px 14px;border-radius:18px}
-  .ana .fcard .fi{margin-bottom:8px}.ana .fcard .fi svg{width:26px;height:26px}
-  .ana .fcard .fno{font-size:11px}
-  .ana .fcard h3{font-size:15px;line-height:1.15;margin:4px 0 6px}
-  .ana .fcard p{font-size:12px;line-height:1.4}
+  .ana .fcard>i svg{width:28px;height:28px}
+  .ana .fcard h3{font-size:16px;line-height:1.15;margin:10px 0 0}
   .ana .aplan{padding:26px 22px}
   .ana .feats{gap:12px}
-  .ana .feats a{padding:16px;border-radius:18px}
-  .ana .feats svg{width:28px;height:28px;margin-bottom:10px}
-  .ana .feats span{font-size:13.5px}
+  .ana .feats a{gap:10px;padding:14px 12px;border-radius:16px;font-size:15px}
+  .ana .feats svg{width:24px;height:24px}
   .ana .dmsgs{height:260px}
 }
 @media(prefers-reduced-motion:reduce){
@@ -408,10 +396,10 @@
 .ana .gvt{display:inline-flex;align-items:center;gap:10px;margin:0 0 18px;padding:6px 14px;border-radius:999px;background:var(--ink);color:#fff;font-weight:700;font-size:15px}
 .ana .gvt svg{width:18px;height:18px;color:var(--lime)}
 .ana .gvl{list-style:none;margin:0;padding:0;display:grid;gap:16px}
-.ana .gvl li{display:flex;gap:14px;align-items:flex-start;font-size:14.5px;line-height:1.5;color:var(--mute)}
-.ana .gvl li>i{flex:none;margin-top:1px;color:var(--green)}
+.ana .gvl li{display:flex;gap:14px;align-items:center}
+.ana .gvl li>i{flex:none;color:var(--green)}
 .ana .gvl li>i svg{width:24px;height:24px}
-.ana .gvl b{display:block;color:var(--ink);font-size:16px;font-weight:700;margin-bottom:1px}
+.ana .gvl b{font-size:16px;font-weight:700}
 .ana .gvl em{font-style:normal;font-size:11.5px;font-weight:700;margin-left:6px;padding:2px 8px;border-radius:999px;background:var(--lime);vertical-align:2px}
 .ana .gvl .soon>i{color:var(--mute)}
 .ana .guv .gl{display:flex;justify-content:center;flex-wrap:wrap;gap:4px 24px;margin:28px 0 0;font-size:14.5px;font-weight:600}
@@ -432,7 +420,6 @@
 .ana .ndr a:hover{background:rgba(255,255,255,.14);border-color:rgba(255,255,255,.4);transform:translateY(-3px)}
 .ana .ndr b{display:block;font-family:Archivo,Manrope,system-ui,sans-serif;font-weight:800;font-stretch:84%;font-size:clamp(44px,5vw,60px);line-height:1;color:var(--lime)}
 .ana .ndr span{display:block;margin-top:10px;font-weight:700;font-size:18px}
-.ana .ndr p{margin:6px 0 0;font-size:15.5px;color:rgba(255,255,255,.8)}
 .ana .nmore{display:inline-flex;align-items:center;gap:10px;min-height:50px;margin-top:36px;padding:0 24px;border-radius:999px;background:#fff;color:var(--ink);font-weight:700;text-decoration:none;transition:background .25s,transform .25s}
 .ana .nmore:hover{background:var(--lime);transform:translateY(-1px)}
 .ana .nmore svg{width:20px;height:20px}
@@ -446,9 +433,6 @@
 .ana .dli svg{width:22px;height:22px}
 .ana .dlock h3,.ana .dkilit h3{font-size:24px}
 .ana .dlock p,.ana .dkilit p{margin:0;color:var(--mute);font-size:15px}
-.ana .dlock ul{list-style:none;margin:0;padding:0;display:grid;gap:10px;font-size:15px;font-weight:600}
-.ana .dlock li{display:flex;gap:10px;align-items:center}
-.ana .dlock li svg{width:22px;height:22px;color:var(--green)}
 .ana .dlock .abtn{width:100%}
 .ana .dlock .dnote{font-size:13px}
 .ana .dkilit{min-height:420px;justify-items:center;align-content:center;text-align:center}
@@ -520,14 +504,10 @@
 .ana .ucn{margin:10px 0 14px;font-weight:700;font-size:18px;line-height:1.3}
 .ana .ucn small{display:block;font-size:13px;font-weight:500;color:var(--mute);margin-top:2px}
 .ana .uc>p:not(.ucn){margin:0;color:var(--gray);font-size:15.5px}
-.ana .uc ul{list-style:none;margin:20px 0 0;padding:18px 0 0;border-top:1px solid var(--line);display:grid;gap:12px;font-size:15px}
-.ana .uc li{display:flex;gap:10px;align-items:flex-start;line-height:1.4}
-.ana .uc li svg{flex:none;width:22px;height:22px;color:var(--green)}
 .ana .ong{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px;margin-top:48px}
 .ana .on{padding:26px;border-radius:24px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.2)}
 .ana .on>i svg{width:34px;height:34px;color:var(--lime);stroke-width:1.5}
-.ana .on h3{font-size:20px;margin:16px 0 8px;color:#fff}
-.ana .on p{margin:0;font-size:15px;color:rgba(255,255,255,.8)}
+.ana .on h3{font-size:20px;margin:16px 0 0;color:#fff}
 .ana .nfg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;margin-top:48px}
 .ana .nf{position:relative;display:grid;gap:6px;padding:28px;border:1px solid var(--line2);border-radius:24px;background:#fff;box-shadow:var(--sh)}
 .ana .nf.star{background:var(--ink);color:#fff;border-color:var(--ink)}
@@ -549,7 +529,7 @@
   .ana .nhero{padding-top:calc(64px + 40px)}
   .ana .nvis{width:clamp(130px,38vw,300px)}
 }
-@media(max-width:560px){.ana .ong{grid-template-columns:minmax(0,1fr)}.ana .on{padding:20px}}
+@media(max-width:560px){.ana .on{padding:18px 16px}.ana .on h3{font-size:17px}}
 @media(prefers-reduced-motion:reduce){.ana .nv{animation:none}}
 .ana .shead.c{flex-direction:column;justify-content:center;text-align:center}
 .ana .shead.c p{margin-inline:auto}
@@ -557,12 +537,12 @@
 @media(max-width:560px){.ana .dtabs button{gap:6px;font-size:14px;padding:0 6px}.ana .dtabs button svg{width:18px;height:18px}}
 
 /* Vurgulanan cümleler */
-.ana .shead p strong,.ana .lead strong,.ana .fcard p strong,.ana .on p strong,.ana .uc>p strong{font-weight:700;color:var(--ink)}
-.ana .bg .shead p strong,.ana .bg .lead strong,.ana .bg .on p strong{color:var(--lime)}
+.ana .shead p strong,.ana .lead strong,.ana .uc>p strong{font-weight:700;color:var(--ink)}
+.ana .bg .shead p strong,.ana .bg .lead strong{color:var(--lime)}
 
 /* Vurgu cümlesi (slogan) */
 .ana p.slogan,.ana p.uslo{margin:0;flex-basis:100%;padding-left:14px;border-left:3px solid var(--green);font-family:Archivo,Manrope,system-ui,sans-serif;font-weight:800;font-stretch:88%;font-size:clamp(18px,1.9vw,22px);line-height:1.25;color:var(--ink);max-width:none}
-.ana p.uslo{margin-top:16px;font-size:17px}
+.ana .uc>p.uslo{margin-top:14px;font-size:17px;color:var(--ink)}
 .ana section.bg p.slogan,.ana section.bg p.uslo{color:var(--lime);border-color:var(--lime)}
 .ana .shead.c p.slogan{border-left:0;padding-left:0}
 @media(max-width:600px){
@@ -570,7 +550,6 @@
   .ana .ndr a{padding:14px 10px;border-radius:16px}
   .ana .ndr b{font-size:30px}
   .ana .ndr span{font-size:13px;margin-top:6px;line-height:1.25}
-  .ana .ndr p{font-size:11.5px;line-height:1.4}
 }
 .ana h2+p.slogan,.ana .lead+p.slogan{margin-top:14px}
 /* Telefonda paketler yan yana kayar (sonraki kart kenardan görünür); dikey kaydırma sayfayı kaydırır */
@@ -592,3 +571,9 @@
   .ana .hplay i{width:34px;height:34px}
 }
 @media(max-width:600px){.ana .split{grid-template-columns:minmax(0,1fr)}}
+/* Sien nedir: biz de satıcıyız */
+.ana .nhik .aw{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.5fr);gap:20px clamp(32px,6vw,88px);align-items:start}
+.ana .nhik p{margin:0;font-size:clamp(18px,1.6vw,21px);line-height:1.6;color:var(--ink)}
+.ana .nhik p+p{margin-top:18px}
+.ana .nhik a{color:var(--ink);font-weight:700;text-decoration-color:var(--green);text-decoration-thickness:2px;text-underline-offset:5px}
+@media(max-width:860px){.ana .nhik .aw{grid-template-columns:minmax(0,1fr)}}

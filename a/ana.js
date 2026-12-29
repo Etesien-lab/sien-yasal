@@ -49,12 +49,12 @@
   if (spin) {
     const pcap = document.getElementById('pcap'), pdots = document.getElementById('pdots'), ptilt = document.getElementById('ptilt');
     const SH = [
-      ['ekran-home', 'Ana sayfa', 'Günün siparişi, stoğu ve kazancı tek bakışta.'],
-      ['ekran-orders', 'Siparişler', 'Her kanaldan gelen sipariş tek listede.'],
-      ['ekran-instagram', 'Instagram botu', 'Mesaj ve yorumlara gece gündüz cevap verir.'],
-      ['ekran-stock', 'Stok', 'Satınca stok kendiliğinden düşer.'],
-      ['ekran-finance', 'Kazanç', 'Maliyet düşülür, gerçek kârını görürsün.'],
-      ['ekran-siencan', 'Siencan', 'Dükkanın hakkında sor, Siencan cevaplasın.']
+      ['ekran-home', 'Ana sayfa'],
+      ['ekran-orders', 'Siparişler'],
+      ['ekran-instagram', 'Instagram botu'],
+      ['ekran-stock', 'Stok'],
+      ['ekran-finance', 'Kazanç'],
+      ['ekran-siencan', 'Siencan']
     ];
     const N = 9;
     for (let k = 0; k < N; k++) {
@@ -67,7 +67,7 @@
     let cur = 0, ang = 0, busy = false;
     const show = (k) => {
       cur = k; simg.src = pre[k].src;
-      pcap.innerHTML = `<b>${SH[k][1]}</b>${SH[k][2]}`;
+      pcap.innerHTML = `<b>${SH[k][1]}</b>`;
       [...pdots.children].forEach((d, j) => d.setAttribute('aria-current', String(j === k)));
     };
     SH.forEach(([, n], k) => { const d = document.createElement('button'); d.type = 'button'; d.setAttribute('aria-label', n); pdots.appendChild(d); d.addEventListener('click', () => go(k)); });
@@ -110,7 +110,7 @@
     const fs = [...flow.children];
     let fk = 0;
     const step = (k) => fs.forEach((d, j) => d.classList.toggle('act', j === k));
-    if (still) step(0); else loop(flow, async () => { step(fk); fk = (fk + 1) % 3; await sleep(2200); });
+    if (still) step(0); else loop(flow, async () => { step(fk); fk = (fk + 1) % fs.length; await sleep(2200); });
   }
   // Instagram DM
   const dmb = document.getElementById('dmb'), dmn = document.getElementById('dmn'), clock = document.getElementById('clock');
