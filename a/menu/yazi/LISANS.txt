@@ -1,0 +1,10 @@
+Menü yazı tipleri. Hepsi SIL Open Font License 1.1 (https://openfontlicense.org). Marcellus ve Grand Hotel değiştirilmedi; ötekiler Türkçe harflerle sınırlandırıldı.
+
+archivo: Copyright 2020 The Archivo Project Authors (https://github.com/Omnibus-Type/Archivo)
+jost: Copyright 2020 The Jost Project Authors (https://github.com/indestructible-type)
+marcellus: Copyright (c) 2012, Brian J. Bonislawsky DBA Astigmatic (AOETI) (astigma@astigmatic.com), with Reserved Font Names "Marcellus"
+gloock: Copyright 2022 The Gloock Project Authors (https://github.com/duartp/gloock)
+bodoni-moda: Copyright 2020 The Bodoni Moda Project Authors (https://github.com/indestructible-type/Bodoni)
+chonburi: Copyright (c) 2015, Cadson Demak (info@cadsondemak.com)
+grand-hotel: Copyright (c) 2012 by Brian J. Bonislawsky and Jim Lyles DBA Astigmatic
+unbounded: Copyright 2022 The Unbounded Project Authors (https://github.com/googlefonts/unbounded)

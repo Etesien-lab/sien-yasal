@@ -8,13 +8,14 @@
   var ADAY = { yeni: 'Yeni', yazildi: 'Yazıldı', deniyor: 'Deniyor', musteri: 'Müşteri oldu', olmadi: 'Olmadı' };
   var SAYFA = { '/': 'Ana sayfa', '/hesap': 'Hesap', '/sorular': 'Sorular', '/sien-nedir': 'Sien nedir', '/rehber/': 'Rehber', '/siparisler/': 'Siparişler',
     '/siencan/': 'Siencan', '/instagram/': 'Instagram botu', '/etiket/': 'Etiket ve barkod', '/stok/': 'Stok ve malzeme', '/kazanc/': 'Kazanç ve rapor',
-    '/pazar-yerleri/': 'Pazar yerleri', '/ekip/': 'Ekip', '/gizlilik': 'Gizlilik', '/kvkk': 'KVKK', '/kullanim': 'Sözleşme', '/abonelik': 'Abonelik', '/veri-silme': 'Veri silme' };
+    '/pazar-yerleri/': 'Pazar yerleri', '/ekip/': 'Ekip', '/qr-menu/': 'QR menü', '/kar-hesaplama/': 'Kâr hesaplama', '/gizlilik': 'Gizlilik', '/kvkk': 'KVKK', '/kullanim': 'Sözleşme', '/abonelik': 'Abonelik', '/veri-silme': 'Veri silme' };
   var FONK = [['destek', 'Destek kutusu'], ['uyeler', 'Üye ekleme ve silme'], ['ekip', 'Ekip (dükkan çalışanları)'], ['cirakcan-ai', 'Siencan yapay zeka'],
     ['mail', 'Müşteriye e-posta'], ['instagram', 'Instagram botu'], ['pazaryeri', 'Trendyol']];
   var IKON = {
     ozet: 'M4 11l8-7 8 7v8a1 1 0 0 1-1 1h-4v-6H9v6H5a1 1 0 0 1-1-1z',
     uyeler: 'M9 11a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7zM2.5 20a6.5 6.5 0 0 1 13 0M16 4.3a3.5 3.5 0 0 1 0 6.4M18 14.2a6.5 6.5 0 0 1 3.5 5.8',
     adaylar: 'M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18zM12 16a4 4 0 1 0 0-8 4 4 0 0 0 0 8z',
+    menuler: 'M5 4h10l4 4v12H5zM9 10h6M9 13.5h6M9 17h3',
     destek: 'M4 5h16a1 1 0 0 1 1 1v10a1 1 0 0 1-1 1h-8l-5 4v-4H4a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1z',
     gelir: 'M3 7h16a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2zM3 7a2 2 0 0 1 2-2h11v2M16.5 13.5h.5',
     ziyaret: 'M5 20v-9M11 20V4M17 20v-6M3 20h18',
@@ -102,7 +103,7 @@
 
   async function load() {
     root.setAttribute('aria-busy', 'true');
-    var r = await sb.rpc('admin_panel');
+    var both = await Promise.all([sb.rpc('admin_panel'), sb.rpc('admin_menus')]), r = both[0];
     root.removeAttribute('aria-busy');
     if (r.error) {
       var m = (r.error.code || '') + ' ' + (r.error.message || '');
@@ -110,15 +111,16 @@
       if (/PGRST202/.test(m)) return note('Veritabanı dosyası henüz çalıştırılmamış.');
       return note('Bilgiler alınamadı. İnternetini kontrol et.', true);
     }
-    data = r.data; visits = {};
+    data = r.data; data.menus = both[1].error ? null : both[1].data; visits = {}; // null: menünün veritabanı dosyası henüz yok
     draw();
   }
 
   // ---------------------------------------------------------------- çerçeve
-  var SAYFALAR = { ozet: ['Özet', ozet], uyeler: ['Üyeler', uyeler], adaylar: ['Adaylar', adaylar], destek: ['Destek', destek], gelir: ['Gelir', gelir], ziyaret: ['Ziyaretçiler', ziyaret], sistem: ['Sistem', sistem] };
+  var SAYFALAR = { ozet: ['Özet', ozet], uyeler: ['Üyeler', uyeler], adaylar: ['Adaylar', adaylar], menuler: ['Menüler', menuler], destek: ['Destek', destek], gelir: ['Gelir', gelir], ziyaret: ['Ziyaretçiler', ziyaret], sistem: ['Sistem', sistem] };
   function waiting() { return data.support.filter(function (t) { return !t.done; }); }
   function due() { return (data.leads || []).filter(function (a) { return a.next_at && a.status !== 'olmadi' && a.status !== 'musteri' && diff(a.next_at + 'T12:00:00Z') <= 0; }); }
-  function badge(k) { return k === 'destek' ? waiting().length : k === 'adaylar' ? due().length : 0; }
+  function flagged() { return data.menus ? data.menus.menus.filter(function (m) { return m.waiting || m.reports.length; }) : []; }
+  function badge(k) { return k === 'destek' ? waiting().length : k === 'adaylar' ? due().length : k === 'menuler' ? flagged().length : 0; }
   function go(k) { if (location.hash === '#' + k) return draw(); location.hash = k; }
   window.addEventListener('hashchange', function () { if (data) { draw(); scrollTo(0, 0); } });
   function navItem(k, text) {
@@ -141,7 +143,7 @@
   }
   function moreBox() {
     var d = el('dialog', { class: 'more', 'aria-label': 'Daha fazla', onclose: function () { d.remove(); }, onclick: function () { d.close(); } },
-      el('div', {}, ['gelir', 'ziyaret', 'sistem'].map(function (k) { return navItem(k); }), btn('Çıkış yap', exit, 'sb', 'cikis')));
+      el('div', {}, ['menuler', 'gelir', 'ziyaret', 'sistem'].map(function (k) { return navItem(k); }), btn('Çıkış yap', exit, 'sb', 'cikis')));
     document.body.append(d); d.showModal();
   }
   function head(title, sub, action) { return el('div', { class: 'ph' }, el('div', {}, el('h1', { text: title }), sub && el('p', { text: sub })), action); }
@@ -180,7 +182,7 @@
           funnel(sum(d, function (x) { return x.visits; }), data.joined, data.bought)), card('Son İşlemler', null, recent()))),
       card('Son Üyeler', el('a', { href: '#uyeler', text: 'Hepsi' }), memberList(s.slice(0, 5)))];
   }
-  var ISLEM = { eklendi: 'Üye eklendi', durduruldu: 'Girişi durduruldu', acildi: 'Yeniden açıldı', silindi: 'Üye silindi' };
+  var ISLEM = { menu_onay: 'Menüsü onaylandı', menu_ret: 'Menüsü geri çevrildi', menu_kapandi: 'Menüsü kapatıldı', menu_acildi: 'Menüsü açıldı', eklendi: 'Üye eklendi', durduruldu: 'Girişi durduruldu', acildi: 'Yeniden açıldı', silindi: 'Üye silindi' };
   function recent() {
     var list = data.log.map(function (l) { return { at: l.at, who: l.name || l.email || 'Silinen hesap', what: l.undone ? 'İşlem geri alındı' : PLAN[l.new_plan] + (FIYAT[l.new_plan] ? ' açıldı, ' + tl(l.amount) : l.new_plan === 'deneme' ? ' 7 gün uzadı' : ' pakete döndü') }; })
       .concat((data.moves || []).map(function (m) { return { at: m.at, who: m.name || m.email || 'Silinen hesap', what: ISLEM[m.kind] }; }))
@@ -200,6 +202,7 @@
       else if (s.raw_plan === 'deneme' && end && n <= 2 && n >= -7) out.push({ o: 2 + n / 100, icon: 'saat', title: name(s) + ': ' + state(s).toLocaleLowerCase('tr'), sub: s.email, act: see });
       else if (!s.confirmed && diff(s.created_at) <= 0 && diff(s.created_at) >= -7) out.push({ o: 4, icon: 'posta', title: name(s) + ' e-postasını onaylamadı', sub: s.email + ' · ' + when(diff(s.created_at)) + ' üye oldu', act: see });
     });
+    flagged().forEach(function (m) { out.push({ o: .5, hot: true, icon: 'menuler', title: m.name + (m.waiting ? ' menüsü onay bekliyor' : ' menüsü bildirildi'), sub: m.waiting ? '' : reasons(m), act: m.waiting ? btn('Bak', function () { menuView(m); }) : el('a', { class: 'b', href: '#menuler', text: 'Bak' }) }); });
     due().forEach(function (a) { out.push({ o: 3, icon: 'adaylar', title: a.name + ' ile konuşma günü', sub: [ADAY[a.status], a.note].filter(Boolean).join(' · '), act: btn('Aç', function () { leadBox(a); }, 'b', null, a.name + ' adayını aç') }); });
     return out.sort(function (a, b) { return a.o - b.o; });
   }
@@ -245,7 +248,7 @@
     var inner = el('div', { class: 'in' });
     var d = el('dialog', { class: 'draw', 'aria-label': 'Üye ayrıntısı', onclose: function () { d.remove(); sheet = null; }, onclick: function (e) { if (e.target === d) d.close(); } }, inner);
     function line(k, v) { return v && el('div', {}, el('dt', { text: k }), el('dd', {}, v)); }
-    function act(ic, title, sub, run, cls) { return el('button', { type: 'button', class: 'act ' + (cls || ''), onclick: run }, icon(ic), el('span', {}, el('b', { text: title }), el('small', { text: sub })), icon('ileri')); }
+    function act(ic, title, sub, run, cls) { return el('button', { type: 'button', class: 'act ' + (cls || ''), onclick: run }, icon(ic), el('span', {}, el('b', { text: title }), sub && el('small', { text: sub })), icon('ileri')); }
     function render() {
       var s = data.shops.find(function (x) { return x.id === id; });
       if (!s) return d.close();
@@ -261,10 +264,10 @@
         logs.length > 0 && el('div', { class: 'ds' }, el('h3', { text: 'Paket Geçmişi' }), logList(logs.slice(0, 10), true)),
         msgs.length > 0 && el('div', { class: 'ds' }, el('h3', { text: 'Destek Mesajları' }), el('ul', { class: 'pl0' }, msgs.slice(0, 5).map(function (t) { return el('li', {}, el('span', { text: t.subject + ': ' + t.message }), el('small', { text: t.done ? 'Cevaplandı' : 'Bekliyor' })); }))),
         !own && el('div', { class: 'ds' }, el('h3', { text: 'Hesap' }), el('div', { class: 'acts' },
-          act('anahtar', 'Şifre yenileme postası gönder', 'Giriş yapamayana yeni şifre bağlantısı gider', function () { resetBox(s); }),
-          !s.confirmed && act('tamam', 'E-postasını onayla', 'Onay postasını bulamayanlar için', function () { confirmBox(s); }),
-          act(s.frozen ? 'tamam' : 'durdur', s.frozen ? 'Yeniden aç' : 'Girişini durdur', s.frozen ? 'Herkes eski yetkisiyle girer' : 'Kayıtlar durur, istediğin an açarsın', function () { freezeBox(s); }),
-          act('sil', 'Üyeyi sil', 'Hesap ve bütün kayıtlar kalıcı silinir', function () { deleteBox(s); }, 'red')))]);
+          act('anahtar', 'Şifre yenileme postası gönder', '', function () { resetBox(s); }),
+          !s.confirmed && act('tamam', 'E-postasını onayla', '', function () { confirmBox(s); }),
+          act(s.frozen ? 'tamam' : 'durdur', s.frozen ? 'Yeniden aç' : 'Girişini durdur', '', function () { freezeBox(s); }),
+          act('sil', 'Üyeyi sil', '', function () { deleteBox(s); }, 'red')))]);
     }
     render(); if (!inner.childNodes.length) return;
     sheet = render; document.body.append(d); d.showModal();
@@ -283,21 +286,65 @@
     var all = data.leads || [], F = [['acik', 'Takipte'], ['musteri', ADAY.musteri], ['olmadi', ADAY.olmadi]];
     var is = function (a, f) { return f === 'acik' ? a.status !== 'musteri' && a.status !== 'olmadi' : a.status === f; };
     var list = all.filter(function (a) { return is(a, ui.lead); }).sort(function (a, b) { return (a.next_at || '9') < (b.next_at || '9') ? -1 : (a.next_at || '9') > (b.next_at || '9') ? 1 : b.id - a.id; });
-    return [head('Adaylar', 'Üye yapmak istediğin dükkanlar.', btn('Aday ekle', function () { leadBox(); }, 'b hot', 'arti')),
+    return [head('Adaylar', '', btn('Aday ekle', function () { leadBox(); }, 'b hot', 'arti')),
       el('div', { class: 'bar' }, seg('Duruma göre süz', F.map(function (f) { return [f[0], f[1] + ' ' + num(all.filter(function (a) { return is(a, f[0]); }).length)]; }), function () { return ui.lead; }, function (v) { ui.lead = v; draw(); })),
       card(null, null, list.length ? el('ul', { class: 'leads' }, list.map(function (a) {
         var n = a.next_at ? diff(a.next_at + 'T12:00:00Z') : null, open = is(a, 'acik');
         return el('li', {}, el('div', {}, el('p', { class: 'nm' }, el('b', { text: a.name }), pill('a-' + a.status, ADAY[a.status])), a.contact && el('p', { class: 'ct' }, contact(a.contact)), a.note && el('p', { class: 'st', text: a.note })),
           open && n != null && el('p', { class: n <= 0 ? 'dt due' : 'dt', text: n < 0 ? when(n) + ' yazacaktın' : when(n) + ' yaz' }), btn('Düzenle', function () { leadBox(a); }, 'b', null, a.name + ' adayını düzenle'));
-      })) : empty(ui.lead === 'acik' ? 'Henüz aday yok. Tanıdığın ya da Instagram\'da gördüğün bir dükkanla başla.' : 'Burada kimse yok.')),
-      el('p', { class: 'fine', text: 'Yalnızca dükkanın herkese açık bilgilerini yaz. "Olmadı" dediklerin 6 ay sonra kendiliğinden silinir.' })];
+      })) : empty(ui.lead === 'acik' ? 'Henüz aday yok.' : 'Burada kimse yok.')),
+      el('p', { class: 'fine', text: '"Olmadı" dediklerin 6 ay sonra silinir.' })];
+  }
+
+  // ---------------------------------------------------------------- QR menüler (sieno.com.tr/m/?link)
+  var NEDEN = { yanlis: 'Bilgiler yanlış', taklit: 'Dükkan başkasının', uygunsuz: 'Uygunsuz' };
+  function reasons(m) { return Object.keys(NEDEN).map(function (k) { var n = m.reports.filter(function (x) { return x === k; }).length; return n && NEDEN[k] + ' (' + n + ')'; }).filter(Boolean).join(', '); }
+  function menuler() {
+    var d = data.menus; if (!d) return [head('Menüler'), card(null, null, empty('QR menü henüz açılmadı.'))];
+    return [head('Menüler', num(d.total) + ' menü, ' + num(d.photos) + ' fotoğraf'),
+      card(null, null, d.menus.length ? el('ul', { class: 'leads' }, d.menus.map(function (m) {
+        var shop = data.shops.find(function (s) { return s.id === m.id; }), bad = m.reports.length > 0;
+        return el('li', {}, el('div', {}, el('p', { class: 'nm' }, el('b', { text: m.name }), pill(m.closed || bad ? 'dur' : m.waiting ? 'deneme' : m.live && m.published ? 'iyi' : '', m.closed ? 'Kapattın' : bad ? 'Bildirildi' : m.waiting ? 'Onay bekliyor' : m.rejected && !m.live ? 'Geri çevrildi' : m.live && m.published ? 'Yayında' : 'Yayında değil')),
+            el('p', { class: 'ct' }, shop ? el('button', { type: 'button', class: 'lnk', text: m.email, onclick: function () { memberSheet(m.id); } }) : m.email),
+            el('p', { class: 'st', text: num(m.items) + ' ürün, 30 günde ' + num(m.hits) + ' kez açıldı' }), bad && el('p', { class: 'dt due', text: reasons(m) })),
+          el('div', { class: 'ra' }, m.waiting && btn('Bak', function () { menuView(m); }, 'b hot'), m.live && el('a', { class: 'b', href: '/m/?' + m.link, target: '_blank', rel: 'noopener', 'aria-label': m.name + ' menüsünü aç' }, icon('dis'), 'Aç'), bad && !m.closed && btn('Sorun yok', function () { menuSet(m, false, 'Bildirim kapandı.'); }), m.closed ? btn('Yeniden aç', function () { menuSet(m, false, 'Menü yeniden açıldı.'); }) : m.live && btn('Kapat', function () { menuClose(m); })));
+      })) : empty('Henüz menü yok.'))];
+  }
+  // İlk onay: dükkan gerçekten onun mu, menüde uygunsuz bir şey var mı? Görülmeyen sürüm onaylanamaz (no).
+  async function menuView(m) {
+    var r = await sb.rpc('admin_menu_view', { p_shop: m.id }), v = r.data;
+    if (r.error || !v) { toast(r.error ? failText(r.error, 'Açılamadı.' + NET) : 'Bekleyen menü kalmamış.'); return load(); }
+    var ig = v.proof[0] === '@', of = function (t) { return v.news.filter(function (x) { return x.tur === t; }).map(function (x) { return x.deger; }); };
+    var foto = of('logo').concat(of('kapak'), of('foto')), yazi = of('yazi'), out = function (href, text) { return el('a', { class: 'b', href: href, target: '_blank', rel: 'noopener noreferrer' }, icon('dis'), text); };
+    var karar = el('select', {}, [['', 'Dükkan doğrulandı, onayla'], ['dogrulama', 'Dükkan doğrulanamadı'], ['gorsel', 'Fotoğraf uygun değil'], ['yazi', 'Yazı uygun değil']].map(function (x) { return el('option', { value: x[0], text: x[1] }); }));
+    var ok = openBox(v.name, [
+      el('div', { class: 'ra' }, ig ? out('https://www.instagram.com/' + v.proof.slice(1) + '/', v.proof) : [out('https://www.google.com/search?q=' + encodeURIComponent(v.name + ' ' + v.proof), 'Google'), out('tel:+' + v.proof, '+' + v.proof)]),
+      ig && p('Profilinde olmalı: sieno.com.tr/m/?' + v.link, 'sum'),
+      of('wa').length > 0 && p('WhatsApp: ' + of('wa')[0], 'sum'),
+      foto.length > 0 && el('div', { class: 'mfo' }, foto.map(function (f) { var u = URL_ + '/storage/v1/object/public/menu-gorselleri/' + m.id + '/' + f; return el('a', { href: u, target: '_blank', rel: 'noopener noreferrer' }, el('img', { src: u, alt: 'Menüdeki fotoğraf', loading: 'lazy' })); })),
+      yazi.length > 0 && el('ul', { class: 'dots mya' }, yazi.map(function (t) { return el('li', { text: t }); })),
+      fld('Karar', karar)], 'Onayla', async function () {
+      var x = await sb.rpc('admin_menu_decide', { p_shop: m.id, p_no: v.no, p_reason: karar.value || null });
+      if (x.error) return failText(x.error, 'İşlem yapılamadı.' + NET);
+      var haber = await invoke('destek', { menu: m.id }, 'hata');
+      await load(); toast((karar.value ? m.name + ' geri çevrildi.' : m.name + ' yayında.') + (haber.error ? ' Dükkana posta gitmedi.' : ''));
+    });
+    karar.onchange = function () { ok.textContent = karar.value ? 'Geri çevir' : 'Onayla'; ok.className = karar.value ? 'b red' : 'b hot'; };
+  }
+  async function menuSet(m, closed, done) {
+    var r = await sb.rpc('admin_menu_set', { p_shop: m.id, p_closed: closed });
+    if (r.error) return failText(r.error, 'İşlem yapılamadı.' + NET);
+    await load(); toast(done);
+  }
+  function menuClose(m) {
+    openBox('Menü Kapatılsın mı?', p(m.name, 'sum'), 'Kapat', function () { return menuSet(m, true, m.name + ' menüsü kapandı.'); }, 'b red');
   }
 
   // ---------------------------------------------------------------- destek
   // Cevabı "destek" sunucu fonksiyonu yollar ve mesajı cevaplandı diye işaretler.
   function destek() {
     var wait = waiting(), done = data.support.filter(function (t) { return t.done; }), list = ui.reply === 'bekleyen' ? wait : done;
-    return [head('Destek', 'Sitedeki destek kutusundan yazanlar.'),
+    return [head('Destek'),
       el('div', { class: 'bar' }, seg('Duruma göre süz', [['bekleyen', 'Bekleyen ' + wait.length], ['cevaplanan', 'Cevaplanan ' + done.length]], function () { return ui.reply; }, function (v) { ui.reply = v; draw(); })),
       list.length ? el('ul', { class: 'msgs' }, list.map(function (t) {
         var shop = data.shops.find(function (s) { return s.email.toLowerCase() === t.email.toLowerCase(); });
@@ -331,7 +378,7 @@
     if (months.indexOf(ui.month) < 0) ui.month = '';
     var logs = data.log.filter(function (l) { return !ui.month || iso(l.at).slice(0, 7) === ui.month; });
     var pick = el('select', { 'aria-label': 'Ay seç', onchange: function () { ui.month = pick.value; ui.logs = 25; draw(); } }, months.map(function (x) { return el('option', { value: x, selected: x === ui.month, text: x ? monthName(x, true) : 'Bütün aylar' }); }));
-    return [head('Gelir', 'Paket açarken yazdığın tutarlardan hesaplanır.'),
+    return [head('Gelir'),
       strip([['Bu ay', tl(data.income), monthName(iso(data.now).slice(0, 7), true)], ['Geçen ay', tl(data.income_last), 'Ayın tamamı'], ['Son 12 ay', m.length ? tl(sum(m, function (x) { return x.amount; })) : '–', 'Geri alınanlar hariç'],
         ['Aylık paket değeri', tl(sum(paying, function (x) { return FIYAT[x.plan]; })), num(paying.length) + ' ücretli dükkan yenilerse']]),
       el('div', { class: 'cols' },
@@ -355,7 +402,7 @@
   // ---------------------------------------------------------------- ziyaretçiler
   function ziyaret() {
     var pickr = seg('Aralık', [[7, '7 gün'], [30, '30 gün'], [90, '90 gün']], function () { return ui.range; }, function (v) { ui.range = Number(v); draw(); });
-    var top = head('Ziyaretçiler', 'Siteye gelenler. Senin girişlerin sayılmaz.', pickr), v = visits[ui.range];
+    var top = head('Ziyaretçiler', '', pickr), v = visits[ui.range];
     if (!v) {
       sb.rpc('admin_visits', { p_days: ui.range }).then(function (r) {
         if (!data) return;
@@ -417,7 +464,7 @@
         .then(function () { health.done = true; if (!FONK.some(function (f) { return health[f[0]]; })) health = { done: true, off: true }; if (data && page === 'sistem') draw(); });
     }
     function row(text, ok, good, bad) { return el('li', {}, el('span', { text: text }), ok == null ? pill('', health.off ? 'Kontrol edilemedi' : 'Bakılıyor…') : pill(ok ? 'iyi' : 'dur', ok ? good : bad)); }
-    return [head('Sistem', "Supabase'e yüklediklerin çalışıyor mu, buradan bakarsın.", btn('Yeniden kontrol et', function () { health = null; draw(); }, 'b', 'yenile')),
+    return [head('Sistem', '', btn('Yeniden kontrol et', function () { health = null; draw(); }, 'b', 'yenile')),
       el('div', { class: 'two' },
         card('Sunucu Fonksiyonları', null, el('ul', { class: 'sys' }, FONK.map(function (f) { return row(f[1], health.done && !health.off ? !!health[f[0]] : null, 'Çalışıyor', 'Yüklenmemiş'); }))),
         card('Veritabanı', null, y ? el('ul', { class: 'sys' }, row('Panelin dosyaları', true, 'Tamam', ''), row('Destek kutusu dosyası', y.support_ready, 'Tamam', 'Çalıştırılmamış'), row('Yeni bot metinleri dosyası', y.bot_texts_ready, 'Tamam', 'Çalıştırılmamış'),
@@ -449,7 +496,7 @@
   function noteBox(s) {
     var t = el('textarea', { rows: 4, maxlength: 500, 'aria-label': 'Not', placeholder: 'Örneğin: Arandı, haftaya dönecek' });
     t.value = s.note || '';
-    openBox('Not: ' + name(s), [p('Bu notu yalnızca sen görürsün.'), t], 'Kaydet', async function () {
+    openBox('Not: ' + name(s), [t], 'Kaydet', async function () {
       var r = await sb.rpc('admin_set_note', { p_shop: s.id, p_note: t.value });
       if (r.error) return failText(r.error, 'Not kaydedilemedi.' + NET);
       s.note = t.value.trim() || null; draw(); toast('Not kaydedildi.');
@@ -458,7 +505,7 @@
   function replyBox(t) {
     var a = el('textarea', { rows: 7, maxlength: 3000, 'aria-label': 'Cevabın', placeholder: 'Merhaba, …', oninput: function () { t.draft = a.value; } });
     a.value = t.draft || '';
-    openBox('Cevap: ' + (t.name || t.email), [p(t.email + ' · ' + t.subject), p(t.message, 'sum msg'), a, p('Sien Destek adıyla e-posta gider, bir kopyası sana gelir.'),
+    openBox('Cevap: ' + (t.name || t.email), [p(t.email + ' · ' + t.subject), p(t.message, 'sum msg'), a,
       mailLink('lnk', 'Kendi e-postamdan yazayım', t.email, 'Sien destek: ' + t.subject)], 'Gönder', async function () {
       if (a.value.trim().length < 2) return 'Cevabını yaz.';
       var r = await invoke('destek', { cevap: { id: t.id, metin: a.value } }, "Cevap gitmedi. Destek fonksiyonunun yeni hali Supabase'e yüklenmemiş olabilir.");
@@ -502,7 +549,7 @@
     openBox('Üyeyi Sil', [p(name(s) + ' için şunlar kalıcı olarak silinir ve geri getirilemez:', 'st'),
       el('ul', { class: 'dots' }, ['Giriş hesabı' + (s.people > 1 ? ' ve ' + (s.people - 1) + ' ekip arkadaşının hesabı' : ''), 'Siparişler, stok, müşteriler ve kasa', 'Fotoğraflar, Instagram ve destek yazışmaları'].map(function (x) { return el('li', { text: x }); })),
       p('Aldığın ödemeler ve sözleşme onayları yasal kayıt olarak kalır.' + (left > 0 ? ' Bu üyenin ödenmiş ' + left + ' günü daha var.' : ''), 'sum'),
-      p('Emin değilsen silmek yerine "Girişini durdur"u kullan.'), fld('Silmek için e-postasını yaz: ' + s.email, i)], 'Kalıcı olarak sil', async function () {
+      fld('Silmek için e-postasını yaz: ' + s.email, i)], 'Kalıcı olarak sil', async function () {
       if (i.value.trim().toLowerCase() !== s.email.toLowerCase()) return 'E-posta aynı değil.';
       var r = await invoke('uyeler', { action: 'sil', id: s.id, email: i.value.trim() }, FN_YOK);
       if (r.error) return r.error;
@@ -565,7 +612,7 @@
     var f = planFields([['deneme', 'Deneme'], ['pro', 'Pro'], ['plus', 'Plus'], ['standart', 'Standart']], 'deneme', function () {
       info.textContent = f.plan === 'deneme' ? '7 gün bütün Pro özelliklerini ücretsiz dener.' : f.plan === 'standart' ? 'Ücretsiz paket: 1 kişi, ayda 30 sipariş.' : 'Paket bugün başlar, bitiş: ' + day(addMonths(data.now, f.months), true) + '.';
     });
-    openBox('Üye Ekle', [p('Hesabı onun adına sen açarsın, geçici şifre hazır gelir. Kullanım koşullarını ilk girişte kendisi onaylar.'), fld('Dükkan adı', nm), fld('E-posta', mail), f.nodes, info], 'Üyeyi ekle', async function () {
+    openBox('Üye Ekle', [fld('Dükkan adı', nm), fld('E-posta', mail), f.nodes, info], 'Üyeyi ekle', async function () {
       var e = mail.value.trim().toLowerCase();
       if (!nm.value.trim()) return 'Dükkan adını yaz.';
       if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(e)) return 'Geçerli bir e-posta adresi yaz.';
@@ -583,7 +630,7 @@
   }
   function welcomeBox(shop, email, pass) {
     var text = 'Merhaba, Sien hesabın hazır.\n\nGiriş: https://sieno.com.tr/hesap.html\nE-posta: ' + email + '\nGeçici şifre: ' + pass + '\n\nİlk girişten sonra şifreni değiştir: giriş ekranında "Şifremi unuttum"a basman yeter.';
-    openBox('Üye Eklendi', [p(shop + ' giriş yapabilir. Bu mesajı kopyalayıp ona gönder.'), p(text, 'sum msg'), p('Şifre bir daha gösterilmez. Kaybolursa üyenin ayrıntısından şifre yenileme postası gönder.')], 'Mesajı kopyala', function () { return copy(text, 'Mesaj kopyalandı. Şimdi ona gönder.'); }, null, 'Kapat');
+    openBox('Üye Eklendi', [p(text, 'sum msg'), p('Şifre bir daha gösterilmez.')], 'Mesajı kopyala', function () { return copy(text, 'Mesaj kopyalandı. Şimdi ona gönder.'); }, null, 'Kapat');
   }
 
   function leadBox(a) {
