@@ -104,7 +104,7 @@ for (const D of document.querySelectorAll('.demo3')) {
       step(1);
       await drag(k, cols[1], cols[1].querySelector('.oc'));
       k.classList.remove('hot'); recount();
-      await toast(IC.ok + 'Ayşe\'nin siparişi üretimde');
+      await toast(IC.ok + 'Ayşe\'nin siparişi hazırlanıyor');
       step(2);
       await drag(k, cols[2]); recount();
       await toast(IC.mail + 'Ayşe\'ye "Siparişin hazır" maili gitti', 2600);

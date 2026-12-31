@@ -54,6 +54,7 @@
       ['ekran-instagram', 'Instagram botu'],
       ['ekran-stock', 'Stok'],
       ['ekran-finance', 'Kazanç'],
+      ['ekran-analiz', 'Analiz'],
       ['ekran-siencan', 'Siencan']
     ];
     const N = 9;

@@ -154,13 +154,13 @@
   // ---------------------------------------------------------------- müşteri e-postası
   const MSG = {
     new: 'Merhaba {musteri}, siparişinizi aldık, teşekkür ederiz!\n\n{siparis_no} · {urunler}\nTutar: {tutar}\nTahmini teslim: {teslim_tarihi}\n\nÜretime başlayınca size haber vereceğiz.',
-    production: 'Merhaba {musteri}, {siparis_no} numaralı siparişiniz üretime başladı. Hazır olunca size haber vereceğiz.',
+    production: 'Merhaba {musteri}, {siparis_no} numaralı siparişinizi hazırlamaya başladık. Hazır olunca size haber vereceğiz.',
     ready: 'Merhaba {musteri}, siparişiniz hazır. En kısa sürede kargoya veriyoruz.',
     shipped: 'Merhaba {musteri}, siparişiniz kargoya verildi.\nKargo: {kargo}\nTakip no: {takip_no}\n\nİyi günlerde kullanın!',
     delivered: 'Merhaba {musteri}, siparişiniz elinize ulaştı mı? Beğendiyseniz bir fotoğrafla bizi etiketlerseniz çok seviniriz.',
   };
-  const SUBJ = { new: 'Siparişiniz alındı', production: 'Siparişiniz üretimde', ready: 'Siparişiniz hazır', shipped: 'Siparişiniz kargoya verildi', delivered: 'Siparişiniz teslim edildi' };
-  const FLOW = [['new', 'Alındı'], ['production', 'Üretimde'], ['ready', 'Hazır'], ['shipped', 'Kargoda'], ['delivered', 'Teslim']];
+  const SUBJ = { new: 'Siparişiniz alındı', production: 'Siparişiniz hazırlanıyor', ready: 'Siparişiniz hazır', shipped: 'Siparişiniz kargoya verildi', delivered: 'Siparişiniz teslim edildi' };
+  const FLOW = [['new', 'Alındı'], ['production', 'Hazırlanıyor'], ['ready', 'Hazır'], ['shipped', 'Kargoda'], ['delivered', 'Teslim']];
   let step = 'shipped';
   function mail() {
     const s = shop(), items = s.products.length ? s.products : [['Ürün', 0]];
