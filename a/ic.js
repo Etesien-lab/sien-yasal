@@ -310,20 +310,18 @@
           el('div', { class: 'ra' }, m.waiting && btn('Bak', function () { menuView(m); }, 'b hot'), m.live && el('a', { class: 'b', href: '/m/?' + m.link, target: '_blank', rel: 'noopener', 'aria-label': m.name + ' menüsünü aç' }, icon('dis'), 'Aç'), bad && !m.closed && btn('Sorun yok', function () { menuSet(m, false, 'Bildirim kapandı.'); }), m.closed ? btn('Yeniden aç', function () { menuSet(m, false, 'Menü yeniden açıldı.'); }) : m.live && btn('Kapat', function () { menuClose(m); })));
       })) : empty('Henüz menü yok.'))];
   }
-  var MENU_DEGISEN = { sablon: 'şablon', renk: 'renk', yazi: 'yazı tipi', siparis: 'WhatsApp siparişi', gruplar: 'ürünler' };
-  // Onay: müşterinin göreceği yeni her şey burada. Görülmeyen sürüm onaylanamaz (no).
+  // İlk onay: dükkan gerçekten onun mu, menüde uygunsuz bir şey var mı? Görülmeyen sürüm onaylanamaz (no).
   async function menuView(m) {
     var r = await sb.rpc('admin_menu_view', { p_shop: m.id }), v = r.data;
     if (r.error || !v) { toast(r.error ? failText(r.error, 'Açılamadı.' + NET) : 'Bekleyen menü kalmamış.'); return load(); }
     var ig = v.proof[0] === '@', of = function (t) { return v.news.filter(function (x) { return x.tur === t; }).map(function (x) { return x.deger; }); };
     var foto = of('logo').concat(of('kapak'), of('foto')), yazi = of('yazi'), out = function (href, text) { return el('a', { class: 'b', href: href, target: '_blank', rel: 'noopener noreferrer' }, icon('dis'), text); };
-    var karar = el('select', {}, [['', v.first ? 'Dükkan doğrulandı, onayla' : 'Onayla'], v.first && ['dogrulama', 'Dükkan doğrulanamadı'], ['gorsel', 'Fotoğraf uygun değil'], ['yazi', 'Yazı uygun değil']].filter(Boolean).map(function (x) { return el('option', { value: x[0], text: x[1] }); }));
+    var karar = el('select', {}, [['', 'Dükkan doğrulandı, onayla'], ['dogrulama', 'Dükkan doğrulanamadı'], ['gorsel', 'Fotoğraf uygun değil'], ['yazi', 'Yazı uygun değil']].map(function (x) { return el('option', { value: x[0], text: x[1] }); }));
     var ok = openBox(v.name, [
-      v.first && el('div', { class: 'ra' }, ig ? out('https://www.instagram.com/' + v.proof.slice(1) + '/', v.proof) : [out('https://www.google.com/search?q=' + encodeURIComponent(v.name + ' ' + v.proof), 'Google'), out('tel:+' + v.proof, '+' + v.proof)]),
-      v.first && ig && p('Profilinde olmalı: sieno.com.tr/m/?' + v.link, 'sum'),
-      of('ad').length > 0 && !v.first && p('Yeni ad: ' + of('ad')[0], 'sum'), v.link_new && !v.first && p('Yeni link: ' + v.link, 'sum'), of('wa').length > 0 && p('WhatsApp: ' + of('wa')[0], 'sum'),
-      v.gone.length > 0 && p('Kaldırılan: ' + v.gone.join(', '), 'sum'), v.changed.length > 0 && p('Değişen: ' + v.changed.map(function (k) { return MENU_DEGISEN[k]; }).join(', '), 'sum'),
-      foto.length > 0 && el('div', { class: 'mfo' }, foto.map(function (f) { var u = URL_ + '/storage/v1/object/public/menu-gorselleri/' + m.id + '/' + f; return el('a', { href: u, target: '_blank', rel: 'noopener noreferrer' }, el('img', { src: u, alt: 'Yeni fotoğraf', loading: 'lazy' })); })),
+      el('div', { class: 'ra' }, ig ? out('https://www.instagram.com/' + v.proof.slice(1) + '/', v.proof) : [out('https://www.google.com/search?q=' + encodeURIComponent(v.name + ' ' + v.proof), 'Google'), out('tel:+' + v.proof, '+' + v.proof)]),
+      ig && p('Profilinde olmalı: sieno.com.tr/m/?' + v.link, 'sum'),
+      of('wa').length > 0 && p('WhatsApp: ' + of('wa')[0], 'sum'),
+      foto.length > 0 && el('div', { class: 'mfo' }, foto.map(function (f) { var u = URL_ + '/storage/v1/object/public/menu-gorselleri/' + m.id + '/' + f; return el('a', { href: u, target: '_blank', rel: 'noopener noreferrer' }, el('img', { src: u, alt: 'Menüdeki fotoğraf', loading: 'lazy' })); })),
       yazi.length > 0 && el('ul', { class: 'dots mya' }, yazi.map(function (t) { return el('li', { text: t }); })),
       fld('Karar', karar)], 'Onayla', async function () {
       var x = await sb.rpc('admin_menu_decide', { p_shop: m.id, p_no: v.no, p_reason: karar.value || null });
